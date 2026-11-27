@@ -1484,10 +1484,8 @@ function renderPath() {
     html += '</div>';
   });
   html += '<div class="pop" id="pop"></div><div class="pathmascot" id="pm"></div>';
-  const gn = todayN(), gg = state.goal, gok = gn >= gg, gst = streakN();
-  const gcard = `<button class="goalc${gok ? ' ok' : ''}" id="goalc"><span class="gring" style="--p:${Math.min(1, gn / gg)}"><b>${Math.min(gn, gg)}/${gg}</b></span><span class="gtx"><small>DNEŠNÝ CIEĽ${gst ? ` · ${gst} ${dniR(gst).toUpperCase()} V RADE` : ''}</small><b>${gok ? 'Cieľ splnený!' : `Ešte ${gg - gn} ${lekA(gg - gn)}`}</b><span>${gok ? 'Pokračuj aj zajtra, nech sa séria nepreruší.' : `Tvoj cieľ: ${gg} ${lekc(gg)} denne`}</span></span></button>`;
-  sc.innerHTML = gcard + evBanner() + html; $('evb').onclick = () => openEvent();
-  $('goalc').onclick = () => { sfx.sel(); go('prof'); };
+  const gn = todayN(), gg = state.goal, gok = gn >= gg;
+  sc.innerHTML = evBanner() + html; $('evb').onclick = () => openEvent();
   $('gchip').className = 'gchip' + (gok ? ' ok' : ''); $('gchip').innerHTML = `<span class="gring sm" style="--p:${Math.min(1, gn / gg)}"></span><b>${Math.min(gn, gg)}/${gg}</b>`;
   sc.querySelectorAll('.unit').forEach(u => { u.onclick = () => { sfx.sel(); openUnit(+u.dataset.u); }; u.onkeydown = e => { if (e.key === 'Enter') u.onclick(); }; });
   $('pm').innerHTML = pose('idle', 'breathe', PMVB) + pose('hello', 'idle breathe', PMVB) + pose('smug', 'breathe', PMVB); $('pm').dataset.p = 'idle'; pathMood();
@@ -1735,7 +1733,7 @@ function go(pane) {
 }
 document.querySelectorAll('.nav [data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.go !== 'shop') sfx.sel(); b.dataset.go === 'shop' ? openEvent() : go(b.dataset.go); }));
 $('pill').addEventListener('click', e => { e.stopPropagation(); sfx.sel(); go('cred'); });
-$('gchip').addEventListener('click', e => { e.stopPropagation(); sfx.sel(); go('prof'); });
+$('gchip').addEventListener('click', e => { e.stopPropagation(); sfx.sel(); go('prof'); const d = $('pfDay'); if (d) $('pProf').scrollTo({ top: Math.max(0, d.closest('.pfc').offsetTop - 12), behavior: 'smooth' }); });
 const navLock = () => {};
 
 /* --- materials: summaries of finished lessons --- */
@@ -1769,7 +1767,7 @@ function renderProf() {
     <div class="pfc"><h3>Denný cieľ</h3><div id="pfDay"></div><div class="goals sm" id="pfGoals"></div><p class="obest" id="pfEst"></p></div>
     <div class="pfc"><h3>Postup</h3><div class="sbar big"><i style="width:${dn / n * 100}%"></i></div><p class="obest">${left ? `Zostáva ${left} ${left === 1 ? 'lekcia' : left < 5 ? 'lekcie' : 'lekcií'}.` : 'Všetky lekcie máš hotové.'}</p></div>
     <button class="btn ghost" id="pfReset">Začať odznova</button>${isAdmin() ? '<button class="devstar" id="devStar" aria-label="Menu vývojára">✦</button>' : ''}</div>`;
-  const upd = () => { $('pfDay').innerHTML = goalHtml(); const l = n - doneN(); $('pfEst').innerHTML = l ? `Pri ${state.goal} minútach denne dokončíš zvyšok asi za <b>${daysFor(state.goal, l)} ${dni(daysFor(state.goal, l))}</b>.` : 'Kurz máš hotový. Cieľ si môžeš nechať na opakovanie.'; };
+  const upd = () => { $('pfDay').innerHTML = goalHtml(); const l = n - doneN(); $('pfEst').innerHTML = l ? `Pri ${state.goal} ${lekc(state.goal)} denne dokončíš zvyšok za <b>${daysFor(state.goal, l)} ${dni(daysFor(state.goal, l))}</b>.` : 'Kurz máš hotový. Cieľ si môžeš nechať na opakovanie.'; };
   drawGoals($('pfGoals'), upd); upd();
   $('pfEdit').onclick = () => {
     sfx.tap(); const h = $('pfName');
