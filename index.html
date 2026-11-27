@@ -2,6 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var L=JSON.parse(localStorage.getItem('filo_lang')||'null'),P=document.documentElement.lang;if(L&&L!==P)location.replace(location.pathname.replace(/[^\/]*$/,L==='ru'?'ru.html':'')+location.search+location.hash)}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Filo — sprievodca štúdiom na UKF</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -336,6 +337,15 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .goals em{font-style:normal;font-size:11.5px;font-weight:900;background:var(--gray);border-radius:999px;padding:2px 8px;margin-top:4px}
 .goals button.on{border-color:var(--navy);background:var(--cyan-xl);box-shadow:0 4px 0 var(--navy)}.goals button.on em{background:var(--navy);color:#fff}
 .goals.sm b{font-size:17px}
+#langPick{background:linear-gradient(180deg,var(--cyan-xl),#fff 60%);padding:28px 22px 26px}
+.lp{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:420px;margin:0 auto;text-align:center}
+.lp h2{font-size:24px;font-weight:900;margin:6px 0 4px;line-height:1.2}.lp h2 span{display:block;color:var(--muted);font-size:19px}
+.langs{display:grid;gap:12px;margin-top:20px}
+.langs button{border:2px solid var(--gray);background:#fff;border-radius:18px;box-shadow:0 4px 0 var(--gray);padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:var(--navy);text-align:left;cursor:pointer}
+.langs button b{font-size:19px;font-weight:900}.langs button span{font-size:13.5px;font-weight:800;color:var(--muted)}
+.langs button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gray)}
+.langs.sm{grid-template-columns:1fr 1fr;margin-top:0}.langs.sm button{padding:12px 14px;align-items:center}.langs.sm b{font-size:16px}
+.langs button.on{border-color:var(--navy);background:var(--cyan-xl);box-shadow:0 4px 0 var(--navy)}
 #onboard{background:linear-gradient(180deg,var(--cyan-xl),#fff 60%);padding:28px 22px 26px}
 .ob{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:460px;margin:0 auto}
 .obm{width:130px;margin:0 auto 10px}
@@ -560,6 +570,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .task .kick,.rc .kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--cyan-d);background:#fff;border:2px solid var(--cyan-l);border-radius:999px;padding:5px 12px}
 .lcard{margin-top:12px;background:var(--cyan-xl);border:2px solid var(--cyan-l);border-radius:22px;padding:16px 18px}
 .lcard h2{margin:0 0 8px!important;font-size:21px!important}
+.vocab{margin:2px 0 0}.vocab dt{font-weight:900;font-size:17.5px;margin-top:10px}.vocab dt:first-child{margin-top:0}.vocab dd{margin:2px 0 0;font-size:15px;font-weight:700;color:#4A5675;line-height:1.35}
 .lcard p{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.45}
 .lcard p:last-child{margin:0}
 .lcard b{font-weight:900}
@@ -991,6 +1002,15 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
     <div class="actions"><button class="btn" id="wBtn">Pokračovať</button><button class="lnk wlog" id="wLogin" hidden>Už máš účet?</button></div>
   </section>
 
+  <!-- LANGUAGE -->
+  <section id="langPick" class="screen" aria-label="Jazyk · Язык">
+    <div class="lp">
+      <div class="obm" id="lpM"></div>
+      <h2>Vyber si jazyk<span lang="ru">Выбери язык</span></h2>
+      <div class="langs" id="lpL"><button data-lang="sk" lang="sk"><b>Slovenčina</b><span>Pokračovať po slovensky</span></button><button data-lang="ru" lang="ru"><b>Русский</b><span>Продолжить на русском</span></button></div>
+    </div>
+  </section>
+
   <!-- ONBOARDING -->
   <section id="onboard" class="screen" aria-label="Nastavenie">
     <div class="ob">
@@ -1184,7 +1204,7 @@ function tone(f, d = .12, type = 'sine', vol = .12, when = 0) {
 const FB_CFG = {"apiKey":"AIzaSyDxoQaaBpP02Kag2QUHrIE3oa9mMXOOQxk","authDomain":"filo-ukf.firebaseapp.com","projectId":"filo-ukf","storageBucket":"filo-ukf.firebasestorage.app","messagingSenderId":"980756045978","appId":"1:980756045978:web:f034fa39eae7b9d3dfbf23"};
 const FBV = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const cloud = { on: !!(FB_CFG && FB_CFG.apiKey), user: null, sync: 'Pokrok sa ukladá do účtu.', Au: null, F: null, auth: null, db: null, tm: 0, mode: 'login' };
-const SYNC_KEYS = ['seen', 'donelist', 'credits', 'name', 'goal', 'time', 'acc', 'evSeen', 'gifts', 'day', 'streak', 'test'];
+const SYNC_KEYS = ['lang', 'seen', 'donelist', 'credits', 'name', 'goal', 'time', 'acc', 'evSeen', 'gifts', 'day', 'streak', 'test'];
 function localSnap() { const o = {}; SYNC_KEYS.forEach(k => { const v = localStorage.getItem('filo_' + k); if (v !== null) try { o[k] = JSON.parse(v); } catch (e) {} }); return o; }
 function mergeSnap(L, C, lt, ct) {                          /* progress never goes backwards: unions and maxima, settings from the newer device */
   const nw = ct > lt ? C : L, ol = nw === C ? L : C, o = {}, uni = (a, b) => [...new Set([...(a || []), ...(b || [])])];
@@ -1364,10 +1384,25 @@ function show(id) {
 let splashGone = false;
 function endSplash() {
   if (splashGone) return; splashGone = true;
-  if (!state.seen) openWelcome(); else if (!state.name) openOnboard(); else openPath();
+  if (!state.seen && !store.get('lang', null)) openLang(); else if (!state.seen) openWelcome(); else if (!state.name) openOnboard(); else openPath();
 }
+/* ---------- LANGUAGE (sk = index.html, ru = ru.html) ---------- */
+const LANG = document.documentElement.lang;
+function setLang(l) {
+  store.set('lang', l);
+  if (l !== LANG) { const go = () => { try { sessionStorage.setItem('filoHop', '1'); } catch (e) {} location.replace(location.pathname.replace(/[^\/]*$/, l === 'ru' ? 'ru.html' : '')); }; Promise.race([cloud.user ? cloudPush() : 0, new Promise(r => setTimeout(r, 1500))]).then(go, go); return true; }
+  return false;
+}
+function openLang() {
+  $('lpM').innerHTML = pose('hello', 'breathe', '-30 120 1372 1840'); show('langPick');
+}
+$('lpL').addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return; sfx.tap();
+  if (!setLang(b.dataset.lang)) openWelcome();
+});
 $('splash').addEventListener('click', endSplash);
 setTimeout(endSplash, 3300);
+try { if (sessionStorage.getItem('filoHop')) { sessionStorage.removeItem('filoHop'); endSplash(); } } catch (e) {}   /* came from the other language: no second intro */
 
 /* ---------- WELCOME ---------- */
 const lines = [
@@ -1458,7 +1493,7 @@ function openUnit(ui) {
     <small>ČASŤ ${u.n} · ${d} Z ${L.length} LEKCIÍ</small><h2>${u.title}</h2><p>${u.about}</p>
     <ul class="uml">${L.map(n => `<li class="${state.done.includes(n.id) ? 'ok' : ''}"><i>${state.done.includes(n.id) ? '✓' : ''}</i>${n.label}</li>`).join('')}</ul>
     <button class="btn" id="umGo">${nx ? (d ? 'Pokračovať' : 'Začať časť') : 'Hotovo'}</button>`;
-  $('umod').classList.add('on'); say(.4);
+  $('umod').classList.add('on');
   $('umx').onclick = closeUnit;
   $('umGo').onclick = () => {
     sfx.tap(); closeUnit(true); if (!nx) return;
@@ -1530,7 +1565,7 @@ function pmPoke(kind) {                                   /* Filo reacts to taps
   pm.dataset.p = kind || (pokeN++ % 2 ? 'smug' : 'hello');
   pm.animate([{ transform: 'none' }, { transform: 'translateY(4px) scale(1.08,.9)', offset: .15 }, { transform: 'translateY(-26px) scale(.95,1.06)', offset: .45 },
     { transform: 'translateY(2px) scale(1.05,.94)', offset: .8 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
-  say(.42); setTimeout(() => say(.36), 150);
+  if (!kind) { say(.42); setTimeout(() => say(.36), 150); }   /* only a tap on Filo himself makes him talk */
   pathT = setTimeout(() => { pm.dataset.p = 'idle'; pathMood(); }, 2400);
 }
 function placeMascot() {
@@ -1764,6 +1799,7 @@ function renderProf() {
     ${courseDone() ? `<div class="pfdone"><div class="pfdt"><small>KURZ DOKONČENÝ</small><b>Gratulujeme!</b><span>${state.test ? `Záverečný test: ${state.test.best} %. ` : ''}Pozri si svoju kartu a pochváľ sa.</span></div><button class="btn" id="pfCert">Zobraziť kartu</button><button class="btn ghost" id="pfTest" style="margin-top:8px">Zopakovať test</button></div>` : ''}
     ${cloud.on ? `<div class="pfc acc"><h3>Účet</h3>${cloud.user ? `<p class="acm"><b>${esc2(cloud.user.email || 'Prihlásený')}</b><span id="accSt">${cloud.sync}</span></p><button class="btn ghost" id="pfAcc">Spravovať účet</button>` : `<p class="acm"><span>Prihlás sa a pokračuj na mobile, iPade aj počítači.</span></p><button class="btn" id="pfAcc">Prihlásiť sa</button>`}</div>` : ''}
     ${pwaOffer() ? `<div class="pfc acc"><h3>Aplikácia</h3><p class="acm"><span>Pridaj si Filo na plochu a otváraj ho ako aplikáciu.</span></p><button class="btn ghost" id="pfPwa">Pridať na plochu</button></div>` : ''}
+    <div class="pfc"><h3>Jazyk</h3><div class="langs sm" id="pfLang"><button data-lang="sk" lang="sk" class="${LANG === 'sk' ? 'on' : ''}"><b>Slovenčina</b></button><button data-lang="ru" lang="ru" class="${LANG === 'ru' ? 'on' : ''}"><b>Русский</b></button></div></div>
     <div class="pfc"><h3>Denný cieľ</h3><div id="pfDay"></div><div class="goals sm" id="pfGoals"></div><p class="obest" id="pfEst"></p></div>
     <div class="pfc"><h3>Postup</h3><div class="sbar big"><i style="width:${dn / n * 100}%"></i></div><p class="obest">${left ? `Zostáva ${left} ${left === 1 ? 'lekcia' : left < 5 ? 'lekcie' : 'lekcií'}.` : 'Všetky lekcie máš hotové.'}</p></div>
     <button class="btn ghost" id="pfReset">Začať odznova</button>${isAdmin() ? '<button class="devstar" id="devStar" aria-label="Menu vývojára">✦</button>' : ''}</div>`;
@@ -1779,6 +1815,7 @@ function renderProf() {
   if ($('devStar')) $('devStar').onclick = () => { if (isAdmin()) openDev(); };
   if ($('pfCert')) $('pfCert').onclick = () => { sfx.tap(); openCert(false); };
   if ($('pfAcc')) $('pfAcc').onclick = () => { sfx.tap(); openAccount(); };
+  $('pfLang').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === LANG) return; sfx.tap(); setLang(b.dataset.lang); };
   if ($('pfPwa')) $('pfPwa').onclick = () => { sfx.tap(); pwaInstall(); };
   if ($('pfTest')) $('pfTest').onclick = () => { sfx.tap(); startLesson('def', true); };
   resetArm = false;
