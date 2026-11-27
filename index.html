@@ -426,6 +426,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .dgoal{margin:16px auto 0;width:100%;max-width:340px;padding:12px 14px;border-radius:18px;background:#fff;border:2px solid var(--gray);text-align:center;display:flex;flex-direction:column;gap:8px}.dgoal.ok{background:var(--cyan-xl);border-color:var(--cyan)}
 .dgoal small{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--cyan-d)}.dgoal b{font-size:15px;font-weight:900}
 .dgoal.hit{animation:gpopk .6s .4s cubic-bezier(.3,1.6,.5,1) both}
+.obinst{margin-top:16px;text-align:left}.obicon{display:block;width:84px;height:84px;margin:0 auto 6px;border-radius:22%;box-shadow:0 8px 22px rgba(3,16,67,.18);background:#fff}.obinst .btn{width:100%}.appic{display:block;width:100%;border-radius:22%;box-shadow:0 6px 18px rgba(3,16,67,.18)}
 .wlog{display:block;margin:12px auto 0;font-size:15px;text-decoration:none}
 .pfc.acc .acm{margin:0 0 12px;display:flex;flex-direction:column;gap:2px;font-weight:700;color:var(--muted)}.pfc.acc .acm b{color:var(--navy);font-weight:900;word-break:break-all}
 .gbtn{background:#fff;color:var(--navy);border:2px solid var(--gray);box-shadow:0 4px 0 var(--gray);display:flex;align-items:center;justify-content:center;gap:10px}
@@ -999,6 +1000,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
       <div class="obstep" id="ob3"><h2>Ulož si pokrok do účtu</h2><p class="obhint">Potom môžeš začať na iPade a pokračovať na mobile alebo v počítači.</p>
         <div class="obacc"><button class="btn gbtn" id="obG"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Pokračovať cez Google</button>
         <button class="btn ghost" id="obE">Účet s e-mailom</button><p class="acerr" id="obErr"></p></div></div>
+      <div class="obstep" id="ob4"><h2>Pridaj si Filo na plochu</h2><p class="obhint">Otvorí sa ako aplikácia, cez celú obrazovku a bez prehliadača.</p><div class="obinst" id="obInst"></div></div>
     </div>
     <div class="actions"><button class="btn" id="obBtn" disabled>Pokračovať</button></div>
   </section>
@@ -1227,7 +1229,7 @@ async function cloudInit() {
     const [A, Au, F] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(FBV + 'firebase-' + m + '.js')));
     const app = A.initializeApp(FB_CFG); cloud.Au = Au; cloud.F = F; cloud.auth = Au.getAuth(app); cloud.db = F.getFirestore(app);
     Au.onAuthStateChanged(cloud.auth, u => {
-      cloud.user = u; if ($('wLogin')) $('wLogin').hidden = !!u || wMode !== 'intro';
+      cloud.user = u; cloud.ready = true; if (u) pwaHide(); else setTimeout(accBanner, 1800); if ($('wLogin')) $('wLogin').hidden = !!u || wMode !== 'intro';
       if ($('pProf') && $('pProf').innerHTML) renderProf();
       if (u) cloudPull();
     });
@@ -1255,7 +1257,7 @@ function openAccount() {
        <div class="aclinks"><button class="lnk" id="acSw">${m === 'new' ? 'Už mám účet' : 'Vytvoriť nový účet'}</button>${m === 'new' ? '' : '<button class="lnk" id="acRs">Zabudnuté heslo</button>'}</div>`);
   $('umod').classList.add('on'); $('umx').onclick = closeUnit;
   const err = m => { $('acErr').textContent = m; }, busy = b => { ['acGo', 'acG'].forEach(i => { if ($(i)) $(i).disabled = b; }); };
-  const done = () => { closeUnit(true); if ($('onboard').classList.contains('on')) { $('obBtn').classList.remove('ghost'); openPath(); } toast('Prihlásený. Pokrok sa ukladá do účtu.'); };
+  const done = () => { closeUnit(true); if ($('onboard').classList.contains('on') && obStep === 3) obNext(3); toast('Prihlásený. Pokrok sa ukladá do účtu.'); };
   if (u) { $('acOut').onclick = async () => {
     sfx.tap(); try { await cloud.Au.signOut(cloud.auth); } catch (e) {}
     Object.keys(localStorage).filter(x => x.startsWith('filo_')).forEach(x => localStorage.removeItem(x)); location.reload();   /* progress stays in the account */
@@ -1281,27 +1283,31 @@ const pwa = {
   standalone: () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
   can() { return !this.standalone() && (this.ev || this.ios); }
 };
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pwa.ev = e; pwaBanner(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pwa.ev = e; });
 window.addEventListener('appinstalled', () => { pwa.ev = null; pwaHide(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-function pwaBanner() {
-  if (!pwa.can() || !(pwa.ios || pwa.android) || localStorage.getItem('filo__pwaNo') || !state.seen || !$('path').classList.contains('on') || $('pwab')) return;
+function accBanner() {                                     /* reminder for people who skipped the account: same card as before, closable */
+  if (!cloud.on || !cloud.ready || cloud.user || localStorage.getItem('filo__accNo') || !state.seen || !$('path').classList.contains('on') || $('pwab')) return;
   const b = document.createElement('div'); b.className = 'pwab'; b.id = 'pwab';
-  b.innerHTML = `<span class="pwai"></span><div><b>Pridaj si Filo na plochu</b><span>Otvorí sa ako aplikácia, bez prehliadača.</span></div><button class="btn" id="pwaGo">Pridať</button><button class="pwax" id="pwaX" aria-label="Zavrieť">✕</button>`;
+  b.innerHTML = `<span class="pwai"></span><div><b>Ulož si pokrok do účtu</b><span>Pokračuj na mobile, iPade aj počítači.</span></div><button class="btn" id="pwaGo">Prihlásiť</button><button class="pwax" id="pwaX" aria-label="Zavrieť">✕</button>`;
   $('path').appendChild(b); requestAnimationFrame(() => b.classList.add('on'));
-  $('pwaGo').onclick = () => { sfx.tap(); pwaInstall(); };
-  $('pwaX').onclick = () => { sfx.tap(); localStorage.setItem('filo__pwaNo', '1'); pwaHide(); };
+  $('pwaGo').onclick = () => { sfx.tap(); pwaHide(); cloud.mode = 'login'; openAccount(); };
+  $('pwaX').onclick = () => { sfx.tap(); localStorage.setItem('filo__accNo', '1'); pwaHide(); };
 }
 function pwaHide() { const b = $('pwab'); if (b) { b.classList.remove('on'); setTimeout(() => b.remove(), 300); } }
+const pwaIpad = () => /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const pwaOffer = () => !pwa.standalone() && (pwa.ios || (pwa.android && !!pwa.ev));
+function iosSteps() {
+  return `<ol class="gsteps"><li><span>Ťukni na ikonu Zdieľať <svg class="shic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> ${pwaIpad() ? 'hore vpravo' : 'dolu v lište Safari'}.</span></li>
+    <li><span>Posuň sa nižšie a vyber „Pridať na plochu“.</span></li>
+    <li><span>Ťukni na „Pridať“. Filo nájdeš na ploche medzi aplikáciami.</span></li>
+    ${cloud.on ? `<li><span>${cloud.user ? 'V aplikácii na ploche sa prihlás rovnakým účtom a pokračuješ, kde si skončil(a).' : 'Aplikácia na ploche má vlastné úložisko. Prihlás sa v nej do účtu, inak začneš odznova.'}</span></li>` : ''}</ol>`;
+}
+async function pwaPrompt() { if (!pwa.ev) return false; pwa.ev.prompt(); const r = await pwa.ev.userChoice.catch(() => ({})); pwa.ev = null; return r.outcome === 'accepted'; }
 async function pwaInstall() {
-  if (pwa.ev) { pwa.ev.prompt(); const r = await pwa.ev.userChoice.catch(() => ({})); pwa.ev = null; if (r.outcome === 'accepted') pwaHide(); return; }
-  const ipad = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  $('umc').innerHTML = `<button class="umx" id="umx" aria-label="Zavrieť">✕</button><div class="umart sm">${pose('hello', 'breathe', '-30 120 1372 1840')}</div>
-    <small>APLIKÁCIA</small><h2>Pridaj si Filo na plochu</h2><p>Filo sa potom otvorí ako bežná aplikácia, cez celú obrazovku a bez lišty prehliadača.</p>
-    <ol class="gsteps"><li><span>Ťukni na ikonu Zdieľať <svg class="shic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> ${ipad ? 'hore vpravo' : 'dolu v lište Safari'}.</span></li>
-      <li><span>Posuň sa nižšie a vyber „Pridať na plochu“.</span></li>
-      <li><span>Ťukni na „Pridať“. Filo nájdeš na ploche medzi aplikáciami.</span></li>
-      <li><span>${cloud.on ? 'Aplikácia na ploche má vlastné úložisko. Prihlás sa v nej do účtu a pokrok sa prenesie.' : 'Hotovo!'}</span></li></ol>`;
+  if (pwa.ev) return pwaPrompt();
+  $('umc').innerHTML = `<button class="umx" id="umx" aria-label="Zavrieť">✕</button><div class="umart sm"><img src="apple-touch-icon.png" alt="" class="appic"></div>
+    <small>APLIKÁCIA</small><h2>Pridaj si Filo na plochu</h2><p>Filo sa potom otvorí ako bežná aplikácia, cez celú obrazovku a bez lišty prehliadača.</p>${iosSteps()}`;
   $('umod').classList.add('on'); $('umx').onclick = closeUnit;
 }
 
@@ -1570,7 +1576,7 @@ function nodeTap(b) {
   }
 }
 document.addEventListener('click', e => { const p = $('pop'); if (p && !p.contains(e.target)) p.className = 'pop'; });
-function openPathPwa() { setTimeout(pwaBanner, 1800); }
+function openPathPwa() { setTimeout(accBanner, 1800); }
 function openPath(bump) {
   show('path'); go('path'); renderPath(); navLock(); openPathPwa();
   const fr = $('scroll').querySelector('.node.open'), sc = $('scroll');
@@ -1669,7 +1675,7 @@ function giftSvg(i, mode) {                                 /* closed | open | a
 let obStep = 1;
 function openOnboard() {
   obStep = 1; $('obM').innerHTML = pose('hello', 'breathe', '-30 120 1372 1840');
-  $('ob1').classList.add('on'); $('ob2').classList.remove('on'); $('ob3').classList.remove('on'); $('obBtn').classList.remove('ghost');
+  $('ob1').classList.add('on'); ['ob2', 'ob3', 'ob4'].forEach(i => $(i).classList.remove('on')); $('obBtn').classList.remove('ghost');
   $('obName').value = state.name || ''; $('obBtn').disabled = !$('obName').value.trim(); $('obBtn').textContent = 'Pokračovať';
   show('onboard'); setTimeout(() => $('obName').focus(), 400);
 }
@@ -1690,15 +1696,28 @@ $('obBtn').addEventListener('click', () => {
     $('ob1').classList.remove('on'); $('ob2').classList.add('on');
     const upd = () => $('obEst').innerHTML = estText(); drawGoals($('goals'), upd); upd();
     $('obBtn').textContent = 'Začať';
-  } else if (obStep === 2) {
-    store.set('goal', state.goal);
-    if (!cloud.on || cloud.user) return openPath();
-    obStep = 3; $('ob2').classList.remove('on'); $('ob3').classList.add('on'); $('obBtn').textContent = 'Teraz nie'; $('obBtn').classList.add('ghost');
-  } else { $('obBtn').classList.remove('ghost'); openPath(); }
+  } else if (obStep === 2) { store.set('goal', state.goal); obNext(2); }
+  else obNext(obStep);
 });
+function obNext(from) {                                     /* name → goal → account → install, skipping what does not apply */
+  ['ob2', 'ob3', 'ob4'].forEach(i => $(i).classList.remove('on'));
+  if (from < 3 && cloud.on && !cloud.user) {
+    obStep = 3; $('ob3').classList.add('on'); $('obBtn').textContent = 'Teraz nie'; $('obBtn').classList.add('ghost'); return;
+  }
+  if (from < 4 && pwaOffer()) {
+    obStep = 4; $('ob4').classList.add('on'); $('obM').innerHTML = '<img src="apple-touch-icon.png" alt="" class="obicon">';
+    if (pwa.ev) {
+      $('obInst').innerHTML = `<button class="btn" id="obPwa">Pridať na plochu</button>`;
+      $('obPwa').onclick = async () => { sfx.tap(); if (await pwaPrompt()) { toast('Filo je na ploche.'); obNext(4); } };
+      $('obBtn').textContent = 'Teraz nie'; $('obBtn').classList.add('ghost');
+    } else { $('obInst').innerHTML = iosSteps(); $('obBtn').textContent = 'Pokračovať'; $('obBtn').classList.remove('ghost'); }
+    return;
+  }
+  $('obBtn').classList.remove('ghost'); openPath();
+}
 $('obG').addEventListener('click', async () => {
   sfx.tap(); $('obErr').textContent = ''; $('obG').disabled = true;
-  try { await cloud.Au.signInWithPopup(cloud.auth, new cloud.Au.GoogleAuthProvider()); $('obBtn').classList.remove('ghost'); openPath(); toast('Prihlásený. Pokrok sa ukladá do účtu.'); }
+  try { await cloud.Au.signInWithPopup(cloud.auth, new cloud.Au.GoogleAuthProvider()); toast('Prihlásený. Pokrok sa ukladá do účtu.'); obNext(3); }
   catch (e) { $('obErr').textContent = authErr(e); }
   $('obG').disabled = false;
 });
@@ -1746,6 +1765,7 @@ function renderProf() {
     <div class="pfs"><div><b>${dn}<i>/${n}</i></b><span>lekcií</span></div><div><b>${state.credits}</b><span>kreditov</span></div><div><b>${state.time ? fmtTime(state.time) : '0 min'}</b><span>čas učenia</span></div><div><b>${dn ? avgAcc() + ' %' : '–'}</b><span>presnosť</span></div></div>
     ${courseDone() ? `<div class="pfdone"><div class="pfdt"><small>KURZ DOKONČENÝ</small><b>Gratulujeme!</b><span>${state.test ? `Záverečný test: ${state.test.best} %. ` : ''}Pozri si svoju kartu a pochváľ sa.</span></div><button class="btn" id="pfCert">Zobraziť kartu</button><button class="btn ghost" id="pfTest" style="margin-top:8px">Zopakovať test</button></div>` : ''}
     ${cloud.on ? `<div class="pfc acc"><h3>Účet</h3>${cloud.user ? `<p class="acm"><b>${esc2(cloud.user.email || 'Prihlásený')}</b><span id="accSt">${cloud.sync}</span></p><button class="btn ghost" id="pfAcc">Spravovať účet</button>` : `<p class="acm"><span>Prihlás sa a pokračuj na mobile, iPade aj počítači.</span></p><button class="btn" id="pfAcc">Prihlásiť sa</button>`}</div>` : ''}
+    ${pwaOffer() ? `<div class="pfc acc"><h3>Aplikácia</h3><p class="acm"><span>Pridaj si Filo na plochu a otváraj ho ako aplikáciu.</span></p><button class="btn ghost" id="pfPwa">Pridať na plochu</button></div>` : ''}
     <div class="pfc"><h3>Denný cieľ</h3><div id="pfDay"></div><div class="goals sm" id="pfGoals"></div><p class="obest" id="pfEst"></p></div>
     <div class="pfc"><h3>Postup</h3><div class="sbar big"><i style="width:${dn / n * 100}%"></i></div><p class="obest">${left ? `Zostáva ${left} ${left === 1 ? 'lekcia' : left < 5 ? 'lekcie' : 'lekcií'}.` : 'Všetky lekcie máš hotové.'}</p></div>
     <button class="btn ghost" id="pfReset">Začať odznova</button>${isAdmin() ? '<button class="devstar" id="devStar" aria-label="Menu vývojára">✦</button>' : ''}</div>`;
@@ -1761,6 +1781,7 @@ function renderProf() {
   if ($('devStar')) $('devStar').onclick = () => { if (isAdmin()) openDev(); };
   if ($('pfCert')) $('pfCert').onclick = () => { sfx.tap(); openCert(false); };
   if ($('pfAcc')) $('pfAcc').onclick = () => { sfx.tap(); openAccount(); };
+  if ($('pfPwa')) $('pfPwa').onclick = () => { sfx.tap(); pwaInstall(); };
   if ($('pfTest')) $('pfTest').onclick = () => { sfx.tap(); startLesson('def', true); };
   resetArm = false;
   $('pfReset').onclick = () => {
@@ -2052,7 +2073,7 @@ document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
   else if (k === 'welcome') openWelcome();
   else if (k === 'onboard') openOnboard();
 });
-const ADMIN_EMAILS = [];                          /* admin tools exist only for these signed-in accounts */
+const ADMIN_EMAILS = ["yehortsivka@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
 const isAdmin = () => !!(cloud.user && cloud.user.email && ADMIN_EMAILS.includes(cloud.user.email.toLowerCase()));
 let devTaps = 0, devT = 0;
 document.querySelectorAll('.word, .navlogo').forEach(w => w.addEventListener('click', () => {
