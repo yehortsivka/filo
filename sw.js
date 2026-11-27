@@ -1,5 +1,5 @@
 /* Filo service worker: network first (always the newest version online), cached copy when offline */
-const CACHE = 'filo-v4';
+const CACHE = 'filo-v5';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './ru.html', './manifest.webmanifest', './icon-192.png'])).catch(() => {}));

@@ -2162,7 +2162,7 @@ const TEST_N = 11;
 let TEST = false, TSAY = '', qMiss = false, testRes = [], doneMode = '';
 function testSteps() {
   return shuf(TEST_KEY).slice(0, TEST_N).map(k => {
-    const s = LESSONS[k.l].steps[k.i];
+    const s = LESSONS[k.l].steps.filter(x => !x.vocab)[k.i];   /* vocabulary steps (RU) don't shift the key tasks */
     if (k.one) return { ...s, items: [shuf(s.items)[0]], label: 'ВОПРОС', story: false };
     if (k.n) return { ...s, cards: shuf(s.cards).slice(0, k.n) };
     return { ...s };
