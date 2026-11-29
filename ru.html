@@ -331,6 +331,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .sbar.big{height:16px;border-radius:999px;background:var(--gray);overflow:hidden}.sbar.big i{display:block;height:100%;border-radius:999px;background:var(--cyan)}
 .obest{margin:10px 0 0;font-size:14.5px;font-weight:700;color:var(--muted);line-height:1.4}.obest b{color:var(--navy)}
 .btn.warn{background:var(--bad);color:#fff;box-shadow:0 5px 0 var(--bad-d);border-color:var(--bad)}
+.btn.ghost.warn{background:var(--bad);color:#fff;border-color:var(--bad);box-shadow:0 5px 0 var(--bad-d);font-size:inherit!important}
 .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .goals button{border:2px solid var(--gray);background:#fff;border-radius:16px;box-shadow:0 4px 0 var(--gray);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .goals b{font-size:20px;font-weight:900}.goals span{font-size:12.5px;font-weight:800;color:var(--muted)}
@@ -1247,7 +1248,13 @@ async function cloudPull() {
     const ref = cloud.F.doc(cloud.db, 'users', cloud.user.uid), d = await cloud.F.getDoc(ref);
     const L = localSnap(), lt = +(localStorage.getItem('filo__t') || 0);
     if (!d.exists()) return cloudPush();
-    const c = d.data(), C = JSON.parse(c.s || '{}'), M = mergeSnap(L, C, lt, c.t || 0), eq = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+    const c = d.data(), C = JSON.parse(c.s || '{}');
+    if (c.r && c.r > lt) {                                  /* progress was reset on another device: take the account copy as it is */
+      SYNC_KEYS.forEach(k => { if (k !== 'lang') localStorage.removeItem('filo_' + k); });
+      for (const k in C) localStorage.setItem('filo_' + k, JSON.stringify(C[k]));
+      localStorage.setItem('filo__t', String(c.t || c.r)); location.reload(); return;
+    }
+    const M = mergeSnap(L, C, lt, c.t || 0), eq = (x, y) => JSON.stringify(x) === JSON.stringify(y);
     const chL = SYNC_KEYS.some(k => !eq(M[k], L[k])), chC = SYNC_KEYS.some(k => !eq(M[k], C[k]));
     if (chL) { for (const k of SYNC_KEYS) if (M[k] !== undefined) localStorage.setItem('filo_' + k, JSON.stringify(M[k])); localStorage.setItem('filo__t', String(Math.max(lt, c.t || 0))); }
     if (chC) await cloudPush(); else setSync('Прогресс синхронизирован.');
@@ -1876,9 +1883,20 @@ function renderProf() {
   if ($('pfPwa')) $('pfPwa').onclick = () => { sfx.tap(); pwaInstall(); };
   if ($('pfTest')) $('pfTest').onclick = () => { sfx.tap(); startLesson('def', true); };
   resetArm = false;
-  $('pfReset').onclick = () => {
-    if (!resetArm) { resetArm = true; $('pfReset').textContent = 'Точно? Нажми ещё раз'; $('pfReset').classList.add('warn'); return; }
+  $('pfReset').onclick = async () => {
+    const b = $('pfReset');
+    if (b.disabled) return;
+    if (!resetArm) {
+      resetArm = true; sfx.tap(); b.textContent = 'Точно? Нажми ещё раз'; b.classList.add('warn');
+      clearTimeout(b._t); b._t = setTimeout(() => { resetArm = false; b.textContent = 'Начать заново'; b.classList.remove('warn'); }, 4000);
+      return;
+    }
+    clearTimeout(b._t); b.disabled = true; b.textContent = 'Удаляю прогресс…';
     ['seen', 'done', 'donelist', 'credits', 'name', 'goal', 'time', 'acc', 'evSeen', 'gifts', 'day', 'streak', 'test'].forEach(k => { try { localStorage.removeItem('filo_' + k); } catch (e) {} });
+    const now = Date.now(); try { localStorage.setItem('filo__t', String(now)); } catch (e) {}
+    if (cloud.user && cloud.F) {                            /* signed in: wipe the account copy too, or the next sync would bring the old progress back */
+      try { await Promise.race([cloud.F.setDoc(cloud.F.doc(cloud.db, 'users', cloud.user.uid), { s: JSON.stringify(localSnap()), t: now, r: now, e: cloud.user.email || '' }), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+    }
     location.reload();
   };
 }
