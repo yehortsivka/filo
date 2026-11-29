@@ -1649,8 +1649,8 @@ function gateShow(mode) {
   if (mode === 'wait') body = `<div class="gspin"></div><p>${GATE_T.wait}</p>`;
   else body = `<div class="gart">${pose(mode === 'no' ? 'think' : 'hello', 'breathe', '-30 120 1372 1840')}</div><h2>${mode === 'time' ? GATE_T.th : GATE_T.h}</h2>
     <p>${mode === 'no' ? GATE_T.no : mode === 'off' ? GATE_T.off : mode === 'time' ? GATE_T.tp : GATE_T.p}</p>${mode === 'no' ? `<div class="gme">${GATE_T.me} ${esc2(em)}</div>` : ''}
-    <div class="gbt"><a class="btn gwa" href="${mode === 'time' ? FEEDBACK_FORM : REG_FORM}" target="_blank" rel="noopener">${mode === 'time' ? GATE_T.fb : GATE_T.wa}</a>
-    ${mode === 'time' ? '' : mode === 'no' ? `<button class="btn" id="gAgain">${GATE_T.again}</button><button class="btn ghost" id="gOut">${GATE_T.other}</button>` : mode === 'off' ? `<button class="btn" id="gAgain">${GATE_T.again}</button>` : `<button class="btn" id="gLog">${GATE_T.login}</button>`}</div>
+    <div class="gbt"><a class="btn${mode === 'time' ? '' : ' gwa'}" href="${mode === 'time' ? FEEDBACK_FORM : REG_FORM}" target="_blank" rel="noopener">${mode === 'time' ? GATE_T.fb : GATE_T.wa}</a>
+    ${mode === 'time' ? `<button class="btn ghost" id="gOut">${GATE_T.other}</button>` : mode === 'no' ? `<button class="btn" id="gAgain">${GATE_T.again}</button><button class="btn ghost" id="gOut">${GATE_T.other}</button>` : mode === 'off' ? `<button class="btn" id="gAgain">${GATE_T.again}</button>` : `<button class="btn" id="gLog">${GATE_T.login}</button>`}</div>
     <div class="glang">${langs}</div>`;
   g.innerHTML = body; g.classList.add('on');
   if ($('gLog')) $('gLog').onclick = () => { sfx.tap(); cloud.mode = 'new'; cloud.gate = true; openAccount(); };   /* testers have no password yet: start with account creation */
