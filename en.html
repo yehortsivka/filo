@@ -454,6 +454,38 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .dev{position:absolute;inset:0;z-index:20;background:rgba(3,16,67,.5);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .2s}
 .dev.on{opacity:1;pointer-events:auto}
 .devc{background:#fff;border-radius:22px;padding:16px;width:100%;max-width:420px;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.dev .devc{max-width:min(1040px,96vw);max-height:94%}
+#app:has(.dev.on){max-width:none;height:var(--appH,100dvh);top:0;transform:none;border-radius:0}
+.devsec{border:2px solid var(--gray);border-radius:16px;padding:12px}
+.devst{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.devst b{font-size:16px;font-weight:900}
+.devst .lnk{border:0;background:none;color:var(--blue,#1565C0);font-weight:800;font-size:13px}
+.dtw{overflow:auto;max-height:52vh;border-radius:10px;border:1px solid var(--gray)}
+.dtab{border-collapse:collapse;width:100%;font-size:13px;font-weight:700;color:var(--navy)}
+.dtab th{position:sticky;top:0;background:var(--cyan-xl);text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;white-space:nowrap}
+.dtab td{padding:8px 10px;border-top:1px solid var(--gray);white-space:nowrap}
+.dtab td.em{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.dtab tr:hover td{background:#FAFBFD}
+.dtg{border:2px solid var(--gray);background:#fff;border-radius:999px;padding:4px 10px;font-weight:900;font-size:12px;color:var(--muted);cursor:pointer}
+.dtg.on{background:#E3F9EF;border-color:#2BB673;color:#0E8F6E}
+.dtg.adm{background:var(--navy);border-color:var(--navy);color:#fff;cursor:default}
+.devadd{display:flex;gap:8px;margin-bottom:8px}.devadd input{flex:1;min-width:0;border:2px solid var(--gray);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;font-size:14px}
+.devadd .btn{width:auto;padding:10px 16px;font-size:13px}
+.devtl{display:flex;flex-wrap:wrap;gap:6px}.devtl span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--gray);border-radius:999px;padding:4px 6px 4px 11px;font-size:12.5px;font-weight:800}
+.devtl span i{font-style:normal;color:var(--muted);font-weight:700}.devtl button{border:0;background:var(--gray);border-radius:50%;width:22px;height:22px;font-size:12px;line-height:1;cursor:pointer}
+.devsum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.devsum span{background:var(--cyan-xl);border:2px solid var(--cyan);border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:800}
+.gate{position:absolute;inset:0;z-index:18;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 24px calc(28px + env(safe-area-inset-bottom));gap:12px;overflow:auto}
+.gate.on{display:flex}
+.gate .gart{width:150px;height:200px}.gate .gart svg{width:100%;height:100%}
+.gate small{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--cyan-d)}
+.gate h2{font-size:25px;font-weight:900;margin:0;line-height:1.15}
+.gate p{color:var(--muted);font-weight:700;font-size:15px;line-height:1.45;margin:0;max-width:340px}
+.gate .gbt{display:grid;gap:10px;width:100%;max-width:340px;margin-top:6px}
+.gate a.btn{text-decoration:none;text-align:center}
+.gate .gwa{background:#25D366;color:#fff;box-shadow:0 5px 0 #1a9e4c}
+.gate .gme{font-size:13px;font-weight:800;color:var(--navy);background:var(--cyan-xl);border:2px solid var(--cyan);border-radius:12px;padding:8px 12px;max-width:340px;word-break:break-all}
+.gate .glang{display:flex;gap:6px;margin-top:10px}.gate .glang button{border:2px solid var(--gray);background:#fff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:12.5px}
+.gate .glang button.on{border-color:var(--navy)}
+.gate .gspin{width:36px;height:36px;border-radius:50%;border:4px solid var(--gray);border-top-color:var(--cyan-d);animation:spin 1s linear infinite}
 .devu:empty{display:none}.devu{margin:-2px 0 12px;font-size:13px;font-weight:700;color:var(--navy)}
 .devu .uh{font-weight:900;font-size:15px;margin:4px 0 8px}.devu .ur{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 11px;border:2px solid var(--gray);border-radius:12px;margin-bottom:6px;background:#fff}
 .devu .ur b{font-size:14px}.devu .ur span{color:var(--muted);font-size:12px}.devu .ur i{font-style:normal;text-align:right;font-weight:900}
@@ -1005,6 +1037,8 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
   </section>
 
   <!-- WELCOME -->
+  <section id="gate" class="gate" aria-label="Closed testing"></section>
+
   <section id="welcome" class="screen" aria-label="Welcome">
     <span class="evsnow"></span>
     <div class="stage">
@@ -1048,7 +1082,10 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
   <!-- DEV MENU (hidden: star in profile or 3 taps on the logo) -->
   <div class="umod" id="umod"><div class="umc" id="umc"></div></div>
   <div class="dev" id="dev"><div class="devc"><div class="devh"><b>✦ Menu vývojára</b><button id="devX" aria-label="Close">✕</button></div>
-    <button class="btn" id="devUb">Používatelia</button><div class="devu" id="devU"></div>
+    <div class="devsec"><div class="devst"><b>Používatelia</b><button class="lnk" id="devUb">↻ Obnoviť</button></div><div id="devU"></div></div>
+    <div class="devsec"><div class="devst"><b>Testeri (uzavreté testovanie)</b></div>
+      <div class="devadd"><input id="devTE" type="email" placeholder="e-mail testera" autocomplete="off"><button class="btn" id="devTA">Pridať</button></div><div class="devtl" id="devT"></div></div>
+    <small>NÁSTROJE</small>
     <button class="btn" data-dev="all">Prejsť všetky lekcie</button>
     <button class="btn navy" data-dev="finish">Dokončiť kurz a ukázať kartu</button>
     <button class="btn ghost" data-dev="p1">Prejsť len 1. časť</button>
@@ -1273,8 +1310,9 @@ async function cloudInit() {
       cloud.user = u; cloud.ready = true; if (u) pwaHide(); else setTimeout(accBanner, 1800); if ($('wLogin')) $('wLogin').hidden = !!u || wMode !== 'intro';
       if ($('pProf') && $('pProf').innerHTML) renderProf();
       if (u) cloudPull();
+      if (splashGone) gateCheck();
     });
-  } catch (e) { cloud.on = false; }
+  } catch (e) { cloud.on = false; if (splashGone) gateCheck(); }
 }
 const AUTH_ERR = {
   'auth/invalid-credential': 'Wrong e-mail or password.', 'auth/wrong-password': 'Wrong e-mail or password.', 'auth/user-not-found': 'There is no account with this e-mail.',
@@ -1436,6 +1474,7 @@ function endSplash() {
   if (splashGone) return; splashGone = true;
   if (!hopIn) enterSound();
   if (!state.seen && !store.get('lang', null)) openLang(); else if (!state.seen) openWelcome(); else if (!state.name) openOnboard(); else openPath();
+  gateCheck();
 }
 const RP = (n, a, b, c) => n === 1 ? a : (c || b);
 /* ---------- LANGUAGE (sk = index.html, ru = ru.html, en = en.html) ---------- */
@@ -1570,6 +1609,57 @@ function openUnit(ui) {
   };
 }
 function closeUnit(silent) { if (silent !== true) sfx.tap(); $('umod').classList.remove('on'); }
+/* ---------- CLOSED TESTING: only accounts on the testers list (or admins) get into the app ---------- */
+const GATE_T = {
+  k: 'CLOSED TESTING',
+  h: 'Filo is in closed testing for now',
+  p: 'Right now only a group of selected testers is trying the app. If you want to join, message the manager on WhatsApp and send them the e-mail you will sign in to Filo with.',
+  wa: 'Message the manager',
+  waMsg: 'Ahoj, chcem sa zapojiť do testovania aplikácie Filo. Môj e-mail: ',
+  login: 'I have access, sign in',
+  no: 'This account is not on the testers list yet. Send this e-mail to the manager and once they add you, tap Check again.',
+  me: 'Signed in as',
+  again: 'Check again',
+  other: 'Sign in with another account',
+  wait: 'Checking access…',
+  off: 'Could not check your access. Check your internet connection and try again.'
+};
+const WA_NUM = '380677867344';
+let gateTok = (() => { try { return localStorage.getItem('filo_tok'); } catch (e) { return null; } })(), gateMode = '';
+const setTok = v => { gateTok = v; try { v ? localStorage.setItem('filo_tok', v) : localStorage.removeItem('filo_tok'); } catch (e) {} };
+function gateShow(mode) {
+  const g = $('gate'); if (gateMode === mode && g.classList.contains('on')) return; gateMode = mode;
+  const u = cloud.user, em = u && u.email ? u.email : '';
+  const wa = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(GATE_T.waMsg + (em || ''))}`;
+  const langs = [['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-gl="${k}" class="${k === LANG ? 'on' : ''}">${n}</button>`).join('');
+  let body = '';
+  if (mode === 'wait') body = `<div class="gspin"></div><p>${GATE_T.wait}</p>`;
+  else body = `<div class="gart">${pose(mode === 'no' ? 'think' : 'hello', 'breathe', '-30 120 1372 1840')}</div><small>${GATE_T.k}</small><h2>${GATE_T.h}</h2>
+    <p>${mode === 'no' ? GATE_T.no : mode === 'off' ? GATE_T.off : GATE_T.p}</p>${mode === 'no' ? `<div class="gme">${GATE_T.me} ${esc2(em)}</div>` : ''}
+    <div class="gbt"><a class="btn gwa" href="${wa}" target="_blank" rel="noopener">${GATE_T.wa}</a>
+    ${mode === 'no' ? `<button class="btn" id="gAgain">${GATE_T.again}</button><button class="btn ghost" id="gOut">${GATE_T.other}</button>` : mode === 'off' ? `<button class="btn" id="gAgain">${GATE_T.again}</button>` : `<button class="btn" id="gLog">${GATE_T.login}</button>`}</div>
+    <div class="glang">${langs}</div>`;
+  g.innerHTML = body; g.classList.add('on');
+  if ($('gLog')) $('gLog').onclick = () => { sfx.tap(); cloud.mode = 'login'; openAccount(); };
+  if ($('gAgain')) $('gAgain').onclick = () => { sfx.tap(); gateMode = ''; if (!cloud.on) location.reload(); else gateCheck(true); };
+  if ($('gOut')) $('gOut').onclick = async () => { sfx.tap(); try { await cloud.Au.signOut(cloud.auth); } catch (e) {} setTok(null); gateCheck(); };
+  g.querySelectorAll('[data-gl]').forEach(b => b.onclick = () => { if (b.dataset.gl !== LANG) setLang(b.dataset.gl); });
+}
+function gateHide() { gateMode = ''; $('gate').classList.remove('on'); }
+async function gateCheck(force) {
+  if (window.__devTest) return gateHide();
+  if (!cloud.on) return gateTok ? gateHide() : gateShow('off');   /* offline: a tester who was already let in keeps access */
+  if (!cloud.ready) return gateTok ? gateHide() : gateShow('wait');
+  const u = cloud.user;
+  if (!u) { setTok(null); return gateShow('login'); }
+  const em = (u.email || '').toLowerCase();
+  if (ADMIN_EMAILS.includes(em)) { setTok(em); return gateHide(); }
+  if (gateTok === em && !force) gateHide(); else if (force) gateShow('wait');
+  try {
+    const d = await cloud.F.getDoc(cloud.F.doc(cloud.db, 'testers', em));
+    if (d.exists()) { setTok(em); gateHide(); } else { setTok(null); gateShow('no'); }
+  } catch (e) { if (gateTok !== em) gateShow('no'); }
+}
 $('umod').addEventListener('click', e => { if (e.target === $('umod')) closeUnit(); });
 
 function renderPath() {
@@ -2140,7 +2230,7 @@ function openDev() {
   if (!isAdmin() && !window.__devTest) return;
   $('devL').innerHTML = LIVE().map(n => `<button data-l="${n.id}">${n.label}</button>`).join('');
   $('devL').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { $('dev').classList.remove('on'); startLesson(b.dataset.l); });
-  $('dev').classList.add('on');
+  $('dev').classList.add('on'); devLoad();
 }
 function devSet(ids) {
   state.done = ids; store.set('donelist', ids);
@@ -2151,20 +2241,42 @@ function devSet(ids) {
   state.test = ids.includes('def') ? (state.test || { best: 100, last: 100 }) : null; store.set('test', state.test);
 }
 $('devX').onclick = () => $('dev').classList.remove('on');
-$('devUb').onclick = async () => {                          /* admin only: Firestore rules let just the admin e-mail read everyone */
-  const box = $('devU'); sfx.tap();
-  if (!cloud.user || !cloud.F) { box.innerHTML = '<div class="uh">Najprv sa prihlás do účtu.</div>'; return; }
-  box.innerHTML = '<div class="uh">Načítavam…</div>';
+async function devLoad() {                                 /* admin only: Firestore rules let just the admin e-mails read everyone */
+  const box = $('devU'), tl = $('devT');
+  if (!cloud.user || !cloud.F) { box.innerHTML = '<div class="devsum"><span>Najprv sa prihlás do účtu.</span></div>'; tl.innerHTML = ''; return; }
+  box.innerHTML = '<div class="devsum"><span>Načítavam…</span></div>';
   try {
-    const q = await cloud.F.getDocs(cloud.F.collection(cloud.db, 'users')), L = LIVE().map(n => n.id), rows = [];
-    q.forEach(d => { const x = d.data(); let s = {}; try { s = JSON.parse(x.s || '{}'); } catch (e) {}
-      rows.push({ e: x.e || '', t: x.t || 0, name: s.name || '—', n: (s.donelist || []).filter(i => L.includes(i)).length, test: s.test && s.test.best, lang: s.lang || 'sk' }); });
+    const [qu, qt] = await Promise.all([cloud.F.getDocs(cloud.F.collection(cloud.db, 'users')), cloud.F.getDocs(cloud.F.collection(cloud.db, 'testers')).catch(() => null)]);
+    const L = LIVE().map(n => n.id), rows = [], T = new Set();
+    if (qt) qt.forEach(d => T.add(d.id));
+    qu.forEach(d => { const x = d.data(); let s = {}; try { s = JSON.parse(x.s || '{}'); } catch (e) {}
+      rows.push({ e: (x.e || '').toLowerCase(), t: x.t || 0, name: s.name || '—', n: (s.donelist || []).filter(i => L.includes(i)).length, cr: s.credits || 0, test: s.test && s.test.best, lang: s.lang || 'sk', min: Math.round((s.time || 0) / 60) }); });
     rows.sort((a, b) => b.t - a.t);
-    const dt = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
-    box.innerHTML = `<div class="uh">Používateľov s účtom: ${rows.length}</div>` + rows.map(r =>
-      `<div class="ur"><b>${esc(r.name)}</b><i>${r.n}/${L.length}</i><span>${esc(r.e || 'e-mail sa uloží pri ďalšom prihlásení')}</span><span>${r.lang.toUpperCase()}${r.test != null ? ' · test ' + r.test + ' %' : ''} · ${dt(r.t)}</span></div>`).join('');
-  } catch (e) { box.innerHTML = '<div class="uh">Nemám prístup. Skontroluj pravidlá Firestore.</div>'; }
-};
+    const dt = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'numeric', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+    const week = Date.now() - 7 * 864e5, act = rows.filter(r => r.t > week).length, fin = rows.filter(r => r.n === L.length).length;
+    const reg = new Set(rows.map(r => r.e));
+    box.innerHTML = `<div class="devsum"><span>Účtov: ${rows.length}</span><span>Aktívni za 7 dní: ${act}</span><span>Dokončili kurz: ${fin}</span><span>Testerov: ${T.size}</span></div>
+      <div class="dtw"><table class="dtab"><thead><tr><th>Meno</th><th>E-mail</th><th>Lessons</th><th>Credits</th><th>Čas</th><th>Test</th><th>Language</th><th>Posledná aktivita</th><th>Prístup</th></tr></thead><tbody>${rows.map(r => {
+        const adm = ADMIN_EMAILS.includes(r.e), on = T.has(r.e);
+        return `<tr><td>${esc(r.name)}</td><td class="em" title="${esc(r.e)}">${esc(r.e || '—')}</td><td>${r.n}/${L.length}</td><td>${r.cr}</td><td>${r.min} min</td><td>${r.test != null ? r.test + ' %' : '—'}</td><td>${r.lang.toUpperCase()}</td><td>${dt(r.t)}</td>
+          <td>${adm ? '<span class="dtg adm">admin</span>' : r.e ? `<button class="dtg${on ? ' on' : ''}" data-te="${esc(r.e)}">${on ? '✓ tester' : '+ pridať'}</button>` : '—'}</td></tr>`; }).join('')}</tbody></table></div>`;
+    tl.innerHTML = T.size ? [...T].sort().map(e => `<span>${esc(e)}${reg.has(e) ? '' : ' <i>· ešte sa neprihlásil</i>'}<button data-tx="${esc(e)}" aria-label="Odobrať">✕</button></span>`).join('') : '<span>Zatiaľ žiadni testeri.</span>';
+    box.querySelectorAll('[data-te]').forEach(b => b.onclick = () => devTester(b.dataset.te, !T.has(b.dataset.te)));
+    tl.querySelectorAll('[data-tx]').forEach(b => b.onclick = () => devTester(b.dataset.tx, false));
+  } catch (e) { box.innerHTML = '<div class="devsum"><span>Nemám prístup. Skontroluj pravidlá Firestore.</span></div>'; }
+}
+async function devTester(em, add) {
+  em = String(em || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('Check your e-mail.');
+  sfx.tap();
+  try {
+    const ref = cloud.F.doc(cloud.db, 'testers', em);
+    if (add) await cloud.F.setDoc(ref, { added: Date.now(), by: cloud.user.email || '' }); else await cloud.F.deleteDoc(ref);
+    toast(add ? 'Tester pridaný.' : 'Tester odobratý.'); devLoad();
+  } catch (e) { toast('Nepodarilo sa uložiť. Skontroluj pravidlá Firestore.'); }
+}
+$('devUb').onclick = () => { sfx.tap(); devLoad(); };
+$('devTA').onclick = () => { const e = $('devTE').value; devTester(e, true).then(() => { $('devTE').value = ''; }); };
+$('devTE').addEventListener('keydown', e => { if (e.key === 'Enter') $('devTA').click(); });
 document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
   sndInit(); const k = b.dataset.s;
   setTimeout(() => {
@@ -2201,7 +2313,7 @@ document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
   else if (k === 'welcome') openWelcome();
   else if (k === 'onboard') openOnboard();
 });
-const ADMIN_EMAILS = ["yehortsivka@gmail.com","melyaschool11@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
+const ADMIN_EMAILS = ["yehortsivka@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
 const isAdmin = () => !!(cloud.user && cloud.user.email && ADMIN_EMAILS.includes(cloud.user.email.toLowerCase()));
 let devTaps = 0, devT = 0;
 document.querySelectorAll('.word, .navlogo').forEach(w => w.addEventListener('click', () => {
