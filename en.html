@@ -2155,7 +2155,7 @@ document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
   else if (k === 'welcome') openWelcome();
   else if (k === 'onboard') openOnboard();
 });
-const ADMIN_EMAILS = ["yehortsivka@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
+const ADMIN_EMAILS = ["yehortsivka@gmail.com","melyaschool11@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
 const isAdmin = () => !!(cloud.user && cloud.user.email && ADMIN_EMAILS.includes(cloud.user.email.toLowerCase()));
 let devTaps = 0, devT = 0;
 document.querySelectorAll('.word, .navlogo').forEach(w => w.addEventListener('click', () => {
