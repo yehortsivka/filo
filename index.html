@@ -451,11 +451,9 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .aclinks{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 .revk.tst{background:var(--cyan);color:var(--navy)}
 .revk{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em}
-.dev{position:absolute;inset:0;z-index:20;background:rgba(3,16,67,.5);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .2s}
-.dev.on{opacity:1;pointer-events:auto}
-.devc{background:#fff;border-radius:22px;padding:16px;width:100%;max-width:420px;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.dev .devc{max-width:min(1040px,96vw);max-height:94%}
-#app:has(.dev.on){max-width:none;height:var(--appH,100dvh);top:0;transform:none;border-radius:0}
+.devp .devc{display:flex;flex-direction:column;gap:10px;max-width:none;max-height:none;overflow:visible;padding:0;background:none;border-radius:0}
+.devp .devh{display:block;margin-bottom:6px}.devp .devh small{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--cyan-d)}.devp .devh h1{margin:2px 0 0;font-size:28px;font-weight:900}
+@media (min-width:768px){#path #dev.scroll{padding-left:max(24px,calc(50% - 540px));padding-right:max(24px,calc(50% - 540px))}}
 .devsec{border:2px solid var(--gray);border-radius:16px;padding:12px}
 .devst{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.devst b{font-size:16px;font-weight:900}
 .devst .lnk{border:0;background:none;color:var(--blue,#1565C0);font-weight:800;font-size:13px}
@@ -1079,27 +1077,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
       <div class="cgain" id="cgain"><span id="cgN">+0</span><small>kredity</small></div>
       <button class="cfxnext" id="cfxBtn" aria-label="Pokračovať"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
-  <!-- DEV MENU (hidden: star in profile or 3 taps on the logo) -->
   <div class="umod" id="umod"><div class="umc" id="umc"></div></div>
-  <div class="dev" id="dev"><div class="devc"><div class="devh"><b>✦ Menu vývojára</b><button id="devX" aria-label="Zavrieť">✕</button></div>
-    <div class="devsec"><div class="devst"><b>Používatelia</b><button class="lnk" id="devUb">↻ Obnoviť</button></div><div id="devU"></div></div>
-    <div class="devsec"><div class="devst"><b>Testeri (uzavreté testovanie)</b></div>
-      <div class="devadd"><input id="devTE" type="email" placeholder="e-mail testera" autocomplete="off"><button class="btn" id="devTA">Pridať</button></div><div class="devtl" id="devT"></div></div>
-    <small>NÁSTROJE</small>
-    <button class="btn" data-dev="all">Prejsť všetky lekcie</button>
-    <button class="btn navy" data-dev="finish">Dokončiť kurz a ukázať kartu</button>
-    <button class="btn ghost" data-dev="p1">Prejsť len 1. časť</button>
-    <small>TESTOVAŤ ANIMÁCIE · POSTUP SA NEZMENÍ</small><div class="devl" id="devA">
-      <button data-a="chest">Otvorenie truhlice</button><button data-a="coins">Mince do počítadla</button><button data-a="react">Reakcie Filo v hovore</button>
-      <button data-a="recap">Zhrnutie lekcie</button><button data-a="win">Obrazovka výhry</button><button data-a="cert">Záverečná karta</button>
-      <button data-a="event">Zimný event: privítanie</button><button data-a="gift">Otvorenie darčeka</button><button data-a="splash">Úvodná animácia</button><button data-a="welcome">Privítanie Filo</button><button data-a="onboard">Meno a denný cieľ</button></div>
-    <small>VYPOČUŤ ZVUKY</small><div class="devl" id="devS">
-      <button data-s="tap">Klik</button><button data-s="pick">Výber v úlohe</button><button data-s="drag">Karty v poradí</button><button data-s="sel">Výber mimo úlohy</button>
-      <button data-s="ok">Správne</button><button data-s="bad">Nesprávne</button><button data-s="win">Koniec lekcie</button><button data-s="say">Filo hovorí</button><button data-s="coin">Mince</button>
-      <button data-s="chest">Truhlica</button><button data-s="gift">Darček</button><button data-s="xmas">Zimná stránka</button><button data-s="tree">Stromček</button></div>
-    <small>OTVORIŤ LEKCIU</small><div class="devl" id="devL"></div>
-    <button class="btn ghost" data-dev="reset">Vymazať postup (meno ostane)</button>
-    <button class="btn ghost" data-dev="wipe">Vymazať úplne všetko (ako prvé spustenie)</button></div></div>
 
   <!-- CERTIFICATE -->
   <section id="cert" class="screen" aria-label="Kurz dokončený">
@@ -1120,13 +1098,32 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
     <div class="scroll pane" id="pProf" data-pane="prof"></div>
     <div class="scroll pane" id="pShop" data-pane="shop"></div>
     <div class="scroll pane" id="pCred" data-pane="cred"></div>
+      <div class="scroll pane devp" id="dev" data-pane="dev"><div class="devc"><div class="devh"><small>VÝVOJÁR</small><h1>Menu vývojára</h1></div>
+        <div class="devsec"><div class="devst"><b>Používatelia</b><button class="lnk" id="devUb">↻ Obnoviť</button></div><div id="devU"></div></div>
+        <div class="devsec"><div class="devst"><b>Testeri (uzavreté testovanie)</b></div>
+          <div class="devadd"><input id="devTE" type="email" placeholder="e-mail testera" autocomplete="off"><button class="btn" id="devTA">Pridať</button></div><div class="devtl" id="devT"></div></div>
+        <small>NÁSTROJE</small>
+        <button class="btn" data-dev="all">Prejsť všetky lekcie</button>
+        <button class="btn navy" data-dev="finish">Dokončiť kurz a ukázať kartu</button>
+        <button class="btn ghost" data-dev="p1">Prejsť len 1. časť</button>
+        <small>TESTOVAŤ ANIMÁCIE · POSTUP SA NEZMENÍ</small><div class="devl" id="devA">
+          <button data-a="chest">Otvorenie truhlice</button><button data-a="coins">Mince do počítadla</button><button data-a="react">Reakcie Filo v hovore</button>
+          <button data-a="recap">Zhrnutie lekcie</button><button data-a="win">Obrazovka výhry</button><button data-a="cert">Záverečná karta</button>
+          <button data-a="event">Zimný event: privítanie</button><button data-a="gift">Otvorenie darčeka</button><button data-a="splash">Úvodná animácia</button><button data-a="welcome">Privítanie Filo</button><button data-a="onboard">Meno a denný cieľ</button></div>
+        <small>VYPOČUŤ ZVUKY</small><div class="devl" id="devS">
+          <button data-s="tap">Klik</button><button data-s="pick">Výber v úlohe</button><button data-s="drag">Karty v poradí</button><button data-s="sel">Výber mimo úlohy</button>
+          <button data-s="ok">Správne</button><button data-s="bad">Nesprávne</button><button data-s="win">Koniec lekcie</button><button data-s="say">Filo hovorí</button><button data-s="coin">Mince</button>
+          <button data-s="chest">Truhlica</button><button data-s="gift">Darček</button><button data-s="xmas">Zimná stránka</button><button data-s="tree">Stromček</button></div>
+        <small>OTVORIŤ LEKCIU</small><div class="devl" id="devL"></div>
+        <button class="btn ghost" data-dev="reset">Vymazať postup (meno ostane)</button>
+        <button class="btn ghost" data-dev="wipe">Vymazať úplne všetko (ako prvé spustenie)</button></div></div>
     <nav class="nav">
       <div class="navlogo" aria-hidden="true"><svg viewBox="320 262 1235 668" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M421.733 879.346C394.381 886.36 350.197 887.762 337.573 861.813C327.754 842.176 336.872 769.938 339.677 747.496C344.586 709.624 348.093 671.751 352.301 633.178C354.405 613.541 357.21 593.903 357.912 574.266C357.912 572.162 357.21 565.85 356.509 563.746C355.106 562.343 346.69 556.031 345.288 554.629C334.768 544.81 327.754 530.082 327.053 516.055C326.352 499.223 332.664 480.989 342.482 466.962C353.002 453.637 369.133 445.221 383.861 437.506C390.874 401.037 397.888 363.866 412.616 328.799C418.226 315.474 424.538 300.746 435.76 290.927C446.28 282.511 459.605 277.602 472.93 275.498C504.49 270.589 537.453 271.991 569.715 270.589C596.365 269.186 682.629 262.874 705.773 277.602C711.384 281.109 715.592 288.122 716.995 295.135C719.8 304.253 720.501 314.071 721.203 323.89C721.904 335.813 721.904 348.437 718.397 360.359C716.995 367.373 712.085 374.386 705.773 377.893C693.851 384.205 679.824 386.309 666.499 384.906C658.083 384.205 650.368 382.101 642.653 381.399C622.315 379.295 602.677 376.49 583.04 374.386C569.715 372.983 536.05 372.282 526.232 380.698C519.92 386.309 514.309 412.258 512.205 421.375C511.504 426.986 507.296 452.935 508.698 459.247C508.698 459.949 510.802 459.949 511.504 459.949C525.531 462.053 539.557 462.053 552.883 461.351C584.443 460.65 616.003 458.546 646.861 459.247C656.68 459.949 666.499 460.65 676.317 463.455C680.525 464.858 684.032 467.663 686.837 470.469C691.747 476.079 693.851 483.093 695.253 489.405C698.76 511.146 699.461 556.031 682.629 570.058C667.901 581.981 613.899 579.175 595.664 579.175C574.624 578.474 553.584 577.071 532.544 577.071C521.322 577.071 507.296 577.773 500.282 586.189C493.97 593.903 491.866 603.722 489.061 613.541C475.034 666.842 468.021 721.546 463.112 776.25C460.306 800.096 459.605 823.941 453.293 846.384C450.488 854.8 447.682 863.216 442.072 869.528C436.461 874.437 429.448 877.944 421.733 879.346Z" fill="#06133E"/><path d="M822.991 900.763C807.012 919.91 766.02 922.495 742.548 912.752C729.786 907.038 717.534 896.19 711.368 883.726C705.936 871.335 704.389 857.109 704.97 843.835C704.863 770.501 720.964 698.039 724.598 624.337C726.124 594.122 723.177 564.204 720.963 534.357C718.309 501.505 718.66 468.211 725.612 435.574C729.71 416.725 741.949 397.946 757.784 387.672C777.579 374.83 804.859 376.064 827.448 379.794C848.57 383.378 867.057 398.55 874.693 418.566C881.154 435.504 880.062 453.911 877.577 471.439C873.27 514.708 863.829 557.466 858.861 599.929C852.212 651.853 853.702 703.846 852.186 756.281C851.469 793.242 849.213 830.79 838.962 866.802C835.594 878.317 831.346 891.225 822.991 900.763Z" fill="#06133E"/><path d="M981.698 866.802C962.498 869.49 915.346 873.907 901.523 860.453C894.97 854.468 892.889 844.858 890.798 835.985C882.482 796.808 884.504 756.297 888.736 715.815C893.157 661.332 902.727 607.655 908.623 553.192C915.175 504.634 915.842 455.26 912.088 405.825C910.186 382.951 905.346 359.299 912.277 337.281C916.101 327.013 922.863 317.523 931.069 310.263C951.215 292.109 992.612 283.086 1015.28 296.659C1020.39 300.414 1025.49 304.905 1029.84 310.123C1035.62 318.309 1037.68 329.393 1039.01 340.467C1040.96 359.657 1039.96 379.544 1039.69 399.441C1037.26 470.167 1031.88 540.853 1025.77 611.529C1022.24 654.231 1017.97 697.66 1011.51 739.586C1021.24 738.028 1025.75 738.42 1035.71 736.68C1043.83 736.053 1051.41 733.789 1058.79 733.151C1090.51 730.632 1095.93 724.66 1126.89 724.341C1143.92 723.437 1159.47 727.356 1167.18 743.312C1171.91 763.392 1190.66 796.987 1174.91 816.677C1157.95 837.879 1126.89 840 1095.95 843.093C1055.51 847.136 1021.6 859.602 981.698 866.802Z" fill="#06133E"/><path d="M1475.54 828.015C1363.78 937.691 1198.13 852.38 1166.37 690.965C1144.21 578.04 1172.43 435.07 1248.62 356.55C1313.39 290.586 1419.67 284.691 1482 352.533C1589.42 469.613 1589.21 717.359 1475.54 828.015ZM1286.63 487.526C1225.37 647.242 1337.87 835.985 1420.02 708.885C1463.31 641.903 1465.32 517.05 1419.92 451.536C1390.7 399.441 1314.16 416.585 1286.63 487.526Z" fill="#06133E"/></svg></div>
       <button class="cur" data-go="path" aria-label="Lekcie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Lekcie</span></button>
       <button data-go="mat" aria-label="Materiály"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/></svg><span>Materiály</span></button>
       <button data-go="shop" aria-label="Darčeky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="5" rx="1"/><path d="M5 13.5V20h14v-6.5M12 8.5V20M12 8.5C10.5 5.5 7 4.5 6.5 6.5S9 8.5 12 8.5c3 0 6 0 5.5-2S13.5 5.5 12 8.5z"/></svg><span>Darčeky</span></button>
       <button data-go="prof" aria-label="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>Profil</span></button>
-      <button id="navDev" class="navdev" aria-label="Vývojár" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span>Vývojár</span></button>
+      <button id="navDev" class="navdev" data-go="dev" aria-label="Vývojár" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span>Vývojár</span></button>
     </nav>
     <aside class="side" id="side"></aside>
   </section>
@@ -1918,7 +1915,7 @@ function go(pane) {
   document.querySelectorAll('#path .pane').forEach(p => p.classList.toggle('on', p.dataset.pane === pane));
   document.querySelectorAll('.nav [data-go]').forEach(b => b.classList.toggle('cur', b.dataset.go === pane));
   $('pop') && ($('pop').className = 'pop');
-  ({ mat: renderMat, prof: renderProf, shop: renderShop, cred: renderCred }[pane] || (() => {}))();
+  ({ mat: renderMat, prof: renderProf, shop: renderShop, cred: renderCred, dev: renderDev }[pane] || (() => {}))();
   const p = document.querySelector(`#path .pane[data-pane="${pane}"]`); if (pane !== 'path') p.scrollTop = 0;
 }
 document.querySelectorAll('.nav [data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.go !== 'shop') sfx.sel(); b.dataset.go === 'shop' ? openEvent() : go(b.dataset.go); }));
@@ -2223,12 +2220,14 @@ $('cfxBtn').addEventListener('click', e => { e.stopPropagation(); closeFx(); });
 $('cfx').addEventListener('click', closeFx);
 
 /* --- hidden developer menu --- */
-function openDev() {
-  if (!isAdmin() && !window.__devTest) return;
+function renderDev() {                                    /* developer page: a normal tab, admins only */
+  if (!isAdmin() && !window.__devTest) return go('path');
   $('devL').innerHTML = LIVE().map(n => `<button data-l="${n.id}">${n.label}</button>`).join('');
-  $('devL').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { $('dev').classList.remove('on'); startLesson(b.dataset.l); });
-  $('dev').classList.add('on'); devLoad();
+  $('devL').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { devLeave(); startLesson(b.dataset.l); });
+  devLoad();
 }
+const openDev = () => { if (isAdmin() || window.__devTest) { openPath(); go('dev'); } };
+const devLeave = () => { if (paneNow === 'dev') go('path'); };
 function devSet(ids) {
   state.done = ids; store.set('donelist', ids);
   const L = LIVE().filter(n => ids.includes(n.id)), ch = CHESTS().filter(n => ids.includes(n.id));
@@ -2237,7 +2236,6 @@ function devSet(ids) {
   state.acc = Object.fromEntries(L.map(n => [n.id, 100])); store.set('acc', state.acc);
   state.test = ids.includes('def') ? (state.test || { best: 100, last: 100 }) : null; store.set('test', state.test);
 }
-$('devX').onclick = () => $('dev').classList.remove('on');
 async function devLoad() {                                 /* admin only: Firestore rules let just the admin e-mails read everyone */
   const box = $('devU'), tl = $('devT');
   if (!cloud.user || !cloud.F) { box.innerHTML = '<div class="devsum"><span>Najprv sa prihlás do účtu.</span></div>'; tl.innerHTML = ''; return; }
@@ -2282,9 +2280,8 @@ document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
     else play(k, .5, 1, 0, 0);
   }, 60);
 });
-$('dev').addEventListener('click', e => { if (e.target === $('dev')) $('dev').classList.remove('on'); });
 document.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => {
-  const all = UNITS.flatMap(u => u.nodes).map(n => n.id), k = b.dataset.dev; $('dev').classList.remove('on');
+  const all = UNITS.flatMap(u => u.nodes).map(n => n.id), k = b.dataset.dev; devLeave();
   if (k === 'all') { devSet(all.filter(i => i !== 'def')); openPath(); }
   else if (k === 'finish') { devSet(all); navLock(); openCert(true); }
   else if (k === 'p1') { devSet(UNITS[0].nodes.map(n => n.id)); openPath(); }
@@ -2293,7 +2290,7 @@ document.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => {
 });
 
 document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
-  const k = b.dataset.a; $('dev').classList.remove('on');
+  const k = b.dataset.a; devLeave();
   const lid = (LIVE().find(n => state.done.includes(n.id)) || LIVE()[0]).id;
   if (k === 'chest') { openPath(); chestFx({ id: '__dev', label: 'Test truhlice', dev: 1 }); }
   else if (k === 'coins') { openPath(); setTimeout(() => coinRain(state.credits, 0), 400); }
@@ -2312,8 +2309,7 @@ document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
 });
 const ADMIN_EMAILS = ["yehortsivka@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
 const isAdmin = () => !!(cloud.user && cloud.user.email && ADMIN_EMAILS.includes(cloud.user.email.toLowerCase()));
-const devNav = () => { $('navDev').hidden = !isAdmin(); };   /* developer tab: visible only to admin accounts */
-$('navDev').onclick = () => { if (isAdmin()) { sfx.sel(); openDev(); } };
+const devNav = () => { $('navDev').hidden = !isAdmin(); if (!isAdmin() && paneNow === 'dev') go('path'); };   /* developer tab: visible only to admin accounts */
 document.querySelectorAll('.word, .navlogo').forEach(w => w.addEventListener('click', () => {
   if ($('path').classList.contains('on')) {                /* logo = home: back to the lesson path */
     if (paneNow !== 'path') { sfx.sel(); go('path'); }
