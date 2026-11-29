@@ -1613,30 +1613,28 @@ function closeUnit(silent) { if (silent !== true) sfx.tap(); $('umod').classList
 const GATE_T = {
   k: 'ЗАКРЫТОЕ ТЕСТИРОВАНИЕ',
   h: 'Filo на закрытом тестировании',
-  p: 'Сейчас приложение пробует только группа избранных тестировщиков. Если хочешь присоединиться, напиши менеджеру в WhatsApp и отправь ему e-mail, с которым войдёшь в Filo.',
-  wa: 'Написать менеджеру',
-  waMsg: 'Ahoj, chcem sa zapojiť do testovania aplikácie Filo. Môj e-mail: ',
+  p: 'Сейчас приложение пробует только группа избранных тестировщиков. Если хочешь присоединиться, заполни короткую форму регистрации. Когда мы тебя добавим, войди с e-mail, который указал(а) в ней.',
+  wa: 'Зарегистрироваться',
   login: 'У меня есть доступ, войти',
-  no: 'Этого аккаунта ещё нет в списке тестировщиков. Отправь менеджеру этот e-mail, и как только он тебя добавит, нажми «Проверить снова».',
+  no: 'Этого аккаунта ещё нет в списке тестировщиков. Если ты ещё не регистрировался(-ась), заполни форму с этим e-mail. Когда мы тебя добавим, нажми «Проверить снова».',
   me: 'Вход выполнен:',
   again: 'Проверить снова',
   other: 'Войти другим аккаунтом',
   wait: 'Проверяю доступ…',
   off: 'Не удалось проверить доступ. Проверь подключение к интернету и попробуй снова.'
 };
-const WA_NUM = '380677867344';
+const REG_FORM = 'https://forms.gle/uazdTomhwf3otLqS9';
 let gateTok = (() => { try { return localStorage.getItem('filo_tok'); } catch (e) { return null; } })(), gateMode = '';
 const setTok = v => { gateTok = v; try { v ? localStorage.setItem('filo_tok', v) : localStorage.removeItem('filo_tok'); } catch (e) {} };
 function gateShow(mode) {
   const g = $('gate'); if (gateMode === mode && g.classList.contains('on')) return; gateMode = mode;
   const u = cloud.user, em = u && u.email ? u.email : '';
-  const wa = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(GATE_T.waMsg + (em || ''))}`;
   const langs = [['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-gl="${k}" class="${k === LANG ? 'on' : ''}">${n}</button>`).join('');
   let body = '';
   if (mode === 'wait') body = `<div class="gspin"></div><p>${GATE_T.wait}</p>`;
   else body = `<div class="gart">${pose(mode === 'no' ? 'think' : 'hello', 'breathe', '-30 120 1372 1840')}</div><h2>${GATE_T.h}</h2>
     <p>${mode === 'no' ? GATE_T.no : mode === 'off' ? GATE_T.off : GATE_T.p}</p>${mode === 'no' ? `<div class="gme">${GATE_T.me} ${esc2(em)}</div>` : ''}
-    <div class="gbt"><a class="btn gwa" href="${wa}" target="_blank" rel="noopener">${GATE_T.wa}</a>
+    <div class="gbt"><a class="btn gwa" href="${REG_FORM}" target="_blank" rel="noopener">${GATE_T.wa}</a>
     ${mode === 'no' ? `<button class="btn" id="gAgain">${GATE_T.again}</button><button class="btn ghost" id="gOut">${GATE_T.other}</button>` : mode === 'off' ? `<button class="btn" id="gAgain">${GATE_T.again}</button>` : `<button class="btn" id="gLog">${GATE_T.login}</button>`}</div>
     <div class="glang">${langs}</div>`;
   g.innerHTML = body; g.classList.add('on');
