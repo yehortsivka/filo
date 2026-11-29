@@ -489,6 +489,9 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .ttime[hidden]{display:none!important}.ttime.low{border-color:var(--bad);color:var(--bad);animation:tLow 1s ease-in-out infinite}
 @keyframes tLow{50%{opacity:.55}}
 .lhead .ttime{flex:none;margin-left:10px}
+.inst{z-index:22}.inst .ico{width:96px;height:96px;border-radius:22%;box-shadow:0 10px 26px rgba(3,16,67,.2)}
+.inst .gsteps{text-align:left;width:100%;max-width:340px}.inst .ish{display:inline-block;vertical-align:-4px}
+.inst .inote{font-size:13px;max-width:340px}.inst .ilnk{border:0;background:none;color:var(--muted);font-weight:800;font-size:14px;text-decoration:underline;padding:8px;margin-top:2px}
 .gate .gspin{width:36px;height:36px;border-radius:50%;border:4px solid var(--gray);border-top-color:var(--cyan-d);animation:spin 1s linear infinite}
 .devu:empty{display:none}.devu{margin:-2px 0 12px;font-size:13px;font-weight:700;color:var(--navy)}
 .devu .uh{font-weight:900;font-size:15px;margin:4px 0 8px}.devu .ur{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 11px;border:2px solid var(--gray);border-radius:12px;margin-bottom:6px;background:#fff}
@@ -1042,6 +1045,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 
   <!-- WELCOME -->
   <section id="gate" class="gate" aria-label="Закрытое тестирование"></section>
+  <section id="inst" class="gate inst" aria-label="Установи Filo"></section>
 
   <section id="welcome" class="screen" aria-label="Приветствие">
     <span class="evsnow"></span>
@@ -1396,8 +1400,8 @@ function pwaHide() { const b = $('pwab'); if (b) { b.classList.remove('on'); set
 const pwaIpad = () => /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const pwaOffer = () => !pwa.standalone() && (pwa.ios || (pwa.android && !!pwa.ev));
 function iosSteps() {
-  return `<ol class="gsteps"><li><span>Нажми на значок «Поделиться» <svg class="shic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> ${pwaIpad() ? 'вверху справа' : 'внизу в панели Safari'}.</span></li>
-    <li><span>Пролистай ниже и выбери «На экран „Домой“».</span></li>
+  return `<ol class="gsteps"><li><span>Нажми значок «Поделиться» <svg class="shic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> ${pwaIpad() ? 'вверху справа' : 'внизу в панели Safari'}.</span></li>
+    <li><span>Прокрути ниже и выбери «На экран „Домой“».</span></li>
     <li><span>Нажми «Добавить». Filo появится на экране среди приложений.</span></li>
     ${cloud.on ? `<li><span>${cloud.user ? 'В приложении на экране войди в тот же аккаунт и продолжай с того же места.' : 'У приложения на экране своё хранилище. Войди в нём в аккаунт, иначе начнёшь с нуля.'}</span></li>` : ''}</ol>`;
 }
@@ -1482,11 +1486,42 @@ function enterSound() {                                    /* "you're in" chime 
     ac.decodeAudioData(u.buffer, b => { SBUF.enter = b; if (Date.now() - t0 < 1500) go(); }, () => {});
   } catch (e) {}
 }
+/* ---------- INSTALL: in a phone/tablet browser the toolbars can cover buttons, so Filo strongly asks to be installed ---------- */
+const SHIC = '<svg class="ish" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const instMobile = () => pwa.ios || pwa.android || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 1100);
+function instSteps() {
+  const ua = navigator.userAgent, L = t => `<li><span>${t}</span></li>`;
+  const inApp = /FBAN|FBAV|Instagram|Line\/|Telegram|TikTok|Snapchat|; wv\)/.test(ua);
+  if (inApp) return `<ol class="gsteps">${L('Filo открыто внутри другого приложения (например, Telegram или Instagram). Отсюда его не установить.')}${L(pwa.ios ? 'Нажми ⋯ или значок компаса и выбери «Открыть в Safari».' : 'Нажми ⋮ и выбери «Открыть в Chrome» или «Открыть в браузере».')}${L('В браузере появится инструкция по установке.')}</ol>`;
+  if (pwa.ios) {
+    const share = /CriOS/.test(ua) ? `Нажми значок «Поделиться» ${SHIC} справа в адресной строке.` : /FxiOS|EdgiOS/.test(ua) ? `Открой меню (☰ или ⋯) и нажми «Поделиться» ${SHIC}.`
+      : `Нажми значок «Поделиться» ${SHIC} ${pwaIpad() ? 'вверху справа' : 'внизу в панели Safari'}. Если его не видно, сначала нажми ⋯.`;
+    return `<ol class="gsteps">${L(share)}${L('Прокрути ниже и выбери «На экран „Домой“».')}${L('Нажми «Добавить» и открой Filo с экрана «Домой».')}</ol>`;
+  }
+  if (/SamsungBrowser/.test(ua)) return `<ol class="gsteps">${L('Нажми меню ≡ внизу справа.')}${L('Выбери «Добавить страницу на» и затем «Главный экран».')}${L('Подтверди и открой Filo с главного экрана.')}</ol>`;
+  return `<ol class="gsteps">${L('Нажми ⋮ справа вверху в браузере.')}${L('Выбери «Установить приложение» или «Добавить на главный экран».')}${L('Подтверди и открой Filo с главного экрана.')}</ol>`;
+}
+let instSkip = false;
+function instShow() {                                     /* every launch in a mobile browser until Filo runs as an installed app */
+  if (instSkip || pwa.standalone() || !instMobile()) return instHide();
+  const langs = [['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-il="${k}" class="${k === LANG ? 'on' : ''}">${n}</button>`).join('');
+  $('inst').innerHTML = `<img src="apple-touch-icon.png" alt="" class="ico"><h2>Установи Filo как приложение</h2>
+    <p>В браузере Filo может отображаться неправильно, а панель браузера может закрывать кнопки. Как приложение оно работает на весь экран и лучше всего.</p>
+    ${pwa.ev ? '<div class="gbt"><button class="btn" id="iGo">Установить Filo</button></div>' : instSteps()}
+    <p class="inote">После установки открой Filo с экрана «Домой» и войди в свой аккаунт.</p>
+    <button class="ilnk" id="iSkip">Продолжить в браузере</button><div class="glang">${langs}</div>`;
+  $('inst').classList.add('on');
+  if ($('iGo')) $('iGo').onclick = async () => { sfx.tap(); if (await pwaPrompt()) { toast('Filo на экране «Домой».'); instHide(); } else instShow(); };
+  $('iSkip').onclick = () => { sfx.tap(); instSkip = true; instHide(); };
+  $('inst').querySelectorAll('[data-il]').forEach(b => b.onclick = () => { sfx.tap(); setLang(b.dataset.il); });
+}
+function instHide() { $('inst').classList.remove('on'); }
+window.addEventListener('beforeinstallprompt', () => { if ($('inst').classList.contains('on')) instShow(); });   /* Android: the install button appears as soon as Chrome offers it */
 function endSplash() {
   if (splashGone) return; splashGone = true;
   if (!hopIn) enterSound();
   if (!state.seen && !store.get('lang', null)) openLang(); else if (!state.seen) openWelcome(); else if (!state.name) openOnboard(); else openPath();
-  gateCheck();
+  gateCheck(); instShow();
 }
 const RP = (n, a, b, c) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
 /* ---------- LANGUAGE (sk = index.html, ru = ru.html, en = en.html) ---------- */
