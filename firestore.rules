@@ -6,17 +6,22 @@ service cloud.firestore {
           && request.auth.token.email in ['yehortsivka@gmail.com']
           && request.auth.token.email_verified == true;
     }
+    function isMe(email) {
+      return request.auth != null && request.auth.token.email != null
+          && request.auth.token.email.lower() == email;
+    }
     match /users/{uid} {
-      // Each student can read and write only their own progress document.
       allow read, write: if request.auth != null && request.auth.uid == uid;
-      // Admins can read everyone's progress for the developer console.
       allow read: if isAdmin();
     }
     match /testers/{email} {
-      // A signed-in user may only check whether their own e-mail is on the testers list.
-      allow get: if request.auth != null && request.auth.token.email != null
-                 && request.auth.token.email.lower() == email;
-      // Admins manage the list in the developer console.
+      allow get: if isMe(email);
+      // a tester can only add used seconds (max 2 minutes per save), never lower them or touch anything else
+      allow update: if isMe(email)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'seen'])
+          && request.resource.data.used is number
+          && request.resource.data.used >= resource.data.get('used', 0)
+          && request.resource.data.used <= resource.data.get('used', 0) + 120;
       allow read, write: if isAdmin();
     }
   }
