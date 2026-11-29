@@ -484,6 +484,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .gate .gme{font-size:13px;font-weight:800;color:var(--navy);background:var(--cyan-xl);border:2px solid var(--cyan);border-radius:12px;padding:8px 12px;max-width:340px;word-break:break-all}
 .gate .glang{display:flex;gap:6px;margin-top:10px}.gate .glang button{border:2px solid var(--gray);background:#fff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:12.5px}
 .gate .glang button.on{border-color:var(--navy)}
+.node.demo{opacity:.85}.node.demo svg{width:30px;height:30px}
 .ttime{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--gray);border-radius:999px;padding:5px 10px;font-weight:900;font-size:14px;color:var(--navy);background:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ttime[hidden]{display:none!important}.ttime.low{border-color:var(--bad);color:var(--bad);animation:tLow 1s ease-in-out infinite}
 @keyframes tLow{50%{opacity:.55}}
@@ -1569,6 +1570,7 @@ $('wBtn').addEventListener('click', () => {
 /* ---------- PATH ---------- */
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1L3.2 9.2l6.1-.8z" fill="#fff" stroke="#031043" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const STAR_G = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1L3.2 9.2l6.1-.8z" fill="#B7BDCB"/></svg>';
+const LOCKI = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#B7BDCB"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#B7BDCB" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#51E8FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#B7BDCB"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="#B7BDCB" stroke-width="2.4"/></svg>';
 const CHEST = '<svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2" fill="#B7BDCB"/><path d="M3.5 12V8.5A3.5 3.5 0 017 5h10a3.5 3.5 0 013.5 3.5V12z" fill="#CDD2DD"/><rect x="10.5" y="10.5" width="3" height="4" rx="1" fill="#fff"/></svg>';
@@ -1692,12 +1694,12 @@ function trialStart(em, data) {                            /* data = Firestore d
   if (data) { trial.unl = !!data.unl; trial.base = +data.used || 0; trial.pend = Math.max(trial.pend, loc - trial.base, 0); try { localStorage.setItem(tLS(em) + '_u', trial.unl ? '1' : ''); } catch (e) {} }
   else if (!trial.base && !trial.pend) { trial.pend = loc; try { trial.unl = localStorage.getItem(tLS(em) + '_u') === '1'; } catch (e) {} }
   if (trial.unl) { trialStop(); trial.em = em; trial.unl = true; return true; }
-  trial.on = true; trialUI();
+  trial.on = true; trialUI(); demoRefresh();
   if (!trial.iv) trial.iv = setInterval(trialTick, 1000);
   if (!trial.fl) trial.fl = setInterval(trialFlush, 20000);
   return trialLeft() > 0;
 }
-function trialStop() { trial.on = false; clearInterval(trial.iv); clearInterval(trial.fl); trial.iv = trial.fl = 0; trialUI(); }
+function trialStop() { trial.on = false; clearInterval(trial.iv); clearInterval(trial.fl); trial.iv = trial.fl = 0; trialUI(); demoRefresh(); }
 function trialUI() {
   const left = trialLeft(), txt = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
   const vis = trial.on && trialLive();
@@ -1735,7 +1737,8 @@ function renderPath() {
     html += `<div class="unit ${u.cls}" role="button" tabindex="0" data-u="${ui}"><div><small>ČASŤ ${u.n}</small><b>${u.title}</b></div><div class="guide">${BOOK(u.cls ? '#fff' : '#031043')}</div></div><div class="nodes">`;
     u.nodes.forEach((nd, ni) => {
       let st = 'locked', icon = nd.kind === 'chest' ? CHEST : nd.kind === 'trophy' ? TROPHY : STAR_G;
-      if (state.done.includes(nd.id)) { st = 'done'; icon = CHECK; }
+      if (state.done.includes(nd.id) && !demoLock(nd.id)) { st = 'done'; icon = CHECK; }
+      else if (demoLock(nd.id)) { frontier = true; st = 'locked demo'; icon = LOCKI; }
       else if (!frontier) { frontier = true; st = nd.kind ? 'open reward' : nd.live ? 'open' : 'open next'; if (!nd.kind) icon = STAR; }
       const x = OFFS[k % OFFS.length]; k++;
       html += `<button class="node ${st}" style="--x:${x}px" data-id="${nd.id}" data-i="${ui}-${ni}" aria-label="${nd.label}">${icon}${st === 'open' ? '<span class="start">ZAČAŤ</span>' : st === 'open reward' ? `<span class="start">${nd.kind === 'trophy' ? 'TEST' : 'OTVOR'}</span>` : ''}</button>`;
@@ -1761,9 +1764,9 @@ function renderSide() {                                   /* right panel on wide
     <div class="sc"><small>DNEŠNÝ CIEĽ</small>${goalHtml()}</div>
     <div class="sc"><small>LEKCIE</small><div class="sbig"><b>${dn}</b><i>/ ${live.length} hotovo</i></div>
       <div class="sdots">${live.map(n => `<span class="${state.done.includes(n.id) ? 'on' : ''}" title="${n.label}"></span>`).join('')}</div></div>
-    ${nx ? `<div class="sc next"><div class="speek">${pose('peek')}</div><small>${nx.kind === 'trophy' ? 'NA KONCI CESTY' : nx.kind ? 'ODMENA ŤA ČAKÁ' : 'ĎALŠIA LEKCIA'}</small><h4>${nx.label}</h4><button class="btn" id="sGo">${nx.kind === 'trophy' ? 'Začať test' : nx.kind ? 'Otvoriť' : 'Začať'}</button></div>`
+    ${nx && demoLock(nx.id) ? `<div class="sc next"><small>${DEMO_T.sk}</small><h4>${DEMO_T.sh}</h4></div>` : nx ? `<div class="sc next"><div class="speek">${pose('peek')}</div><small>${nx.kind === 'trophy' ? 'NA KONCI CESTY' : nx.kind ? 'ODMENA ŤA ČAKÁ' : 'ĎALŠIA LEKCIA'}</small><h4>${nx.label}</h4><button class="btn" id="sGo">${nx.kind === 'trophy' ? 'Začať test' : nx.kind ? 'Otvoriť' : 'Začať'}</button></div>`
       : `<div class="sc next"><small>HOTOVO</small><h4>Kurz máš za sebou!</h4></div>`}`;
-  if (nx) $('sGo').onclick = e => {
+  if (nx && $('sGo')) $('sGo').onclick = e => {
     e.stopPropagation(); sfx.tap();
     if (!nx.kind) return startLesson(nx.id);
     if (nx.kind === 'trophy') return startLesson('def', true);
@@ -1805,6 +1808,11 @@ function nodeTap(b) {
   pop.style.top = top + 'px';
   const W = $('scroll').clientWidth, mx = parseFloat(getComputedStyle(b).getPropertyValue('--x')) || 0, lim = Math.max(0, W / 2 - 150), cm = Math.max(-lim, Math.min(lim, mx));
   pop.style.marginLeft = cm + 'px'; pop.style.setProperty('--ax', (mx - cm) + 'px');   /* stay on screen, arrow still points at the node */
+  if (demoLock(nd.id)) {                                   /* tester demo: the rest of the course waits for the full version */
+    pop.className = 'pop on';
+    pop.innerHTML = `<h3>${DEMO_T.h}</h3><p>${DEMO_T.p}</p>`;
+    return;
+  }
   if (b.classList.contains('reward')) {                    /* chest / trophy at the end of a part */
     const chest = nd.kind === 'chest';
     pop.className = 'pop on';
@@ -1906,6 +1914,23 @@ function goalHtml() {
 state.time = store.get('time', 0); state.acc = store.get('acc', {});
 const EST_MIN = 4;                                         /* rough length of one lesson in minutes */
 const LIVE = () => UNITS.flatMap(u => u.nodes).filter(n => n.live);
+/* ---------- DEMO for testers: only the first 4 lessons (+ the chest right after them) and the first gift ---------- */
+const DEMO_LESSONS = 4;
+const demoOn = () => !!(trial.on && !trial.unl);           /* limited testers; admins and unlimited testers get the full version */
+function demoIds() {
+  const out = []; let n = 0;
+  for (const nd of UNITS.flatMap(u => u.nodes)) {
+    if (nd.live) { if (n >= DEMO_LESSONS) break; n++; out.push(nd.id); } else if (nd.kind === 'chest') out.push(nd.id); else break;
+  }
+  return out;
+}
+const demoLock = id => demoOn() && !demoIds().includes(id);
+const DEMO_T = { h: 'Dostupné v plnej verzii', p: 'V testovacej verzii sú otvorené prvé 4 lekcie a jeden darček. Ostatné budú dostupné v plnej verzii.', g: 'Dostupné v plnej verzii.', b: 'Plná verzia', gh: 'Ďalšie darčeky budú v plnej verzii', gp: 'V testovacej verzii si môžeš otvoriť jeden darček.', sk: 'PLNÁ VERZIA', sh: 'Ďalšie lekcie budú v plnej verzii', ev: 'Ďalšie darčeky v plnej verzii' };
+let demoWas = null;
+function demoRefresh() {                                   /* re-render when a tester's access level becomes known or changes */
+  const d = demoOn(); if (d === demoWas) return; demoWas = d;
+  try { if ($('scroll').innerHTML) renderPath(); if (paneNow === 'shop') renderShop(); } catch (e) {}
+}
 const CHESTS = () => UNITS.flatMap(u => u.nodes).filter(n => n.kind === 'chest');
 const doneN = () => LIVE().filter(n => state.done.includes(n.id)).length;
 const courseDone = () => state.done.includes('def');
@@ -2096,10 +2121,11 @@ function openGuide(i) {                                    /* step-by-step: how 
   $('umod').classList.add('on'); $('umx').onclick = closeUnit;
 }
 const GIFT_AT = () => [1, 2, 3].map(q => Math.ceil(LIVE().length * q / 4));     /* 15 lessons → after 4, 8 and 12 */
-const giftUnlocked = i => i < 3 ? doneN() >= GIFT_AT()[i] : courseDone();
+const giftUnlocked = i => (i > 0 && demoOn()) ? false : i < 3 ? doneN() >= GIFT_AT()[i] : courseDone();
 const giftsReady = () => SHOP.filter((_, i) => giftUnlocked(i) && !state.gifts.includes(i)).length;
 function nextGift() {                                       /* what the next locked gift needs */
   const i = SHOP.findIndex((_, k) => !giftUnlocked(k)); if (i < 0) return null;
+  if (i > 0 && demoOn()) return { i, demo: true, left: 0 };
   return i < 3 ? { i, left: GIFT_AT()[i] - doneN() } : { i, test: true, left: LIVE().length - doneN() };
 }
 const lekc = n => n === 1 ? 'lekcia' : n < 5 ? 'lekcie' : 'lekcií';
@@ -2108,6 +2134,7 @@ function evLine() {
   const r = giftsReady(), ng = nextGift();
   if (r) return r === 1 ? 'Máš darček na otvorenie!' : `Máš ${r} darčeky na otvorenie!`;
   if (!ng) return 'Všetky darčeky máš otvorené';
+  if (ng.demo) return DEMO_T.ev;
   if (ng.test) return ng.left ? `Ešte ${ng.left} ${lekc(ng.left)} a test do darčeka` : 'Urob záverečný test a získaj darček';
   return `Ešte ${ng.left} ${lekc(ng.left)} do darčeka`;
 }
@@ -2124,13 +2151,14 @@ function renderShop() {
     <div class="evst e4">${SHOP.map((_, i) => `<div class="${state.gifts.includes(i) ? 'on' : giftUnlocked(i) ? 'rd' : ''}"><b>${i + 1}</b><span>${i < 3 ? `${GIFT_AT()[i]} ${lekc(GIFT_AT()[i])}` : 'záverečný test'}</span></div>`).join('')}</div>
     <h3 class="evh">Darčeky</h3>`;
   const ng = nextGift();
-  if (ng) h += `<div class="evlock"><div class="evcocoa">${pose('xcocoa', '', PVB.xcocoa)}</div><b>${ng.test ? 'Posledný darček je za záverečný test' : `Ďalší darček: po ${GIFT_AT()[ng.i]} ${lekc(GIFT_AT()[ng.i])}`}</b>
+  if (ng && ng.demo) h += `<div class="evlock"><div class="evcocoa">${pose('xcocoa', '', PVB.xcocoa)}</div><b>${DEMO_T.gh}</b><p>${DEMO_T.gp}</p></div>`;
+  else if (ng) h += `<div class="evlock"><div class="evcocoa">${pose('xcocoa', '', PVB.xcocoa)}</div><b>${ng.test ? 'Posledný darček je za záverečný test' : `Ďalší darček: po ${GIFT_AT()[ng.i]} ${lekc(GIFT_AT()[ng.i])}`}</b>
       <p>${ng.test ? (ng.left ? `Najprv dokonči ešte <em>${ng.left} ${lekc(ng.left)}</em>, potom ťa čaká test.` : 'Lekcie máš hotové. Na konci cesty ťa čaká záverečný test.') : `Zostáva ti <em>${ng.left} ${lekc(ng.left)}</em>.`}</p>
       <div class="sbar big"><i style="width:${Math.min(1, dn / (ng.test ? n : GIFT_AT()[ng.i])) * 100}%"></i></div><p class="obest">${Math.min(dn, ng.test ? n : GIFT_AT()[ng.i])} z ${ng.test ? n : GIFT_AT()[ng.i]} lekcií</p>
       <button class="btn" id="shGo">${ng.test && !ng.left ? 'Urobiť záverečný test' : 'Pokračovať v lekciách'}</button></div>`;
   h += `<p class="evp">Všetky darčeky sú zadarmo. Ponuky dávajú ich poskytovatelia a podmienky sa môžu zmeniť.</p><div class="shg">` + SHOP.map((s, i) => {
       const o = state.gifts.includes(i), u = giftUnlocked(i);
-      const need = i < 3 ? `Odomkne sa po ${GIFT_AT()[i]} ${lekc(GIFT_AT()[i])}.` : 'Odomkne sa po záverečnom teste.';
+      const dg = i > 0 && demoOn(), need = dg ? DEMO_T.g : i < 3 ? `Odomkne sa po ${GIFT_AT()[i]} ${lekc(GIFT_AT()[i])}.` : 'Odomkne sa po záverečnom teste.';
       return `<div class="shc${o ? ' opn' : ' mys'}${u ? '' : ' lck'}"><div class="shi">${giftSvg(i, o ? 'open' : 'closed')}${o ? `<span class="gstk">${s.s}</span>` : ''}${u ? '' : '<span class="glock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="#fff" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'}</div>${o ? `<b>${s.t}</b><p>${s.x}</p>` : `<b>${i < 3 ? `Darček č. ${i + 1}` : 'Hlavný darček'}</b><p>${u ? 'Čo je vnútri, zistíš až po otvorení.' : need}</p>`}${o ? `<button class="btn" data-guide="${i}">Ako získať</button>`
         : `<button class="btn${u ? '' : ' ghost'}" data-g="${i}"${u ? '' : ' disabled'}>${u ? 'Otvoriť' : 'Zamknutý'}</button>`}</div>`;
     }).join('') + '</div>';
@@ -2489,6 +2517,7 @@ function stepDone(title, text) {
   bar(1);
 }
 function startLesson(id, test) {
+  if (demoLock(test ? 'def' : id)) { toast(DEMO_T.h); return openPath(); }
   TEST = !!test; testRes = [];
   devPrev = false; cur = id; mistakes = 0; items = 0; stepI = 0; streak = 0; miss = 0; t0 = Date.now();
   RUN = TEST ? testSteps() : [...LESSONS[id].steps, ...reviewSteps(id)];
