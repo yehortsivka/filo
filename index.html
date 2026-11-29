@@ -495,7 +495,6 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .devl{display:flex;flex-wrap:wrap;gap:6px}
 .devl#devA button{border-color:var(--cyan);background:var(--cyan-xl)}
 .devl button{border:2px solid var(--gray);background:#fff;border-radius:10px;padding:6px 9px;font-weight:800;font-size:12.5px}
-.devstar{display:block;margin:18px auto 0;border:0;background:none;color:var(--gray-d);opacity:.35;font-size:16px;padding:6px}
 .cfx{position:absolute;inset:0;z-index:15;background:radial-gradient(circle at 50% 42%,#F2FEFF,#A6F0FF 78%);color:var(--navy);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;overflow:hidden}
 .cfx.on{opacity:1;pointer-events:auto}
 .cfxtap{margin-top:14px;font-weight:900;font-size:17px;letter-spacing:.02em;color:var(--navy);opacity:0;pointer-events:none}
@@ -817,6 +816,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .nav{display:flex;justify-content:space-around;border-top:2px solid var(--gray);padding:8px 10px max(10px, calc(8px + env(safe-area-inset-bottom)));background:#fff}
 .nav button{border:2px solid transparent;background:none;border-radius:14px;padding:8px 18px;display:grid;place-items:center}
 .nav button.cur{background:var(--cyan-xl);border-color:var(--cyan)}
+.nav button[hidden]{display:none!important}
 .nav svg{width:28px;height:28px}
 
 /* ---------- LESSON ---------- */
@@ -1126,6 +1126,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
       <button data-go="mat" aria-label="Materiály"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/></svg><span>Materiály</span></button>
       <button data-go="shop" aria-label="Darčeky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="5" rx="1"/><path d="M5 13.5V20h14v-6.5M12 8.5V20M12 8.5C10.5 5.5 7 4.5 6.5 6.5S9 8.5 12 8.5c3 0 6 0 5.5-2S13.5 5.5 12 8.5z"/></svg><span>Darčeky</span></button>
       <button data-go="prof" aria-label="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>Profil</span></button>
+      <button id="navDev" class="navdev" aria-label="Vývojár" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg><span>Vývojár</span></button>
     </nav>
     <aside class="side" id="side"></aside>
   </section>
@@ -1310,7 +1311,7 @@ async function cloudInit() {
       cloud.user = u; cloud.ready = true; if (u) pwaHide(); else setTimeout(accBanner, 1800); if ($('wLogin')) $('wLogin').hidden = !!u || wMode !== 'intro';
       if ($('pProf') && $('pProf').innerHTML) renderProf();
       if (u) cloudPull();
-      if (splashGone) gateCheck();
+      devNav(); if (splashGone) gateCheck();
     });
   } catch (e) { cloud.on = false; if (splashGone) gateCheck(); }
 }
@@ -1956,7 +1957,7 @@ function renderProf() {
     <div class="pfc"><h3>Jazyk</h3><div class="langs sm" id="pfLang">${[['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-lang="${k}" lang="${k}" class="${LANG === k ? 'on' : ''}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="pfc"><h3>Denný cieľ</h3><div id="pfDay"></div><div class="goals sm" id="pfGoals"></div><p class="obest" id="pfEst"></p></div>
     <div class="pfc"><h3>Postup</h3><div class="sbar big"><i style="width:${dn / n * 100}%"></i></div><p class="obest">${left ? `Zostáva ${left} ${left === 1 ? 'lekcia' : left < 5 ? 'lekcie' : 'lekcií'}.` : 'Všetky lekcie máš hotové.'}</p></div>
-    <button class="btn ghost" id="pfReset">Začať odznova</button>${isAdmin() ? '<button class="devstar" id="devStar" aria-label="Menu vývojára">✦</button>' : ''}</div>`;
+    <button class="btn ghost" id="pfReset">Začať odznova</button></div>`;
   const upd = () => { $('pfDay').innerHTML = goalHtml(); const l = n - doneN(); $('pfEst').innerHTML = l ? `Pri ${state.goal} ${lekc(state.goal)} denne dokončíš zvyšok za <b>${daysFor(state.goal, l)} ${dni(daysFor(state.goal, l))}</b>.` : 'Kurz máš hotový. Cieľ si môžeš nechať na opakovanie.'; };
   drawGoals($('pfGoals'), upd); upd();
   $('pfEdit').onclick = () => {
@@ -1966,7 +1967,6 @@ function renderProf() {
     const save = () => { const v = i.value.trim(); if (v) { state.name = v.slice(0, 24); store.set('name', state.name); } renderProf(); };
     i.addEventListener('blur', save); i.addEventListener('keydown', e => { if (e.key === 'Enter') i.blur(); });
   };
-  if ($('devStar')) $('devStar').onclick = () => { if (isAdmin()) openDev(); };
   if ($('pfCert')) $('pfCert').onclick = () => { sfx.tap(); openCert(false); };
   if ($('pfAcc')) $('pfAcc').onclick = () => { sfx.tap(); openAccount(); };
   $('pfLang').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === LANG) return; sfx.tap(); setLang(b.dataset.lang); };
@@ -2312,15 +2312,14 @@ document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
 });
 const ADMIN_EMAILS = ["yehortsivka@gmail.com"];                          /* admin tools exist only for these signed-in accounts */
 const isAdmin = () => !!(cloud.user && cloud.user.email && ADMIN_EMAILS.includes(cloud.user.email.toLowerCase()));
-let devTaps = 0, devT = 0;
+const devNav = () => { $('navDev').hidden = !isAdmin(); };   /* developer tab: visible only to admin accounts */
+$('navDev').onclick = () => { if (isAdmin()) { sfx.sel(); openDev(); } };
 document.querySelectorAll('.word, .navlogo').forEach(w => w.addEventListener('click', () => {
   if ($('path').classList.contains('on')) {                /* logo = home: back to the lesson path */
     if (paneNow !== 'path') { sfx.sel(); go('path'); }
     const fr = $('scroll').querySelector('.node.open'), sc = $('scroll');
     if (fr) sc.scrollTo({ top: Math.max(0, fr.offsetTop + fr.parentElement.offsetTop - sc.clientHeight / 2), behavior: 'smooth' });
   }
-  devTaps++; clearTimeout(devT); devT = setTimeout(() => devTaps = 0, 700);
-  if (devTaps >= 3) { devTaps = 0; if (isAdmin()) openDev(); }
 }));
 
 /* ---------- LESSON ENGINE ----------
