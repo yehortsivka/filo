@@ -24,8 +24,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--navy);font-family:Nunito,system-ui,sans-serif;color:var(--navy)}
 button{font:inherit;color:inherit;cursor:pointer}
-#app{position:relative;max-width:440px;height:100dvh;margin:0 auto;background:#fff;overflow:hidden}
-@media (min-width:500px){#app{height:min(100dvh,900px);top:50%;transform:translateY(-50%);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+#app{position:relative;max-width:440px;height:100vh;height:100dvh;height:var(--appH,100dvh);margin:0 auto;background:#fff;overflow:hidden}
+@media (min-width:500px){#app{height:min(var(--appH,100dvh),900px);top:50%;transform:translateY(-50%);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
 .screen.on{opacity:1;pointer-events:auto}
 
@@ -443,6 +443,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .acor{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--muted);font-size:12.5px;font-weight:800}.acor:before,.acor:after{content:"";flex:1;height:2px;background:var(--gray)}
 .acin{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:700;font-size:16px;padding:13px 14px;border:2px solid var(--gray);border-radius:14px;margin:0 0 8px;outline:0}.acin:focus{border-color:var(--cyan)}
 .acerr{min-height:18px;margin:0 0 8px !important;color:var(--bad-d) !important;font-size:13px}
+.acerr.ok{color:#0E8F6E !important;font-weight:800}
 .aclinks{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 .revk.tst{background:var(--cyan);color:var(--navy)}
 .revk{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em}
@@ -461,6 +462,10 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .devstar{display:block;margin:18px auto 0;border:0;background:none;color:var(--gray-d);opacity:.35;font-size:16px;padding:6px}
 .cfx{position:absolute;inset:0;z-index:15;background:radial-gradient(circle at 50% 42%,#F2FEFF,#A6F0FF 78%);color:var(--navy);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;overflow:hidden}
 .cfx.on{opacity:1;pointer-events:auto}
+.cfxtap{margin-top:14px;font-weight:900;font-size:17px;letter-spacing:.02em;color:var(--navy);opacity:0;pointer-events:none}
+.cfx.on:not(.open) .cfxtap{animation:tapIn .4s ease .9s forwards,tapP 1.3s ease-in-out 1.3s infinite}
+.cfx.open .cfxtap{display:none}
+@keyframes tapIn{to{opacity:1}}@keyframes tapP{0%,100%{opacity:1}50%{opacity:.45;transform:scale(.96)}}
 .cfxrays{position:absolute;left:50%;top:44%;width:900px;height:900px;margin:-450px 0 0 -450px;opacity:0;transition:opacity .5s;
   background:repeating-conic-gradient(rgba(255,255,255,.75) 0 10deg,transparent 10deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%);animation:spin 14s linear infinite}
 .cfx.open .cfxrays{opacity:1}
@@ -621,8 +626,8 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .pk.sel{border-color:var(--navy);box-shadow:0 4px 0 var(--navy);background:var(--cyan-xl)}
 .pk.sel:after{content:"✓";position:absolute;right:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;display:grid;place-items:center}
 .pk.bad{border-color:var(--bad);box-shadow:0 4px 0 var(--bad);animation:shake .45s}
-.pk.hit{border-color:var(--bad);background:var(--bad-l);box-shadow:0 4px 0 var(--bad)}
-.pk.fine{border-color:var(--cyan);background:var(--cyan-l);box-shadow:0 4px 0 var(--cyan-d)}
+.pk.hit{border-color:var(--cyan-d);background:var(--cyan-l);box-shadow:0 4px 0 var(--cyan-d)}
+.pk.fine{opacity:.6}
 .pk small{display:block;margin-top:4px;font-size:12.5px;font-weight:900;opacity:.75}
 .picks.people{display:grid;grid-template-columns:repeat(3,1fr)}
 .picks.people .pk{text-align:center;font-size:13px;padding:14px 6px}
@@ -773,7 +778,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .pop .btn{background:#fff;box-shadow:0 5px 0 rgba(3,16,67,.18);font-size:15px;padding:12px}
 .pop.locked .btn{color:#A4ABBD}
 .pop:before{content:"";position:absolute;top:-9px;left:calc(50% + var(--ax, 0px));width:18px;height:18px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}
-.nav{display:flex;justify-content:space-around;border-top:2px solid var(--gray);padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff}
+.nav{display:flex;justify-content:space-around;border-top:2px solid var(--gray);padding:8px 10px max(10px, calc(8px + env(safe-area-inset-bottom)));background:#fff}
 .nav button{border:2px solid transparent;background:none;border-radius:14px;padding:8px 18px;display:grid;place-items:center}
 .nav button.cur{background:var(--cyan-xl);border-color:var(--cyan)}
 .nav svg{width:28px;height:28px}
@@ -873,7 +878,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 }
 @media (min-width:768px){
   html,body{background:#fff}
-  #app{max-width:none;height:100dvh;top:0;transform:none;border-radius:0;box-shadow:none}
+  #app{max-width:none;height:var(--appH,100dvh);top:0;transform:none;border-radius:0;box-shadow:none}
   /* splash + welcome */
   #splash svg.logo{max-width:250px}
   #welcome .bubble{max-width:460px;font-size:22px;padding:20px 24px}
@@ -1032,6 +1037,7 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
   <!-- CHEST OPENING -->
   <div class="cfx" id="cfx"><div class="cfxrays"></div>
     <div class="cfxin"><div class="cbox" id="cbox"></div>
+      <div class="cfxtap" id="cfxTap">Нажимай на сундук</div>
       <div class="cgain" id="cgain"><span id="cgN">+0</span><small>кредиты</small></div>
       <button class="cfxnext" id="cfxBtn" aria-label="Продолжить"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
 
@@ -1077,8 +1083,8 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
       <div class="navlogo" aria-hidden="true"><svg viewBox="320 262 1235 668" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M421.733 879.346C394.381 886.36 350.197 887.762 337.573 861.813C327.754 842.176 336.872 769.938 339.677 747.496C344.586 709.624 348.093 671.751 352.301 633.178C354.405 613.541 357.21 593.903 357.912 574.266C357.912 572.162 357.21 565.85 356.509 563.746C355.106 562.343 346.69 556.031 345.288 554.629C334.768 544.81 327.754 530.082 327.053 516.055C326.352 499.223 332.664 480.989 342.482 466.962C353.002 453.637 369.133 445.221 383.861 437.506C390.874 401.037 397.888 363.866 412.616 328.799C418.226 315.474 424.538 300.746 435.76 290.927C446.28 282.511 459.605 277.602 472.93 275.498C504.49 270.589 537.453 271.991 569.715 270.589C596.365 269.186 682.629 262.874 705.773 277.602C711.384 281.109 715.592 288.122 716.995 295.135C719.8 304.253 720.501 314.071 721.203 323.89C721.904 335.813 721.904 348.437 718.397 360.359C716.995 367.373 712.085 374.386 705.773 377.893C693.851 384.205 679.824 386.309 666.499 384.906C658.083 384.205 650.368 382.101 642.653 381.399C622.315 379.295 602.677 376.49 583.04 374.386C569.715 372.983 536.05 372.282 526.232 380.698C519.92 386.309 514.309 412.258 512.205 421.375C511.504 426.986 507.296 452.935 508.698 459.247C508.698 459.949 510.802 459.949 511.504 459.949C525.531 462.053 539.557 462.053 552.883 461.351C584.443 460.65 616.003 458.546 646.861 459.247C656.68 459.949 666.499 460.65 676.317 463.455C680.525 464.858 684.032 467.663 686.837 470.469C691.747 476.079 693.851 483.093 695.253 489.405C698.76 511.146 699.461 556.031 682.629 570.058C667.901 581.981 613.899 579.175 595.664 579.175C574.624 578.474 553.584 577.071 532.544 577.071C521.322 577.071 507.296 577.773 500.282 586.189C493.97 593.903 491.866 603.722 489.061 613.541C475.034 666.842 468.021 721.546 463.112 776.25C460.306 800.096 459.605 823.941 453.293 846.384C450.488 854.8 447.682 863.216 442.072 869.528C436.461 874.437 429.448 877.944 421.733 879.346Z" fill="#06133E"/><path d="M822.991 900.763C807.012 919.91 766.02 922.495 742.548 912.752C729.786 907.038 717.534 896.19 711.368 883.726C705.936 871.335 704.389 857.109 704.97 843.835C704.863 770.501 720.964 698.039 724.598 624.337C726.124 594.122 723.177 564.204 720.963 534.357C718.309 501.505 718.66 468.211 725.612 435.574C729.71 416.725 741.949 397.946 757.784 387.672C777.579 374.83 804.859 376.064 827.448 379.794C848.57 383.378 867.057 398.55 874.693 418.566C881.154 435.504 880.062 453.911 877.577 471.439C873.27 514.708 863.829 557.466 858.861 599.929C852.212 651.853 853.702 703.846 852.186 756.281C851.469 793.242 849.213 830.79 838.962 866.802C835.594 878.317 831.346 891.225 822.991 900.763Z" fill="#06133E"/><path d="M981.698 866.802C962.498 869.49 915.346 873.907 901.523 860.453C894.97 854.468 892.889 844.858 890.798 835.985C882.482 796.808 884.504 756.297 888.736 715.815C893.157 661.332 902.727 607.655 908.623 553.192C915.175 504.634 915.842 455.26 912.088 405.825C910.186 382.951 905.346 359.299 912.277 337.281C916.101 327.013 922.863 317.523 931.069 310.263C951.215 292.109 992.612 283.086 1015.28 296.659C1020.39 300.414 1025.49 304.905 1029.84 310.123C1035.62 318.309 1037.68 329.393 1039.01 340.467C1040.96 359.657 1039.96 379.544 1039.69 399.441C1037.26 470.167 1031.88 540.853 1025.77 611.529C1022.24 654.231 1017.97 697.66 1011.51 739.586C1021.24 738.028 1025.75 738.42 1035.71 736.68C1043.83 736.053 1051.41 733.789 1058.79 733.151C1090.51 730.632 1095.93 724.66 1126.89 724.341C1143.92 723.437 1159.47 727.356 1167.18 743.312C1171.91 763.392 1190.66 796.987 1174.91 816.677C1157.95 837.879 1126.89 840 1095.95 843.093C1055.51 847.136 1021.6 859.602 981.698 866.802Z" fill="#06133E"/><path d="M1475.54 828.015C1363.78 937.691 1198.13 852.38 1166.37 690.965C1144.21 578.04 1172.43 435.07 1248.62 356.55C1313.39 290.586 1419.67 284.691 1482 352.533C1589.42 469.613 1589.21 717.359 1475.54 828.015ZM1286.63 487.526C1225.37 647.242 1337.87 835.985 1420.02 708.885C1463.31 641.903 1465.32 517.05 1419.92 451.536C1390.7 399.441 1314.16 416.585 1286.63 487.526Z" fill="#06133E"/></svg></div>
       <button class="cur" data-go="path" aria-label="Уроки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Уроки</span></button>
       <button data-go="mat" aria-label="Материалы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 8h6M9 12h4"/></svg><span>Материалы</span></button>
-      <button data-go="prof" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>Профиль</span></button>
       <button data-go="shop" aria-label="Подарки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="5" rx="1"/><path d="M5 13.5V20h14v-6.5M12 8.5V20M12 8.5C10.5 5.5 7 4.5 6.5 6.5S9 8.5 12 8.5c3 0 6 0 5.5-2S13.5 5.5 12 8.5z"/></svg><span>Подарки</span></button>
+      <button data-go="prof" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>Профиль</span></button>
     </nav>
     <aside class="side" id="side"></aside>
   </section>
@@ -1281,7 +1287,7 @@ function openAccount() {
        <button class="btn" id="acGo">${m === 'new' ? 'Создать аккаунт' : 'Войти'}</button>
        <div class="aclinks"><button class="lnk" id="acSw">${m === 'new' ? 'У меня уже есть аккаунт' : 'Создать новый аккаунт'}</button>${m === 'new' ? '' : '<button class="lnk" id="acRs">Забыл(а) пароль</button>'}</div>`);
   $('umod').classList.add('on'); $('umx').onclick = closeUnit;
-  const err = m => { $('acErr').textContent = m; }, busy = b => { ['acGo', 'acG'].forEach(i => { if ($(i)) $(i).disabled = b; }); };
+  const err = m => { $('acErr').textContent = m; $('acErr').classList.remove('ok'); }, busy = b => { ['acGo', 'acG'].forEach(i => { if ($(i)) $(i).disabled = b; }); };
   const done = () => { closeUnit(true); if ($('onboard').classList.contains('on') && obStep === 3) obNext(3); toast('Вход выполнен. Прогресс сохраняется в аккаунт.'); };
   if (u) { $('acOut').onclick = async () => {
     sfx.tap(); try { await cloud.Au.signOut(cloud.auth); } catch (e) {}
@@ -1294,10 +1300,17 @@ function openAccount() {
     busy(false);
   };
   $('acSw').onclick = () => { sfx.tap(); cloud.mode = m === 'new' ? 'login' : 'new'; openAccount(); };
-  if ($('acRs')) $('acRs').onclick = async () => {
+  const rsLock = () => { const b = $('acRs'); if (!b) return; const on = Date.now() < (cloud.rsUntil || 0); b.disabled = on; b.textContent = on ? 'Письмо отправлено ✓' : 'Забыл(а) пароль'; };
+  if ($('acRs')) { rsLock(); $('acRs').onclick = async () => {
+    if (Date.now() < (cloud.rsUntil || 0)) return;
     const e = $('acE').value.trim(); if (!e) return err('Сначала введи e-mail.');
-    try { await cloud.Au.sendPasswordResetEmail(cloud.auth, e); err(''); toast('Мы отправили тебе письмо для смены пароля.'); } catch (x) { err(authErr(x)); }
-  };
+    const b = $('acRs'); b.disabled = true; b.textContent = 'Отправляю…';
+    try {
+      await cloud.Au.sendPasswordResetEmail(cloud.auth, e); sfx.tap();
+      $('acErr').textContent = 'Мы отправили письмо для смены пароля. Проверь и папку «Спам».'; $('acErr').classList.add('ok');
+      cloud.rsUntil = Date.now() + 60000; rsLock(); setTimeout(rsLock, 60100);
+    } catch (x) { err(authErr(x)); rsLock(); }
+  }; }
 }
 
 /* ---------- INSTALL AS APP (PWA): Android gets the system prompt, iPhone/iPad a short how-to ---------- */
@@ -1417,6 +1430,17 @@ function endSplash() {
 const RP = (n, a, b, c) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
 /* ---------- LANGUAGE (sk = index.html, ru = ru.html, en = en.html) ---------- */
 const LANG = document.documentElement.lang;
+(function fitH() {                                         /* some browsers lay their toolbar over the page: size the app to what is really visible */
+  const set = () => {
+    const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName)) return;
+    if (window.visualViewport && visualViewport.scale > 1.01) return;   /* pinch-zoom: not a toolbar */   /* keyboard open: keep the layout */
+    const vv = window.visualViewport, h = Math.min(window.innerHeight, vv ? vv.height + vv.offsetTop : window.innerHeight, document.documentElement.clientHeight || 1e5);
+    if (h > 200) document.documentElement.style.setProperty('--appH', Math.round(h) + 'px');
+  };
+  set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); addEventListener('load', set);
+  if (window.visualViewport) visualViewport.addEventListener('resize', set);
+  document.addEventListener('focusout', () => setTimeout(set, 300));
+})();
 function setLang(l) {
   store.set('lang', l);
   if (l !== LANG) { const go = () => { try { sessionStorage.setItem('filoHop', '1'); } catch (e) {} location.replace(location.pathname.replace(/[^\/]*$/, l === 'sk' ? '' : l + '.html')); }; Promise.race([cloud.user ? cloudPush() : 0, new Promise(r => setTimeout(r, 1500))]).then(go, go); return true; }
@@ -2038,6 +2062,7 @@ function openFx(o) {
   fx = o; cfxState = 0; fxTaps = 0; $('cbox').style.transform = '';
   const gift = o.kind === 'gift';
   $('cbox').innerHTML = (gift ? giftSvg(o.gift, 'anim') + `<span class="gstk big">${SHOP[o.gift].s}</span>` : boxSvg('anim')) + '<div class="cglow"></div>';
+  $('cfxTap').textContent = gift ? 'Нажимай на подарок' : 'Нажимай на сундук';
   const f = $('cfx'); f.className = 'cfx on ' + o.kind;
   $('cgN').textContent = '+0'; $('cgain').querySelector('small').textContent = 'кредиты'; f.querySelectorAll('.cfxcoin').forEach(c => c.remove());
   $('cbox').animate([{ transform: 'translateY(-120vh) rotate(-8deg)' }, { transform: 'translateY(0) scale(1.08,.9)', offset: .75 }, { transform: 'none' }],
