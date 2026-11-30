@@ -244,6 +244,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wmAdd{font-size:11px;color:#C8102E;margin-top:3px}
 .wmAdd span{cursor:pointer}
 .wmBody{min-height:150px;resize:vertical;line-height:1.45}
+.wmF2{cursor:pointer;min-height:28px;white-space:pre-line}.wmF2.wmBody{min-height:130px}
+.wmF2.next{animation:wmHint 1.3s ease-in-out infinite}.wmF2.empty.wmBody:before{content:'Ťukni sem a vyber text správy';color:#AAA}
 .wmBlk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .wmBlk small{font-size:11px;color:#777;margin-right:2px}
 .wmBlk button{border:1px solid #B5B5B5;border-radius:3px;background:linear-gradient(#fff,#E9E9E9);font:600 12px Arial,sans-serif;color:#333;padding:5px 9px;cursor:pointer}
@@ -2928,76 +2930,57 @@ STEP.webmail = s => {
     if (!sent) { SAY(s.say); bar(.12); }
   };
 
-  /* 2) compose */
-  const BLK = s.blocks;
-  const chosen = {};
+  /* 2) compose: every field is filled by tapping and picking one option */
+  const pick = {};
+  const FLD = { to: { l: 'Komu', o: s.contacts }, sub: { l: 'Predmet', o: s.subjects }, body: { l: 'Text správy', o: s.texts } };
   const compose = () => {
     $('task').innerHTML = `<h2>${s.q}</h2><div class="wm">${wmHead('Napísať správu')}
       ${tb([['back', 'Späť na zoznam správ'], ['save', 'Uložiť ako koncept'], ['abc', 'Skontrolovať pravopis'], ['clip', 'Priložiť súbor']])}
       <div class="wmC">
         <div class="wmRow"><label>Odosielateľ</label><div class="wmIn wmSel">${s.fromName} &lt;${s.from}&gt;</div></div>
-        <div class="wmRow"><label>Komu</label><div class="wmTo"><input class="wmIn" id="wmTo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""><div class="wmAdd"><span>Pridať kópiu</span> | <span>Pridať skrytú kópiu</span> | <span>Pridať adresu odpovede</span></div></div></div>
-        <div class="wmRow"><label>Predmet</label><input class="wmIn" id="wmSub" autocomplete="off"></div>
-        <textarea class="wmIn wmBody" id="wmBody" spellcheck="false"></textarea>
-        <div class="wmBlk"><small>Vložiť:</small>${BLK.map((b, i) => `<button data-b="${i}">${b.l}</button>`).join('')}</div>
+        <div class="wmRow"><label>Komu</label><div><div class="wmIn wmF2" data-k="to"></div><div class="wmAdd"><span>Pridať kópiu</span> | <span>Pridať skrytú kópiu</span> | <span>Pridať adresu odpovede</span></div></div></div>
+        <div class="wmRow"><label>Predmet</label><div class="wmIn wmF2" data-k="sub"></div></div>
+        <div class="wmIn wmBody wmF2" data-k="body"></div>
         <div class="wmBtns"><button class="go" id="wmSend">Odoslať teraz</button><button id="wmCancel">Zrušiť</button><span>Editor: Obyčajný text</span></div>
       </div></div>`;
-    SAY('Toto je nová správa. Do poľa Komu začni písať priezvisko vyučujúceho.'); bar(.3);
-    const to = $('wmTo'), sub = $('wmSub'), body = $('wmBody');
-    [to, sub, body].forEach(f => f.addEventListener('input', () => f.classList.remove('bad')));
-    /* address autocomplete, like Roundcube: suggestions from the university address book */
-    const acBox = () => to.parentElement.querySelector('.wmAc');
-    const acHide = () => { const a = acBox(); if (a) a.remove(); };
-    to.addEventListener('input', () => {
-      acHide(); const q = nfd(to.value.trim()); if (q.length < 2) return;
-      const hits = s.contacts.filter(c => nfd(c).includes(q)); if (!hits.length) return;
-      const a = document.createElement('div'); a.className = 'wmAc';
-      a.innerHTML = hits.map(c => `<button>${esc(c)}</button>`).join('');
-      to.parentElement.appendChild(a);
-      a.querySelectorAll('button').forEach((b, i) => b.onpointerdown = e => { e.preventDefault(); sfx.pick(); to.value = hits[i] + ', '; acHide(); SAY('Adresu máš. Teraz vyplň predmet, aby vyučujúci hneď vedel, o čo ide.'); });
-    });
-    to.addEventListener('blur', () => setTimeout(acHide, 150));
-    to.addEventListener('focus', () => { if (!to.value) SAY('Napíš napríklad „nov“ a vyber vyučujúceho z ponuky.'); });
-    sub.addEventListener('focus', () => SAY('Predmet je krátky a vecný: o čo ide a z akého predmetu.'));
-    body.addEventListener('focus', () => { if (!body.value) SAY('Text môžeš napísať sám alebo si vložiť časti tlačidlami pod ním.'); });
-    $('task').querySelectorAll('.wmAdd span').forEach(x => x.onclick = () => SAY('Kópiu teraz nepotrebuješ, píšeš len vyučujúcemu.'));
-    /* text blocks: greeting, message, signature */
-    const rebuild = () => { body.value = BLK.map((b, i) => chosen[i]).filter(Boolean).join('\n\n'); };
-    $('task').querySelectorAll('[data-b]').forEach(bt => bt.onclick = () => {
-      const i = +bt.dataset.b, B = BLK[i];
-      sfx.pick();
-      $('modal2').innerHTML = `<div class="wmPick"><button class="x" id="wpx">✕</button><h4>${B.l}</h4>${shuf(B.o).map(o => `<button class="o">${esc(o)}</button>`).join('')}</div>`;
+    SAY('Ťukni na pole Komu a vyber, komu správu pošleš.'); bar(.3);
+    const NEXT = { to: 'Teraz ťukni na Predmet a vyber ho.', sub: 'Ešte text správy. Ťukni do veľkého poľa.', body: 'Všetko je vyplnené. Odošli správu.' };
+    const draw = () => {
+      $('task').querySelectorAll('.wmF2').forEach(f => {
+        const v = pick[f.dataset.k];
+        f.textContent = v ? v.t : ''; f.classList.toggle('empty', !v);
+        f.classList.toggle('next', !v && f.dataset.k === ['to', 'sub', 'body'].find(k => !pick[k]));
+      });
+    };
+    $('task').querySelectorAll('.wmF2').forEach(f => f.onclick = () => {
+      const k = f.dataset.k, F = FLD[k]; sfx.pick();
+      $('modal2').innerHTML = `<div class="wmPick"><button class="x" id="wpx">✕</button><h4>${F.l}</h4>${shuf(F.o).map((o, i) => `<button class="o" data-i="${F.o.indexOf(o)}">${esc(o.t)}</button>`).join('')}</div>`;
       $('modal2').classList.add('on');
       $('wpx').onclick = () => { sfx.tap(); $('modal2').classList.remove('on'); };
-      $('modal2').querySelectorAll('button.o').forEach(o => o.onclick = () => { sfx.pick(); chosen[i] = o.textContent; rebuild(); bt.classList.add('done'); $('modal2').classList.remove('on'); });
+      $('modal2').querySelectorAll('button.o').forEach(o => o.onclick = () => {
+        sfx.pick(); pick[k] = F.o[+o.dataset.i]; f.classList.remove('bad'); $('modal2').classList.remove('on'); draw(); const nk = ['to', 'sub', 'body'].find(x => !pick[x]); SAY(nk ? { to: 'Ťukni na pole Komu a vyber, komu správu pošleš.', sub: NEXT.to, body: NEXT.sub }[nk] : NEXT.body);
+      });
     });
     $('task').querySelectorAll('[data-tb]').forEach(b => b.onclick = () => {
       tipShow(b, b.getAttribute('aria-label'));
       SAY({ back: 'Najprv správu dokonči a odošli.', save: 'Koncept by sa len uložil. Ty chceš správu odoslať.', abc: 'Pravopis je dobré skontrolovať, ale odoslanie je dole.', clip: 'Prílohu teraz nepotrebuješ.' }[b.dataset.tb]);
     });
+    $('task').querySelectorAll('.wmAdd span').forEach(x => x.onclick = () => SAY('Kópiu teraz nepotrebuješ, píšeš len vyučujúcemu.'));
     $('wmCancel').onclick = () => SAY('Správu nerušme, dokonči ju a odošli.');
-    $('wmSend').onclick = () => send(to, sub, body);
+    $('wmSend').onclick = send;
+    draw();
   };
 
-  /* 3) send: Roundcube-like checks, then the e-mail rules from the lesson */
-  const send = (to, sub, body) => {
-    const addr = to.value.trim().replace(/[,;\s]+$/, ''), em = (addr.match(/<([^>]+)>/) || [, addr])[1].trim().toLowerCase();
-    if (!addr) { flash('Zadajte aspoň jedného príjemcu', 1); return oops('Komu správu posielaš? Vyplň príjemcu.', to); }
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)) { flash('Neplatná e-mailová adresa: ' + addr, 1); return oops('Takáto adresa neexistuje. Vyber vyučujúceho z ponuky.', to); }
-    if (em !== s.to) return oops(s.toWhy[em] || 'Adresa vyučujúceho na UKF má tvar iniciála mena a priezvisko, napríklad pnovak@ukf.sk.', to);
-    const sv = nfd(sub.value);
-    if (!sv.trim()) { flash('Táto správa nemá predmet', 1); return oops('Bez predmetu vyučujúci nevie, o čo ide. Napíš krátky a vecný predmet.', sub); }
-    if (!/(ospravedl|skusk|neucast|chorob|absenc)/.test(sv)) return oops('Z predmetu nie je jasné, o čo ide. Spomeň napríklad ospravedlnenie zo skúšky.', sub);
-    const bv = nfd(body.value);
-    if (bv.trim().length < 3) return oops('Text správy je prázdny. Napíš ho alebo vlož časti tlačidlami.', body);
-    if (/(^|\W)(cau|ahoj|nazdar|cus)(\W|$)/.test(bv)) return oops('Vyučujúcemu nepíšeme Čau ani Ahoj. Začni napríklad Dobrý deň.', body);
-    if (!/^\s*(dobry den|vazen|dobre rano|dobry vecer)/.test(bv)) return oops('Začni slušným oslovením, napríklad Dobrý deň.', body);
-    if (/nestihla pripravit|nestihol pripravit|nebola pripravena/.test(bv)) return oops('Nepripravenosť nie je vážny dôvod na ospravedlnenie.', body);
-    if (!/(zdravotn|chorob|chora|lekar)/.test(bv) || !/ospravedl/.test(bv)) return oops('Napíš, prečo si chýbala, a ospravedlň sa.', body);
-    if (!/kovacova/.test(bv)) return oops('Podpíš sa celým menom, aby vyučujúci vedel, kto mu píše.', body);
-    if (/posl\. z|odoslane z (iphon|mobil)/.test(bv)) return oops('Podpis „Odoslané z iPhonu“ nestačí. Podpíš sa menom.', body);
+  /* 3) send: Roundcube-like check for empty fields, then the e-mail rules from the lesson */
+  const send = () => {
+    const fe = k => $('task').querySelector(`.wmF2[data-k="${k}"]`);
+    if (!pick.to) { flash('Zadajte aspoň jedného príjemcu', 1); return oops('Komu správu posielaš? Ťukni na pole Komu.', fe('to')); }
+    if (!pick.sub) { flash('Táto správa nemá predmet', 1); return oops('Bez predmetu vyučujúci nevie, o čo ide. Ťukni na Predmet.', fe('sub')); }
+    if (!pick.body) return oops('Text správy je prázdny. Ťukni do poľa a vyber text.', fe('body'));
+    const wrong = ['to', 'sub', 'body'].find(k => !pick[k].ok);
+    if (wrong) return oops(pick[wrong].why, fe(wrong));
     good(first); sfx.pick();
-    sent = { f: s.toName, to: addr, s: sub.value.trim(), d: 'Dnes ' + new Date().toTimeString().slice(0, 5), body: body.value.trim(), isNew: 1 };
+    sent = { f: s.toName, to: pick.to.t, s: pick.sub.t, d: 'Dnes ' + new Date().toTimeString().slice(0, 5), body: pick.body.t, isNew: 1 };
     $('task').querySelector('.wm').insertAdjacentHTML('beforeend', '<div class="wmMsg">Odosielam správu…</div>');
     setTimeout(() => { inbox('se'); flash('Správa bola úspešne odoslaná'); SAY(s.ok); stepDone('E-mail odoslaný!', s.doneX); }, 900);
   };
@@ -3384,13 +3367,19 @@ const LESSONS = {
       ] },
       { type: 'webmail', q: 'V pondelok si pre chorobu nemohla prísť na skúšku. Napíš vyučujúcemu Petrovi Novákovi zo študentskej pošty.', say: 'Toto je študentská pošta UKF. Nájdi tlačidlo na napísanie novej správy.',
         fromName: 'Anna Kováčová', from: 'anna.kovacova@student.ukf.sk', to: 'pnovak@ukf.sk', toName: 'Peter Novák',
-        contacts: ['Peter Novák <pnovak@ukf.sk>', 'Peter Novák <peter.novak@ukf.sk>', 'Peter Novák <petonovak92@gmail.com>', 'Nováková Petra <petra.novakova@student.ukf.sk>'],
-        toWhy: { 'peter.novak@ukf.sk': 'Adresa vyučujúceho je iniciála mena a priezvisko, teda pnovak@ukf.sk.', 'petonovak92@gmail.com': 'S vyučujúcim komunikuj cez univerzitnú adresu, nie súkromný Gmail.', 'petra.novakova@student.ukf.sk': 'To je spolužiačka, nie vyučujúci. Adresa vyučujúceho končí na @ukf.sk.' },
-        blocks: [
-          { l: 'Oslovenie', o: ['Dobrý deň,', 'Čau,', 'Ahoj Peter,'] },
-          { l: 'Text', o: ['ospravedlňujem sa, že som sa v pondelok zo zdravotných dôvodov nemohla zúčastniť na skúške. Žiadam Vás o uznanie ospravedlnenia a o možnosť prihlásiť sa na ďalší termín.', 'v pondelok som neprišla na skúšku, lebo som sa nestihla pripraviť.', 'na skúške som nebola, ale určite to nie je problém.'] },
-          { l: 'Podpis', o: ['S pozdravom\nAnna Kováčová\n1. ročník, Marketingová komunikácia a reklama', 'Anna', 'Odoslané z iPhonu'] }
-        ],
+        contacts: [
+          { t: 'Peter Novák <pnovak@ukf.sk>', ok: 1 },
+          { t: 'Peter Novák <peter.novak@ukf.sk>', why: 'Adresa vyučujúceho je iniciála mena a priezvisko, teda pnovak@ukf.sk.' },
+          { t: 'Peter Novák <petonovak92@gmail.com>', why: 'S vyučujúcim komunikuj cez univerzitnú adresu, nie súkromný Gmail.' },
+          { t: 'Petra Nováková <petra.novakova@student.ukf.sk>', why: 'To je spolužiačka, nie vyučujúci. Adresa vyučujúceho končí na @ukf.sk.' }],
+        subjects: [
+          { t: 'Ospravedlnenie z neúčasti na skúške', ok: 1 },
+          { t: 'skúška', why: 'Z takého predmetu nie je jasné, o čo ide. Napíš, že ide o ospravedlnenie zo skúšky.' },
+          { t: 'AHOJ!!! DÔLEŽITÉ', why: 'Predmet má byť vecný a bez kričania veľkými písmenami.' }],
+        texts: [
+          { t: 'Dobrý deň,\n\nospravedlňujem sa, že som sa v pondelok zo zdravotných dôvodov nemohla zúčastniť na skúške. Žiadam Vás o uznanie ospravedlnenia a o možnosť prihlásiť sa na ďalší termín.\n\nS pozdravom\nAnna Kováčová\n1. ročník, Marketingová komunikácia a reklama', ok: 1 },
+          { t: 'Dobrý deň,\n\nv pondelok som neprišla na skúšku, lebo som sa nestihla pripraviť. Môžem ísť na ďalší termín?\n\nAnna', why: 'Nepripravenosť nie je vážny dôvod na ospravedlnenie a chýba podpis celým menom.' },
+          { t: 'Čau,\n\nna skúške som nebola, ale určite to nie je problém.\n\nOdoslané z iPhonu', why: 'Takto sa vyučujúcemu nepíše: chýba slušné oslovenie, ospravedlnenie aj podpis.' }],
         ok: 'Výborne, správna adresa, jasný predmet aj slušný tón.', doneX: 'O uznaní ospravedlnenia rozhodne skúšajúci.' },
       { type: 'pick', q: 'Kde sa porušil Etický kódex? Označ všetky.', say: 'Ťukni na vety, kde niekto nehrá fér.', items: [
         { t: 'Mia vložila do seminárky odsek z internetu a nenapísala, odkiaľ je.', ok: 1, why: 'Plagiát.', hint: '' },
