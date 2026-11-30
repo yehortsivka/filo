@@ -3203,7 +3203,7 @@ const LESSONS = {
         { t: 'Kde sú tvoje predmety', x: `<div class="path3"><span>Študent</span><i>→</i><span>tvoj program</span><i>→</i><span>Zápisné listy</span><i>→</i><span class="hi">Moje predmety</span></div><p>Tu vidíš všetky zapísané predmety a kredity. Nový predmet pridáš tlačidlom <b>+</b>. Termíny ako predzápis nájdeš v <b>Harmonograme akademického roka</b>.</p>` },
         { t: 'Ako čítať predmet', x: `<div class="ais mini"><div class="aisBody">${aisSubj({ n: 'Základy marketingu', c: '1ZM', k: 6, s: 'ZS', u: 'S', r: '2P+2S' })}</div></div>
           <div class="legend"><span><b>6K</b>6 kreditov</span><span><b>ZS / LS</b>zimný / letný semester</span><span><b>S / A / PH</b>skúška / absolvovanie / priebežné hodnotenie</span><span><b>2P+2S</b>prednáška a seminár, ťukneš a prihlásiš sa na rozvrh</span></div>` },
-        C('Na čo nezabudnúť', 'Predmety v zápisnom liste sú pre teba <b>záväzné</b>. Každý prihlás aj <b>na rozvrh</b>, kapacita je obmedzená a na obsadenú akciu ťa prihlási už len vyučujúci. Na skúšku sa prihlasuješ <b>sám</b>, najneskôr <b>24 hodín vopred</b>.')
+        C('Na čo nezabudnúť', 'Predmety v zápisnom liste sú pre teba <b>záväzné</b>. Zápis predmetu ťa <b>automaticky neprihlási na rozvrh</b>, každý predmet si prihlás aj na konkrétnu skupinu. Pri kolízii v rozvrhu kontaktuj vyučujúceho. Termíny skúšok vypisuje <b>vyučujúci</b> a prihlasuješ sa na ne <b>sám</b>. Pri termíne si skontroluj dátum, miestnosť, kapacitu a <b>dokedy sa môžeš prihlásiť a odhlásiť</b>. Sleduj správy v AiS2 aj študentský e-mail, AiS2 nie je e-mail.')
       ] },
       { type: 'aisAdd' },
       { type: 'aisRozvrh' },
@@ -3215,14 +3215,14 @@ const LESSONS = {
       ['Prihlásenie', 'ais.ukf.sk, 6-miestny kód pod fotkou na ISIC'],
       ['Predmety', 'Študent → Zápisné listy → Moje predmety, pridávaš cez +'],
       ['Rozvrh', 'ťukni na 2S / 2P a vyber čas s voľným miestom, ktorý sa ti nebije s inou hodinou'],
-      ['Skúška', 'prihlasuješ sa sám, najneskôr 24 hodín vopred']],
-      src: 'SPR s. 30–35; rozhranie ais2.ukf.sk' }
+      ['Skúška', 'termíny vypisuje vyučujúci, prihlasuješ sa sám, odhlás sa včas, inak FX']],
+      src: 'Propedeutika, téma 4; SPR s. 30–35; rozhranie ais2.ukf.sk' }
   },
   credits: {
     done: 'Kredity máš pod kontrolou.',
     steps: [
       { type: 'learn', say: 'Kredity sú mena tvojho štúdia. Poďme ich spočítať.', cards: [
-        { t: '180 kreditov na bakalára', x: `<div class="c180"><div class="tot">180 kreditov</div><div class="yrs">${[1, 2, 3].map(y => `<div class="yr"><b>${y}. rok</b><em>60</em><div class="sm"><span>ZS<br>30</span><span>LS<br>30</span></div></div>`).join('')}</div></div><p>Štandardná záťaž je <b>60 kreditov za rok</b>, teda <b>30 za semester</b>. Na bakalára potrebuješ aspoň <b>180 kreditov</b> a štátne skúšky. Toto je ideálny plán, rozloženie si skladáš sám.</p>` },
+        { t: '180 kreditov na bakalára', x: `<div class="c180"><div class="tot">180 kreditov</div><div class="yrs">${[1, 2, 3].map(y => `<div class="yr"><b>${y}. rok</b><em>60</em><div class="sm"><span>ZS<br>30</span><span>LS<br>30</span></div></div>`).join('')}</div></div><p>Štandardná záťaž je <b>60 kreditov za rok</b>, teda <b>30 za semester</b>. Na bakalára potrebuješ aspoň <b>180 kreditov</b> a štátne skúšky. Toto je ideálny plán, rozloženie si skladáš sám.</p><p>Na KMKaR sa 180 kreditov skladá takto: povinné predmety (A) aspoň 132, povinne voliteľné (B) 36, výberové (C) 2 a bakalárska práca s obhajobou 10.</p>` },
         C('Postup do 2. ročníka', 'Do ďalšieho ročníka sa zapíšeš, ak si za rok získal aspoň <b>polovicu, teda 30 kreditov</b>. Kredity za ten istý predmet získaš <b>len raz</b> a pri <b>FX</b> ich nedostaneš.'),
         C('Kredity v AiS2', 'V <b>Moje predmety</b> vidíš pri každom predmete jeho kredity (napríklad <b>6K</b>) a pri skupine predmetov ich súčet. Zapisuj si predmety tak, aby sedel <b>počet kreditov</b> aj <b>druh predmetov</b>.')
       ] },
@@ -3237,8 +3237,9 @@ const LESSONS = {
       ['Štandard', '60 za rok, 30 za semester'],
       ['Postup', 'aspoň 30 kreditov za rok'],
       ['Bakalár', 'aspoň 180 kreditov + štátne skúšky'],
-      ['Pozor', 'za ten istý predmet kredity len raz, pri FX nič']],
-      src: 'ŠP čl. 9, 10, 11, 19; SPR s. 28–29' }
+      ['Pozor', 'za ten istý predmet kredity len raz, pri FX nič'],
+      ['Skladba 180', 'A aspoň 132 + B 36 + C 2 + bakalárska práca 10']],
+      src: 'Propedeutika, témy 5 a 6; ŠP čl. 9, 10, 11, 19; SPR s. 28–29' }
   },
   grades: {
     done: 'Stupnicu hodnotenia už ovládaš.',
@@ -3274,8 +3275,8 @@ const LESSONS = {
     <h1 class="it" style="--d:1">Tri typy predmetov</h1>
     <p class="lead it" style="--d:2">Pri zápise si vždy pozri, do ktorej skupiny predmet patrí.</p>
     <div class="ty">${DISHES.map((d, i) => `<div class="t-${d.k} it" style="--d:${i + 3}">${d.ic}<div><em>${d.title.toUpperCase()}</em><h3>${TYPES[d.k].name}</h3><p>${TYPES[d.k].def}</p></div></div>`).join('')}</div>
-    <div class="alert ok it" style="--d:6"><i>i</i>Voľbou povinne voliteľných a výberových predmetov si vytváraš vlastnú profiláciu.</div>
-    <p class="src it" style="--d:7">Zdroj: ŠP čl. 6 ods. 4; SPR s. 29–30; ŠTAT čl. 29</p>`
+    <div class="alert ok it" style="--d:6"><i>i</i>Na KMKaR potrebuješ za celé štúdium povinné (A) aspoň 132 kreditov, povinne voliteľné (B) 36 a výberové (C) 2.</div>
+    <p class="src it" style="--d:7">Zdroj: Propedeutika, témy 5 a 6; ŠP čl. 6 ods. 4; SPR s. 29–30</p>`
   },
   /* ===== ČASŤ 2: Písanie a výskum (témy 7–12). Fakty: SM = Smernica UKF č. 13/2020; UK = Univerzitná knižnica UKF;
      KZNM / KRG = stránky katedier FF UKF; Clarivate = JCR a esej o impakt faktore ===== */
@@ -3284,27 +3285,27 @@ const LESSONS = {
     steps: [
       { type: 'learn', say: 'Na konci štúdia ťa čaká záverečná práca. Pozrime sa, aká.', cards: [
         C('Záverečná práca', 'Bakalárska, diplomová aj dizertačná práca je <b>školské dielo</b>, ktoré vytvoríš na splnenie študijných povinností. Jej <b>obhajoba je súčasťou štátnej skúšky</b> a bez nej štúdium neukončíš.'),
-        { t: 'Ktorá práca kedy', x: `<div class="lad3"><div><em>1. stupeň · Bc.</em><b>Bakalárska práca</b><span>30–40 strán</span></div><div><em>2. stupeň · Mgr.</em><b>Diplomová práca</b><span>50–70 strán</span></div><div><em>3. stupeň · PhD.</em><b>Dizertačná práca</b><span>prináša nové poznatky</span></div></div><p>Ďalej existuje <b>rigorózna práca</b> (titul PhDr. alebo RNDr.) a <b>habilitačná práca</b> (titul docent).</p>` },
-        C('Štruktúra je predpísaná', 'Na začiatku je <b>obal, titulný list, zadanie, abstrakt</b> v slovenčine aj v cudzom jazyku a <b>obsah</b>. Potom hlavný text: <b>úvod, jadro, záver</b> a <b>zoznam použitej literatúry</b>. Prílohy, poďakovanie a zoznamy skratiek sú nepovinné.'),
-        C('Odovzdanie', 'Prácu odovzdáš <b>v dvoch viazaných výtlačkoch</b> a zároveň <b>elektronicky cez AiS ako PDF</b>. Obe verzie musia byť rovnaké. Licenčnú zmluvu ti AiS vygeneruje pri odovzdaní.')
+        { t: 'Ktorá práca kedy', x: `<div class="lad3"><div><em>1. stupeň · Bc.</em><b>Bakalárska práca</b><span>30–40 strán</span></div><div><em>2. stupeň · Mgr.</em><b>Diplomová práca</b><span>50–70 strán</span></div><div><em>3. stupeň · PhD.</em><b>Dizertačná práca</b><span>prináša nové poznatky</span></div></div><p>Ďalej existuje <b>rigorózna práca</b>, ktorá je súčasťou rigorózneho konania (titul PhDr.), a <b>habilitačná práca</b> na získanie titulu docent.</p>` },
+        C('Povinné časti', '<b>Obal, titulný list, zadanie</b>, <b>abstrakt</b> v slovenčine (asi 1 000 znakov) aj v cudzom jazyku a <b>obsah</b>. Potom <b>úvod</b> s cieľmi práce, <b>teoretické spracovanie témy</b>, <b>výskumné alebo praktické spracovanie</b>, <b>diskusia a limity práce</b> a <b>záver</b> asi na 2 strany. Pokyny KMKaR nájdeš v <b>Manuáli záverečných prác</b>: web KMKaR → Študujem → Záverečné práce.'),
+        C('Odovzdanie', 'Prácu odovzdáš v stanovenom termíne <b>cez AiS</b> a podľa manuálu KMKaR aj <b>v dvoch tlačených výtlačkoch</b>. Práca prejde <b>kontrolou originality v CRZP</b>. Súčasťou ukončenia štúdia je <b>obhajoba pred komisiou</b>.')
       ] },
-      { type: 'order', q: 'Poskladaj bakalársku prácu od titulného listu po literatúru.', say: 'Čo nasleduje po titulnom liste?', items: [
-        'Titulný list', 'Zadanie', 'Abstrakt', 'Obsah', 'Úvod', 'Jadro', 'Záver', 'Zoznam použitej literatúry'],
-        hint: 'Najprv úvodné časti, potom úvod, jadro a záver.', ok: 'Takto ju budeš skladať aj naozaj.', why: 'Úvodná časť, hlavný text, literatúra. Prílohy môžu ísť až za literatúru.' },
+      { type: 'order', q: 'Poskladaj bakalársku prácu od titulného listu po záver.', say: 'Čo nasleduje po titulnom liste?', items: [
+        'Titulný list', 'Zadanie', 'Abstrakt', 'Obsah', 'Úvod', 'Teoretické spracovanie témy', 'Výskumné alebo praktické spracovanie', 'Diskusia a limity práce', 'Záver'],
+        hint: 'Najprv úvodné časti, potom teória, tvoj výskum a nakoniec diskusia a záver.', ok: 'Takto ju budeš skladať aj naozaj.', why: 'Úvodné časti, teória, vlastný výskum, diskusia a limity, záver.' },
       { type: 'choose', q: 'Aká práca to je?', label: 'SITUÁCIA', say: 'Rozpoznáš, o akú prácu ide?', items: [
         { q: 'Končíš 3. ročník bakalárskeho štúdia.', o: [{ t: 'Bakalárska práca', ok: 1 }, { t: 'Diplomová práca' }, { t: 'Dizertačná práca' }], hint: 'Bakalárske štúdium je 1. stupeň.', why: '1. stupeň končí bakalárskou prácou.' },
-        { q: 'Po magistrovi chceš získať titul <b>PhDr.</b>', o: [{ t: 'Rigorózna práca', ok: 1 }, { t: 'Habilitačná práca' }, { t: 'Dizertačná práca' }], hint: 'Titul PhDr. sa udeľuje po rigoróznej skúške.', why: 'Rigorózna práca je súčasť rigoróznej skúšky.' },
+        { q: 'Po magistrovi chceš získať titul <b>PhDr.</b>', o: [{ t: 'Rigorózna práca', ok: 1 }, { t: 'Habilitačná práca' }, { t: 'Dizertačná práca' }], hint: 'Titul PhDr. sa získava v rigoróznom konaní.', why: 'Rigorózna práca je súčasť rigorózneho konania.' },
         { q: 'Doktorand má priniesť <b>nové vedecké poznatky</b>.', o: [{ t: 'Dizertačná práca', ok: 1 }, { t: 'Diplomová práca' }, { t: 'Bakalárska práca' }], hint: 'Doktorandské štúdium je 3. stupeň.', why: 'Dizertačná práca ukazuje pripravenosť na samostatnú vedeckú prácu.' },
         { q: 'Koľko strán sa odporúča pre <b>bakalársku</b> prácu?', o: [{ t: '30–40 strán', ok: 1 }, { t: '10–15 strán' }, { t: '50–70 strán' }], hint: '50–70 strán je odporúčanie pre diplomovku.', why: '30–40 strán, teda asi 54 000–72 000 znakov.' },
-        { q: 'Prácu odovzdávaš. Ako?', o: [{ t: 'Dva výtlačky a PDF v AiS', ok: 1 }, { t: 'Len e-mailom školiteľovi' }, { t: 'Len vytlačenú na katedru' }], hint: 'Potrebuješ tlačenú aj elektronickú verziu.', why: 'Tlačená a elektronická verzia musia byť rovnaké.' }
+        { q: 'Prácu odovzdávaš. Ako?', o: [{ t: 'Cez AiS a k tomu dva tlačené výtlačky', ok: 1 }, { t: 'Len e-mailom školiteľovi' }, { t: 'Len vytlačenú na katedru' }], hint: 'Elektronická verzia ide cez AiS.', why: 'Prácu odovzdáš cez AiS a prejde kontrolou originality v CRZP.' }
       ] }
     ],
     recap: { h: 'Záverečné práce', lead: 'Obhajoba je súčasť štátnej skúšky.', pts: [
       ['Bakalárska', '1. stupeň, 30–40 strán'],
       ['Diplomová', '2. stupeň, 50–70 strán'],
-      ['Štruktúra', 'titulný list, zadanie, abstrakt, obsah → úvod, jadro, záver → literatúra'],
-      ['Odovzdanie', '2 viazané výtlačky + rovnaké PDF v AiS']],
-      src: 'Smernica UKF č. 13/2020, čl. 1, 2, 4, 6, 7' }
+      ['Štruktúra', 'obal, titulný list, zadanie, abstrakty, obsah → úvod, teória, výskum, diskusia a limity, záver'],
+      ['Odovzdanie', 'cez AiS + 2 tlačené výtlačky, kontrola originality v CRZP']],
+      src: 'Propedeutika, téma 7; Manuál k záverečným prácam KMKaR (2025); Smernica UKF č. 13/2020' }
   },
   obhaj: {
     done: 'Obhajoba ťa už neprekvapí.',
@@ -3312,7 +3313,7 @@ const LESSONS = {
       { type: 'learn', say: 'Kto tvoju prácu hodnotí a ako prebieha obhajoba?', cards: [
         C('Dva posudky', 'Prácu hodnotí <b>školiteľ</b>, ktorý ťa vedie, a <b>oponent</b> ako nezávislý posudzovateľ. Oponenta pri bakalárke určí vedúci pracoviska. V posudku nájdeš silné a slabé stránky, <b>otázky na obhajobu</b> a navrhovanú známku.'),
         C('Týždeň vopred', 'Posudky musíš mať v AiS <b>najneskôr týždeň pred obhajobou</b>. Ak sa známky školiteľa a oponenta líšia o <b>viac ako dva stupne</b>, vedúci katedry zabezpečí ďalší posudok.'),
-        C('Ako prebieha obhajoba', 'Napríklad na Katedre žurnalistiky a nových médií FF UKF: asi <b>15 minút prezentuješ</b> cieľ, metódy, výsledky a vlastný prínos. Potom sa prečítajú posudky a ty počas čítania <b>nereaguješ</b>. Odpovieš na otázky, nasleduje diskusia a v neverejnej časti <b>komisia rozhodne o známke</b>. Pokyny svojej katedry si over.')
+        C('Ako prebieha obhajoba', 'Podľa manuálu KMKaR prezentuješ bakalárku asi <b>8 minút</b>: ciele, krátko teóriu a najviac priestoru dáš <b>výsledkom</b>, sú najdôležitejšou časťou práce. Potom školiteľ a oponent prečítajú <b>posudky</b>, ty na ne <b>odpovieš</b>, nasleduje diskusia a v neverejnej časti <b>komisia rozhodne o známke</b>.')
       ] },
       { type: 'sort', q: 'Školiteľ, alebo oponent?', say: 'Kto z nich to robí?', bins: [{ k: 's', name: 'Školiteľ', cls: 't-pv' }, { k: 'o', name: 'Oponent', cls: 't-p' }], cards: [
         { k: 's', q: 'Vedie ťa počas písania práce.', hint: 'Toho máš po boku celý čas.', why: 'Školiteľ ťa sprevádza celou prácou.' },
@@ -3321,7 +3322,7 @@ const LESSONS = {
         { k: 'o', q: 'Pri bakalárskej práci ho určí vedúci pracoviska.', hint: 'Školiteľa si vyberáš s témou, tohto ti pridelia.', why: 'Oponenta určí vedúci pracoviska.' }
       ] },
       { type: 'order', q: 'Ako ide obhajoba za sebou?', say: 'Zoraď časti obhajoby.', items: [
-        'Prezentácia práce, asi 15 minút', 'Prečítanie posudkov', 'Odpovede na otázky z posudkov', 'Voľná diskusia s komisiou', 'Neverejná časť: komisia rozhodne o známke'],
+        'Prezentácia práce, asi 8 minút', 'Prečítanie posudkov', 'Odpovede na otázky z posudkov', 'Voľná diskusia s komisiou', 'Neverejná časť: komisia rozhodne o známke'],
         hint: 'Začínaš ty, končí komisia bez teba.', ok: 'Presne tak.', why: 'Na otázky z posudkov sa priprav vopred, posudky máš týždeň dopredu.' },
       { type: 'choose', q: 'Čo teraz?', label: 'SITUÁCIA', say: 'Pár situácií pred obhajobou a na nej.', items: [
         { q: '3 dni pred obhajobou ešte <b>nemáš posudky</b> v AiS.', o: [{ t: 'To nie je v poriadku, mali byť týždeň vopred', ok: 1 }, { t: 'Normálne, posudky uvidíš až na obhajobe' }], hint: 'Posudky máš dostať s predstihom.', why: 'Aspoň týždeň pred obhajobou, pri dizertačke dva.' },
@@ -3334,8 +3335,8 @@ const LESSONS = {
       ['Školiteľ', 'vedie ťa a píše posudok'],
       ['Oponent', 'nezávislý posudok, pri bakalárke ho určí vedúci pracoviska'],
       ['Posudky', 'v AiS najneskôr týždeň pred obhajobou'],
-      ['Obhajoba', 'prezentácia → posudky → otázky → diskusia → komisia rozhodne']],
-      src: 'Smernica UKF č. 13/2020, čl. 8; kznm.ff.ukf.sk/statne-skusky' }
+      ['Obhajoba', 'prezentácia asi 8 minút → posudky → odpovede → diskusia → komisia rozhodne']],
+      src: 'Manuál k záverečným prácam KMKaR (2025), kap. 10; Smernica UKF č. 13/2020, čl. 8' }
   },
   cite: {
     done: 'Cituješ ako profík.',
@@ -3437,28 +3438,28 @@ const LESSONS = {
     done: 'Možno ťa raz uvidíme na ŠVOUČ.',
     steps: [
       { type: 'learn', say: 'Výskum nie je len pre profesorov.', cards: [
-        C('Čo je ŠVOUČ', '<b>Študentská vedecká, odborná a umelecká činnosť</b> je každoročná súťaž študentských prác na úrovni katedry a fakulty. Zapojiť sa môžu bakalári aj magistri, <b>sami alebo v skupine 2–3 študentov</b>.'),
-        C('Ako sa zapojiť', 'Vyberieš si tému a školiteľa, <b>konzultácia s ním je povinná</b>. Napríklad na Katedre žurnalistiky a nových médií FF UKF bola prihláška do 15. 3. 2026, katedrové kolo 25. 3. 2026 a práca mala mať aspoň 7–10 strán. Termíny svojej katedry si over.'),
-        C('Pred komisiou', 'Napríklad na Katedre romanistiky a germanistiky máš na prezentáciu <b>12 minút</b>, za prekročenie sa strhávajú body. Predstavíš úvod do problematiky, cieľ a metodiku, výsledky a závery a <b>svoj vlastný vklad</b>. Víťazi dostanú diplom a finančnú alebo vecnú odmenu.')
+        C('Čo je ŠVOUČ', '<b>Študentská vedecká, odborná a umelecká činnosť</b> je významné podujatie na fakulte, ktoré rozvíja vedecký, odborný a umelecký potenciál študentov. Prihlásiš sa <b>sám alebo v tíme</b> cez <b>online registračný formulár</b>.'),
+        C('Tri kategórie na KMKaR', '<b>1. Marketingové stratégie a komunikačné projekty</b>: kampane, stratégie značiek, eventy. <b>2. Vizuálna identita a kreatívne diela</b>: logá, obaly, plagáty, portfóliá. <b>3. Odborné texty a teoretické práce</b>: eseje, seminárky, analýzy. Všetko nájdeš na webe katedry v časti <b>Výskum → ŠVOUČ</b>.'),
+        C('Pred porotou', 'Otázky do diskusie dostaneš <b>vopred</b>. V deň súťaže prácu odprezentuješ za <b>10 minút</b>. Porota z pedagógov hodnotí <b>aktuálnosť témy, postup a metódy, výsledky</b> a formálnu úpravu vrátane citovania. Najlepšie práce dostanú vecné dary a <b>mimoriadne štipendium</b>, víťaz <b>diplom od dekana</b> a publikáciu v časopise <b>Prohuman</b>.')
       ] },
-      { type: 'budget', q: 'Poskladaj prezentáciu do 12 minút', say: 'Vyber slajdy. Povinné časti nesmú chýbať a čas nesmie pretiecť.', max: 12, items: [
-        { t: 'Úvod do problematiky', min: 2, req: 1 }, { t: 'Prečítanie celej teórie zo slajdov', min: 4 }, { t: 'Cieľ a metodika', min: 2, req: 1 },
-        { t: 'Výsledky a závery', min: 4, req: 1 }, { t: 'Ukážka všetkých zdrojov, ktoré si čítal', min: 3 }, { t: 'Tvoj vlastný vklad', min: 2, req: 1 }, { t: 'Krátke poďakovanie', min: 1 }],
-        ok: 'Všetko podstatné a v limite.', why: 'Úvod, cieľ a metodika, výsledky a závery, vlastný vklad. Zvyšok len ak sa zmestí.' },
+      { type: 'budget', q: 'Poskladaj prezentáciu do 10 minút', say: 'Vyber slajdy. To, čo porota hodnotí, nesmie chýbať a čas nesmie pretiecť.', max: 10, items: [
+        { t: 'Téma a jej aktuálnosť', min: 2, req: 1 }, { t: 'Prečítanie celej teórie zo slajdov', min: 4 }, { t: 'Postup a metódy', min: 2, req: 1 },
+        { t: 'Výsledky', min: 3, req: 1 }, { t: 'Ukážka všetkých zdrojov, ktoré si čítal', min: 3 }, { t: 'Záver a tvoj prínos', min: 2, req: 1 }, { t: 'Krátke poďakovanie', min: 1 }],
+        ok: 'Všetko podstatné a v limite.', why: 'Porota hodnotí aktuálnosť témy, postup a metódy a výsledky. Zvyšok len ak sa zmestí.' },
       { type: 'sort', q: 'Pravda, alebo mýtus?', say: 'Čo o ŠVOUČ platí?', bins: [{ k: 'm', name: 'Mýtus', cls: 't-p' }, { k: 't', name: 'Pravda', cls: 't-pv' }], cards: [
-        { k: 't', q: 'Môžem súťažiť aj v dvojici alebo trojici.', hint: 'Skupiny 2–3 študentov sú povolené.', why: 'Pravda.' },
+        { k: 't', q: 'Môžem sa prihlásiť aj v tíme.', hint: 'Prihlásiť sa dá individuálne aj v tíme.', why: 'Pravda, cez online registračný formulár.' },
         { k: 'm', q: 'ŠVOUČ je len pre doktorandov.', hint: 'Zapojiť sa môžu bakalári aj magistri.', why: 'Mýtus, je aj pre bakalárov.' },
-        { k: 'm', q: 'Keď prekročím čas, komisia počká.', hint: 'Za prekročenie času sa strhávajú body.', why: 'Mýtus, čas sa hodnotí.' },
-        { k: 'm', q: 'Prácu napíšem sám a školiteľ ju uvidí až na súťaži.', hint: 'Konzultácia so školiteľom je povinná.', why: 'Mýtus, bez konzultácie to nejde.' },
-        { k: 't', q: 'Víťazi dostanú diplom a môžu získať aj finančnú alebo vecnú odmenu.', hint: 'Spomeň si na poslednú kartičku.', why: 'Pravda.' }
+        { k: 'm', q: 'Na prezentáciu mám pol hodiny.', hint: 'Prezentácia na ŠVOUČ je krátka.', why: 'Mýtus, prezentuješ 10 minút.' },
+        { k: 't', q: 'Otázky do diskusie dostanem vopred.', hint: 'Porota ti dá čas pripraviť sa.', why: 'Pravda, máš dosť času pripraviť odpovede.' },
+        { k: 't', q: 'Víťazná práca vyjde v časopise Prohuman.', hint: 'Spomeň si na poslednú kartičku.', why: 'Pravda, víťaz dostane aj diplom od dekana.' }
       ] }
     ],
     recap: { h: 'Študentská veda', lead: 'ŠVOUČ je dobrá generálka na záverečnú prácu.', pts: [
-      ['Kto', 'bakalári aj magistri, sám alebo v skupine 2–3'],
-      ['Školiteľ', 'konzultácia je povinná'],
-      ['Prezentácia', 'úvod, cieľ a metodika, výsledky a závery, vlastný vklad, v časovom limite'],
-      ['Odmena', 'diplom, finančná alebo vecná odmena']],
-      src: 'kznm.ff.ukf.sk/svouc; KRG FF UKF: Pokyny k účasti študenta na ŠVOUČ 2026' }
+      ['Prihláška', 'sám alebo v tíme cez online formulár'],
+      ['Kategórie', 'marketingové projekty, vizuálna identita a kreatívne diela, odborné texty'],
+      ['Súťaž', 'otázky vopred, prezentácia 10 minút, porota hodnotí tému, metódy, výsledky aj citovanie'],
+      ['Odmena', 'vecné dary, mimoriadne štipendium, diplom od dekana, publikácia v Prohuman']],
+      src: 'Propedeutika, téma 12; kmkr.ff.ukf.sk → Výskum → ŠVOUČ' }
   },
   erasmus: {
     done: 'Svet je tvoj, aj s kreditmi.',
@@ -3501,13 +3502,13 @@ const LESSONS = {
       { type: 'learn', say: 'Skúškové obdobie. Poďme si povedať pravidlá hry.', cards: [
         C('Tri pokusy', 'Pri predmete so skúškou máš <b>riadny termín a najviac dva opravné</b>, všetky do konca semestra, v ktorom si predmet zapísal.'),
         C('Rovno FX', 'FX dostaneš, ak <b>neprídeš a neospravedlníš sa</b>, <b>odstúpiš po začiatku skúšky</b> alebo <b>závažne porušíš pravidlá</b>. Odhlásiť sa môžeš najneskôr <b>deň vopred</b>, zo zdravotných dôvodov sa ospravedlň do <b>3 pracovných dní</b>.'),
-        C('Keď to nevyjde', '<b>Povinný predmet</b>, ktorý neabsolvuješ, si môžeš zapísať znova. <b>Druhý neúspech</b> však znamená vylúčenie zo štúdia, len výnimočne môže dekan povoliť ďalší zápis.')
+        C('Keď to nevyjde', '<b>Povinný predmet (A)</b> si zapíšeš znova, spravidla v ďalšom akademickom roku. Po <b>druhom neúspechu</b> hrozí vylúčenie zo štúdia, výnimku môže v odôvodnených prípadoch povoliť dekan. <b>Povinne voliteľný (B)</b> si zapíšeš znova alebo vyberieš iný z tej istej skupiny, <b>výberový (C)</b> znova alebo iný výberový.')
       ] },
       { type: 'choose', q: 'Príbeh jednej skúšky', label: 'KROK', story: true, say: 'Filo ide na skúšku z povinného predmetu. Čo bude ďalej?', items: [
         { q: 'Filo na <b>riadnom termíne</b> neuspel. Čo teraz?', o: [{ t: 'Prihlási sa na 1. opravný termín', ok: 1 }, { t: 'Predmet je stratený, je to FX' }], hint: 'Riadny termín nie je jediný pokus.', why: 'Má ešte dva opravné termíny.' },
         { q: 'Neuspel ani na <b>1. opravnom</b>. Ostáva mu niečo?', o: [{ t: 'Áno, 2. opravný termín do konca semestra', ok: 1 }, { t: 'Áno, termínov môže mať, koľko chce' }], hint: 'Opravné termíny sú najviac dva.', why: 'Druhý opravný je posledný pokus v semestri.' },
         { q: 'Na 2. opravný termín sa Filo nedostavil a neospravedlnil sa.', o: [{ t: 'Dostane FX', ok: 1 }, { t: 'Termín sa mu presunie' }], hint: 'Neospravedlnená neúčasť má jasný výsledok.', why: 'Neospravedlnená neúčasť znamená FX.' },
-        { q: 'Predmet je povinný a Filo ho neabsolvoval. Čo môže urobiť?', o: [{ t: 'Zapísať si ho znova, ale druhý neúspech znamená vylúčenie', ok: 1 }, { t: 'Vymeniť ho za výberový predmet' }], hint: 'Povinné predmety sa nedajú vynechať.', why: 'Povinný predmet si zapíše znova. Druhý neúspech = vylúčenie.' }
+        { q: 'Predmet je povinný a Filo ho neabsolvoval. Čo môže urobiť?', o: [{ t: 'Zapísať si ho znova, ale po druhom neúspechu hrozí vylúčenie', ok: 1 }, { t: 'Vymeniť ho za výberový predmet' }], hint: 'Povinné predmety sa nedajú vynechať.', why: 'Povinný predmet si zapíše znova, spravidla v ďalšom roku. Po druhom neúspechu hrozí vylúčenie.' }
       ] },
       { type: 'sort', q: 'Hrozí mi FX?', say: 'Rovno FX, alebo sa to ešte dá riešiť?', bins: [{ k: 'f', name: 'Rovno FX', cls: 't-p' }, { k: 'r', name: 'Dá sa riešiť', cls: 't-pv' }], cards: [
         { k: 'f', q: 'Neprídem na skúšku a neospravedlním sa.', hint: 'Neospravedlnená neúčasť je FX.' },
@@ -3522,8 +3523,8 @@ const LESSONS = {
       ['Pokusy', 'riadny + najviac 2 opravné do konca semestra'],
       ['Rovno FX', 'neospravedlnená neúčasť, odchod po začiatku, závažné porušenie pravidiel'],
       ['Odhlásenie', 'najneskôr deň vopred, ospravedlnenie do 3 pracovných dní'],
-      ['Povinný predmet', 'druhý neúspech = vylúčenie zo štúdia']],
-      src: 'ŠP čl. 9 ods. 5, čl. 12 ods. 6 a 8; SPR s. 29, 34' }
+      ['Keď to nevyjde', 'A znova (po 2. neúspechu hrozí vylúčenie), B znova alebo iný z jej skupiny, C znova alebo iný']],
+      src: 'Propedeutika, téma 6; ŠP čl. 9 ods. 5, čl. 12 ods. 6 a 8; SPR s. 29, 34' }
   }
 };
 

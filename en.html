@@ -3204,7 +3204,7 @@ const LESSONS = {
         { t: 'Where your courses are', x: `<div class="path3"><span>Student</span><i>→</i><span>your programme</span><i>→</i><span>Zápisné listy</span><i>→</i><span class="hi">Moje predmety</span></div><p>Here you see all your enrolled courses and credits. You add a new course with the button <b>+</b>. Deadlines such as predzápis (pre-enrolment) are in the <b>Harmonogram akademického roka (academic year schedule)</b>.</p>` },
         { t: 'How to read a course', x: `<div class="ais mini"><div class="aisBody">${aisSubj({ n: 'Základy marketingu', c: '1ZM', k: 6, s: 'ZS', u: 'S', r: '2P+2S' })}</div></div>
           <div class="legend"><span><b>6K</b>6 credits</span><span><b>ZS / LS</b>zimný / letný semester (winter / summer)</span><span><b>S / A / PH</b>skúška / absolvovanie / priebežné hodnotenie (exam / pass-fail / continuous assessment)</span><span><b>2P+2S</b>prednáška and seminár: tap to sign up for the rozvrh (timetable)</span></div>` },
-        C('What not to forget', 'The courses in your zápisný list are <b>binding</b> for you. Sign up for each one <b>on the rozvrh</b> (timetable) too: capacity is limited, and only the teacher can add you to a full class. You sign up for an exam <b>yourself</b>, at the latest <b>24 hours in advance</b>.')
+        C('What not to forget', 'Subjects in your zápisný list are <b>binding</b> for you. Enrolling in a subject <b>does not sign you up for the rozvrh automatically</b>, so register each subject for a specific group too. If your timetable clashes, contact the teacher. Exam dates are set by the <b>teacher</b> and you register for them <b>yourself</b>. For each date check the day, room, capacity and <b>the deadline to sign up and withdraw</b>. Watch both AiS2 messages and your student e-mail: AiS2 is not e-mail.')
       ] },
       { type: 'aisAdd' },
       { type: 'aisRozvrh' },
@@ -3216,14 +3216,14 @@ const LESSONS = {
       ['Signing in', 'ais.ukf.sk, 6-digit code under the photo on ISIC'],
       ['Courses', 'Študent → Zápisné listy → Moje predmety, add with +'],
       ['Rozvrh', 'tap 2S / 2P and pick a time with a free seat that doesn’t clash with another class'],
-      ['Skúška (exam)', 'you sign up yourself, at the latest 24 hours in advance']],
-      src: 'SPR s. 30–35; rozhranie ais2.ukf.sk' }
+      ['Skúška (exam)', 'dates set by the teacher, you register yourself, withdraw in time or get FX']],
+      src: 'Propedeutika, topic 4; SPR pp. 30–35; ais2.ukf.sk interface' }
   },
   credits: {
     done: 'You’ve got credits under control.',
     steps: [
       { type: 'learn', say: 'Kredity are the currency of your studies. Let’s count them.', cards: [
-        { t: '180 credits for a bachelor’s', x: `<div class="c180"><div class="tot">180 credits</div><div class="yrs">${[1, 2, 3].map(y => `<div class="yr"><b>Year ${y}</b><em>60</em><div class="sm"><span>ZS<br>30</span><span>LS<br>30</span></div></div>`).join('')}</div></div><p>The standard load is <b>60 credits a year</b>, i.e. <b>30 per semester</b>. For a bachelor’s (Bc.) you need at least <b>180 credits</b> and the štátne skúšky (state exams). This is the ideal plan; you put together the distribution yourself.</p>` },
+        { t: '180 credits for a bachelor’s', x: `<div class="c180"><div class="tot">180 credits</div><div class="yrs">${[1, 2, 3].map(y => `<div class="yr"><b>Year ${y}</b><em>60</em><div class="sm"><span>ZS<br>30</span><span>LS<br>30</span></div></div>`).join('')}</div></div><p>The standard load is <b>60 credits a year</b>, i.e. <b>30 per semester</b>. For a bachelor’s (Bc.) you need at least <b>180 credits</b> and the štátne skúšky (state exams). This is the ideal plan; you put together the distribution yourself.</p><p>At KMKaR the 180 credits are made up like this: povinné subjects (A) at least 132, povinne voliteľné (B) 36, výberové (C) 2 and the bachelor’s thesis with its defence 10.</p>` },
         C('Moving up to the 2nd year', 'You can enrol in the next ročník (year) if you earned at least <b>half, i.e. 30 credits</b> during the year. You get credits for the same course <b>only once</b>, and with an <b>FX</b> you get none.'),
         C('Credits in AiS2', 'In <b>Moje predmety</b> you see the credits of each course (for example <b>6K</b>) and their total for a group of courses. Enrol so that both the <b>number of credits</b> and the <b>course types</b> fit.')
       ] },
@@ -3238,8 +3238,9 @@ const LESSONS = {
       ['Standard', '60 a year, 30 per semester'],
       ['Progress', 'at least 30 credits a year'],
       ['Bakalár (bachelor’s)', 'at least 180 credits + štátne skúšky'],
-      ['Watch out', 'credits for the same course only once, with FX nothing']],
-      src: 'ŠP čl. 9, 10, 11, 19; SPR s. 28–29' }
+      ['Watch out', 'credits for the same course only once, with FX nothing'],
+      ['What makes 180', 'A at least 132 + B 36 + C 2 + bachelor’s thesis 10']],
+      src: 'Propedeutika, topics 5 and 6; ŠP art. 9, 10, 11, 19; SPR pp. 28–29' }
   },
   grades: {
     done: 'You’ve mastered the grading scale.',
@@ -3275,8 +3276,8 @@ const LESSONS = {
     <h1 class="it" style="--d:1">Three types of courses</h1>
     <p class="lead it" style="--d:2">When enrolling, always check which group a course belongs to.</p>
     <div class="ty">${DISHES.map((d, i) => `<div class="t-${d.k} it" style="--d:${i + 3}">${d.ic}<div><em>${d.title.toUpperCase()}</em><h3>${TYPES[d.k].name}</h3><p>${TYPES[d.k].def}</p></div></div>`).join('')}</div>
-    <div class="alert ok it" style="--d:6"><i>i</i>By choosing povinne voliteľné and výberové courses you create your own profilácia (specialisation).</div>
-    <p class="src it" style="--d:7">Source: ŠP čl. 6 ods. 4; SPR s. 29–30; ŠTAT čl. 29</p>`
+    <div class="alert ok it" style="--d:6"><i>i</i>At KMKaR you need over the whole programme povinné (A) at least 132 credits, povinne voliteľné (B) 36 and výberové (C) 2.</div>
+    <p class="src it" style="--d:7">Source: Propedeutika, topics 5 and 6; ŠP art. 6(4); SPR pp. 29–30</p>`
   },
   /* ===== ČASŤ 2: Písanie a výskum (témy 7–12). Fakty: SM = Smernica UKF č. 13/2020; UK = Univerzitná knižnica UKF;
      KZNM / KRG = stránky katedier FF UKF; Clarivate = JCR a esej o impakt faktore ===== */
@@ -3285,27 +3286,27 @@ const LESSONS = {
     steps: [
       { type: 'learn', say: 'At the end of your studies a záverečná práca (final thesis) awaits you. Let’s see which one.', cards: [
         C('Záverečná práca', 'A bachelor’s, diploma or dissertation thesis is a <b>školské dielo</b> (school work) you create to meet your study obligations. Its <b>obhajoba (defence) is part of the štátna skúška (state exam)</b>, and without it you can’t finish your studies.'),
-        { t: 'Which thesis when', x: `<div class="lad3"><div><em>1. stupeň · Bc.</em><b>Bakalárska práca</b><span>30–40 pages</span></div><div><em>2. stupeň · Mgr.</em><b>Diplomová práca</b><span>50–70 pages</span></div><div><em>3. stupeň · PhD.</em><b>Dizertačná práca</b><span>brings new knowledge</span></div></div><p>There’s also the <b>rigorózna práca</b> (title PhDr. or RNDr.) and the <b>habilitačná práca</b> (title docent).</p>` },
-        C('The structure is prescribed', 'At the start there’s the <b>obal, titulný list, zadanie, abstrakt</b> (cover, title page, assignment, abstract) in Slovak and in a foreign language, and the <b>obsah</b> (contents). Then the main text: <b>úvod, jadro, záver</b> (introduction, core, conclusion) and the <b>zoznam použitej literatúry</b> (reference list). Appendices, acknowledgements and lists of abbreviations are optional.'),
-        C('Odovzdanie (submission)', 'You submit the thesis <b>in two bound copies</b> and at the same time <b>electronically via AiS as a PDF</b>. Both versions must be identical. AiS generates the licence agreement when you submit.')
+        { t: 'Which thesis when', x: `<div class="lad3"><div><em>1. stupeň · Bc.</em><b>Bakalárska práca</b><span>30–40 pages</span></div><div><em>2. stupeň · Mgr.</em><b>Diplomová práca</b><span>50–70 pages</span></div><div><em>3. stupeň · PhD.</em><b>Dizertačná práca</b><span>brings new knowledge</span></div></div><p>There’s also the <b>rigorózna práca</b>, which is part of the rigorózne konanie (PhDr. title), and the <b>habilitačná práca</b> for the title of docent (associate professor).</p>` },
+        C('Required parts', '<b>Cover, title page, zadanie (assignment)</b>, an <b>abstract</b> in Slovak (about 1,000 characters) and in a foreign language, and the <b>table of contents</b>. Then the <b>úvod</b> with the aims, the <b>theoretical part</b>, the <b>research or practical part</b>, <b>discussion and limitations</b> and a <b>záver</b> of about 2 pages. KMKaR’s rules are in the <b>Manuál záverečných prác</b>: KMKaR website → Študujem → Záverečné práce.'),
+        C('Odovzdanie (submission)', 'You submit the thesis by the set deadline <b>through AiS</b> and, under the KMKaR manual, also <b>as two printed copies</b>. It goes through an <b>originality check in CRZP</b>. Finishing your studies includes the <b>obhajoba (defence) before a committee</b>.')
       ] },
-      { type: 'order', q: 'Put together a bachelor’s thesis from the titulný list to the references.', say: 'What comes after the titulný list?', items: [
-        'Titulný list', 'Zadanie', 'Abstrakt', 'Obsah', 'Intro', 'Jadro', 'Záver', 'Zoznam použitej literatúry'],
-        hint: 'First the opening parts, then úvod, jadro and záver.', ok: 'That’s how you’ll put it together for real too.', why: 'Opening part, main text, references. Appendices can come after the references.' },
+      { type: 'order', q: 'Put a bachelor’s thesis together from the titulný list to the záver.', say: 'What comes after the titulný list?', items: [
+        'Titulný list', 'Zadanie', 'Abstrakt', 'Obsah', 'Intro', 'Teoretické spracovanie témy', 'Výskumné alebo praktické spracovanie', 'Diskusia a limity práce', 'Záver'],
+        hint: 'Front matter first, then theory, your research and finally discussion and záver.', ok: 'That’s how you’ll put it together for real too.', why: 'Front matter, theory, your own research, discussion and limitations, záver.' },
       { type: 'choose', q: 'Which thesis is it?', label: 'SITUATION', say: 'Can you tell which thesis it is?', items: [
         { q: 'You’re finishing the 3rd year of your bachelor’s.', o: [{ t: 'Bakalárska práca', ok: 1 }, { t: 'Diplomová práca' }, { t: 'Dizertačná práca' }], hint: 'Bachelor’s study is the 1st level (1. stupeň).', why: 'The 1st level ends with a bakalárska práca.' },
-        { q: 'After your master’s (Mgr.) you want the title <b>PhDr.</b>', o: [{ t: 'Rigorózna práca', ok: 1 }, { t: 'Habilitačná práca' }, { t: 'Dizertačná práca' }], hint: 'The PhDr. title is awarded after the rigorózna skúška.', why: 'The rigorózna práca is part of the rigorózna skúška.' },
+        { q: 'After your master’s (Mgr.) you want the title <b>PhDr.</b>', o: [{ t: 'Rigorózna práca', ok: 1 }, { t: 'Habilitačná práca' }, { t: 'Dizertačná práca' }], hint: 'The PhDr. title is earned in the rigorózne konanie.', why: 'The rigorózna práca is part of the rigorózne konanie.' },
         { q: 'A doctoral student (doktorand) must bring <b>new scientific knowledge</b>.', o: [{ t: 'Dizertačná práca', ok: 1 }, { t: 'Diplomová práca' }, { t: 'Bakalárska práca' }], hint: 'Doctoral study is the 3rd level.', why: 'A dizertačná práca shows you’re ready for independent research.' },
         { q: 'How many pages are recommended for a <b>bakalárska</b> práca?', o: [{ t: '30–40 pages', ok: 1 }, { t: '10–15 pages' }, { t: '50–70 pages' }], hint: '50–70 pages is the recommendation for a diplomovka.', why: '30–40 pages, i.e. about 54,000–72,000 characters.' },
-        { q: 'You’re submitting your thesis. How?', o: [{ t: 'Two copies and a PDF in AiS', ok: 1 }, { t: 'Only by e-mail to the školiteľ (supervisor)' }, { t: 'Only printed, to the department' }], hint: 'You need both a printed and an electronic version.', why: 'The printed and electronic versions must be identical.' }
+        { q: 'You’re submitting your thesis. How?', o: [{ t: 'Through AiS plus two printed copies', ok: 1 }, { t: 'Only by e-mail to the školiteľ (supervisor)' }, { t: 'Only printed, to the department' }], hint: 'The electronic version goes through AiS.', why: 'You submit it through AiS and it goes through an originality check in CRZP.' }
       ] }
     ],
     recap: { h: 'Záverečné práce', lead: 'The obhajoba is part of the štátna skúška.', pts: [
       ['Bakalárska', '1st level, 30–40 pages'],
       ['Diplomová', '2nd level, 50–70 pages'],
-      ['Structure', 'titulný list, zadanie, abstrakt, obsah → úvod, jadro, záver → literatúra'],
-      ['Odovzdanie (submission)', '2 bound copies + the same PDF in AiS']],
-      src: 'Smernica UKF č. 13/2020, čl. 1, 2, 4, 6, 7' }
+      ['Structure', 'cover, titulný list, zadanie, abstracts, contents → úvod, theory, research, discussion and limitations, záver'],
+      ['Odovzdanie (submission)', 'through AiS + 2 printed copies, originality check in CRZP']],
+      src: 'Propedeutika, topic 7; KMKaR thesis manual (2025); UKF Directive No. 13/2020' }
   },
   obhaj: {
     done: 'The obhajoba won’t surprise you anymore.',
@@ -3313,7 +3314,7 @@ const LESSONS = {
       { type: 'learn', say: 'Who assesses your thesis and how does the obhajoba (defence) go?', cards: [
         C('Two posudky (reviews)', 'Your thesis is assessed by the <b>školiteľ</b> (supervisor) who guides you and the <b>oponent</b> (opponent reviewer) as an independent assessor. For a bachelor’s thesis, the oponent is appointed by the head of the department. In the posudok you’ll find strengths and weaknesses, <b>questions for the defence</b> and a proposed grade.'),
         C('A week in advance', 'You must have the posudky in AiS <b>at the latest a week before the defence</b>. If the grades of the školiteľ and the oponent differ by <b>more than two grades</b>, the head of the department arranges another review.'),
-        C('How the obhajoba goes', 'For example at the Katedra žurnalistiky a nových médií FF UKF: you <b>present for about 15 minutes</b> the aim, methods, results and your own contribution. Then the posudky are read out, and you <b>don’t react</b> while they’re read. You answer the questions, a discussion follows, and in a closed session <b>the komisia decides on the grade</b>. Check your own department’s instructions.')
+        C('How the obhajoba goes', 'Under the KMKaR manual you present your bachelor’s thesis for about <b>8 minutes</b>: aims, a little theory, and most of the time on the <b>results</b>, the most important part. Then the školiteľ and the oponent read their <b>posudky</b>, you <b>respond</b>, a discussion follows, and in the closed part <b>the committee decides the grade</b>.')
       ] },
       { type: 'sort', q: 'Školiteľ or oponent?', say: 'Which of them does this?', bins: [{ k: 's', name: 'Školiteľ', cls: 't-pv' }, { k: 'o', name: 'Oponent', cls: 't-p' }], cards: [
         { k: 's', q: 'Guides you while you write your thesis.', hint: 'This one is by your side the whole time.', why: 'The školiteľ accompanies you through the whole thesis.' },
@@ -3322,7 +3323,7 @@ const LESSONS = {
         { k: 'o', q: 'For a bachelor’s thesis, they’re appointed by the head of the department.', hint: 'You choose the školiteľ along with the topic; this one is assigned to you.', why: 'The oponent is appointed by the head of the department.' }
       ] },
       { type: 'order', q: 'In what order does the obhajoba go?', say: 'Put the parts of the defence in order.', items: [
-        'Presenting the thesis, about 15 minutes', 'Reading of the posudky (reviews)', 'Answers to questions from the posudky', 'Open discussion with the komisia', 'Closed session: the komisia decides on the grade'],
+        'Presenting the thesis, about 8 minutes', 'Reading of the posudky (reviews)', 'Answers to questions from the posudky', 'Open discussion with the komisia', 'Closed session: the komisia decides on the grade'],
         hint: 'You start, the komisia finishes without you.', ok: 'Exactly.', why: 'Prepare for the questions from the posudky in advance; you get them a week before.' },
       { type: 'choose', q: 'What now?', label: 'SITUATION', say: 'A few situations before and during the defence.', items: [
         { q: '3 days before the defence you <b>still don’t have the posudky</b> in AiS.', o: [{ t: 'That’s not OK, they should be there a week before', ok: 1 }, { t: 'Normal, you’ll see the posudky only at the defence' }], hint: 'You should get the posudky in advance.', why: 'At least a week before the defence, two for a dissertation.' },
@@ -3335,8 +3336,8 @@ const LESSONS = {
       ['Školiteľ', 'guides you and writes a posudok'],
       ['Oponent', 'independent review; for a bachelor’s thesis appointed by the head of the department'],
       ['Posudky (reviews)', 'in AiS at the latest a week before the defence'],
-      ['Obhajoba (defence)', 'presentation → reviews → questions → discussion → the komisia decides']],
-      src: 'Smernica UKF č. 13/2020, čl. 8; kznm.ff.ukf.sk/statne-skusky' }
+      ['Obhajoba (defence)', 'presentation about 8 minutes → posudky → answers → discussion → committee decides']],
+      src: 'KMKaR thesis manual (2025), ch. 10; UKF Directive No. 13/2020, art. 8' }
   },
   cite: {
     done: 'You cite like a pro.',
@@ -3438,28 +3439,28 @@ const LESSONS = {
     done: 'Maybe one day we’ll see you at ŠVOUČ.',
     steps: [
       { type: 'learn', say: 'Research isn’t just for professors.', cards: [
-        C('What ŠVOUČ is', '<b>Študentská vedecká, odborná a umelecká činnosť</b> (student research, professional and artistic activity) is a yearly competition of student work at department and faculty level. Bachelor’s and master’s students can take part, <b>alone or in a group of 2–3 students</b>.'),
-        C('How to take part', 'You choose a topic and a školiteľ (supervisor); <b>consulting them is compulsory</b>. For example, at the Katedra žurnalistiky a nových médií FF UKF the application was due by 15 March 2026, the department round was on 25 March 2026, and the paper had to be at least 7–10 pages. Check your own department’s deadlines.'),
-        C('In front of the komisia', 'For example, at the Katedra romanistiky a germanistiky you have <b>12 minutes</b> for the presentation, and points are deducted for going over. You present an introduction to the problem, the aim and methodology, the results and conclusions, and <b>your own contribution</b>. Winners get a diploma and a cash or material prize.')
+        C('What ŠVOUČ is', '<b>Študentská vedecká, odborná a umelecká činnosť</b> (student research and creative work) is a major faculty event that develops students’ research, professional and artistic potential. You sign up <b>alone or as a team</b> through an <b>online registration form</b>.'),
+        C('Three categories at KMKaR', '<b>1. Marketing strategies and communication projects</b>: campaigns, brand strategies, events. <b>2. Visual identity and creative work</b>: logos, packaging, posters, portfolios. <b>3. Academic texts and theoretical work</b>: essays, seminar papers, analyses. Everything is on the department website under <b>Výskum → ŠVOUČ</b>.'),
+        C('In front of the jury', 'You get the discussion questions <b>in advance</b>. On the day you present your work in <b>10 minutes</b>. A jury of teachers assesses <b>how current the topic is, your approach and methods, the results</b> and the formatting, including citations. The best works get prizes and a <b>special scholarship</b>, and the winner gets a <b>diploma from the dean</b> and publication in the journal <b>Prohuman</b>.')
       ] },
-      { type: 'budget', q: 'Put together a 12-minute presentation', say: 'Choose the slides. The compulsory parts mustn’t be missing and the time mustn’t run over.', max: 12, items: [
-        { t: 'Introduction to the problem', min: 2, req: 1 }, { t: 'Reading all the theory off the slides', min: 4 }, { t: 'Aim and methodology', min: 2, req: 1 },
-        { t: 'Results and conclusions', min: 4, req: 1 }, { t: 'Showing all the sources you read', min: 3 }, { t: 'Your own contribution', min: 2, req: 1 }, { t: 'A short thank-you', min: 1 }],
-        ok: 'Everything essential and within the limit.', why: 'Introduction, aim and methodology, results and conclusions, your own contribution. The rest only if it fits.' },
+      { type: 'budget', q: 'Build a 10-minute presentation', say: 'Pick slides. What the jury assesses must be there, and you can’t run over time.', max: 10, items: [
+        { t: 'The topic and why it matters now', min: 2, req: 1 }, { t: 'Reading all the theory off the slides', min: 4 }, { t: 'Approach and methods', min: 2, req: 1 },
+        { t: 'Results', min: 3, req: 1 }, { t: 'Showing all the sources you read', min: 3 }, { t: 'Conclusion and your contribution', min: 2, req: 1 }, { t: 'A short thank-you', min: 1 }],
+        ok: 'Everything essential and within the limit.', why: 'The jury assesses the topic, approach and methods, and results. Anything else only if it fits.' },
       { type: 'sort', q: 'True or myth?', say: 'What’s true about ŠVOUČ?', bins: [{ k: 'm', name: 'Myth', cls: 't-p' }, { k: 't', name: 'True', cls: 't-pv' }], cards: [
-        { k: 't', q: 'I can compete in a pair or a group of three too.', hint: 'Groups of 2–3 students are allowed.', why: 'True.' },
+        { k: 't', q: 'I can also sign up as a team.', hint: 'You can sign up alone or as a team.', why: 'True, through the online registration form.' },
         { k: 'm', q: 'ŠVOUČ is only for doctoral students.', hint: 'Bachelor’s and master’s students can take part.', why: 'Myth, it’s for bachelor’s students too.' },
-        { k: 'm', q: 'If I go over time, the komisia will wait.', hint: 'Points are deducted for going over time.', why: 'Myth, time is assessed.' },
-        { k: 'm', q: 'I’ll write the paper myself, and the školiteľ will see it only at the competition.', hint: 'Consulting the školiteľ is compulsory.', why: 'Myth, it doesn’t work without consultations.' },
-        { k: 't', q: 'Winners get a diploma and can also win a cash or material prize.', hint: 'Remember the last card.', why: 'True.' }
+        { k: 'm', q: 'I have half an hour to present.', hint: 'The ŠVOUČ presentation is short.', why: 'Myth, you present for 10 minutes.' },
+        { k: 't', q: 'I get the discussion questions in advance.', hint: 'The jury gives you time to prepare.', why: 'True, you have enough time to prepare your answers.' },
+        { k: 't', q: 'The winning work is published in the journal Prohuman.', hint: 'Remember the last card.', why: 'True, and the winner also gets a diploma from the dean.' }
       ] }
     ],
     recap: { h: 'Student research', lead: 'ŠVOUČ is a good dress rehearsal for your final thesis.', pts: [
-      ['Who', 'bachelor’s and master’s students, alone or in a group of 2–3'],
-      ['Školiteľ', 'consultation is compulsory'],
-      ['Presentation', 'introduction, aim and methodology, results and conclusions, own contribution, within the time limit'],
-      ['Prize', 'diploma, cash or material prize']],
-      src: 'kznm.ff.ukf.sk/svouc; KRG FF UKF: Pokyny k účasti študenta na ŠVOUČ 2026' }
+      ['Sign-up', 'alone or as a team through an online form'],
+      ['Categories', 'marketing projects, visual identity and creative work, academic texts'],
+      ['Competition', 'questions in advance, 10-minute presentation, the jury assesses topic, methods, results and citations'],
+      ['Prize', 'prizes, a special scholarship, a diploma from the dean, publication in Prohuman']],
+      src: 'Propedeutika, topic 12; kmkr.ff.ukf.sk → Výskum → ŠVOUČ' }
   },
   erasmus: {
     done: 'The world is yours, credits included.',
@@ -3502,13 +3503,13 @@ const LESSONS = {
       { type: 'learn', say: 'Skúškové obdobie (exam period). Let’s go over the rules of the game.', cards: [
         C('Three attempts', 'For a course with an exam you have a <b>riadny termín (regular date) and at most two opravné (resits)</b>, all by the end of the semester in which you enrolled in the course.'),
         C('Straight to FX', 'You get FX if you <b>don’t come and don’t apologise</b>, <b>withdraw after the exam has started</b>, or <b>seriously break the rules</b>. You can deregister at the latest <b>a day in advance</b>; for health reasons apologise within <b>3 working days</b>.'),
-        C('When it doesn’t work out', 'A <b>povinný predmet</b> (compulsory course) you don’t pass can be enrolled in again. A <b>second failure</b>, however, means vylúčenie zo štúdia (expulsion); only exceptionally can the dekan allow another enrolment.')
+        C('When it doesn’t work out', 'You re-enrol in a <b>povinný predmet (A)</b>, usually in the next academic year. After a <b>second failure</b> you risk expulsion, though the dean can allow an exception in justified cases. A <b>povinne voliteľný (B)</b> you re-enrol in or swap for another from the same group, a <b>výberový (C)</b> you re-enrol in or pick another výberový.')
       ] },
       { type: 'choose', q: 'The story of one exam', label: 'STEP', story: true, say: 'Filo is going to an exam in a povinný predmet. What happens next?', items: [
         { q: 'Filo failed at the <b>riadny termín</b>. What now?', o: [{ t: 'He signs up for the 1st opravný termín', ok: 1 }, { t: 'The course is lost, it’s an FX' }], hint: 'The riadny termín isn’t the only attempt.', why: 'He still has two opravné termíny (resits).' },
         { q: 'He failed at the <b>1st opravný</b> too. Anything left?', o: [{ t: 'Yes, the 2nd opravný termín by the end of the semester', ok: 1 }, { t: 'Yes, he can have as many dates as he wants' }], hint: 'There are at most two opravné termíny.', why: 'The second resit is the last attempt in the semester.' },
         { q: 'Filo didn’t show up for the 2nd opravný termín and didn’t apologise.', o: [{ t: 'He gets an FX', ok: 1 }, { t: 'His date gets moved' }], hint: 'An unexcused absence has a clear result.', why: 'An unexcused absence means FX.' },
-        { q: 'The course is compulsory and Filo didn’t pass it. What can he do?', o: [{ t: 'Enrol in it again, but a second failure means expulsion', ok: 1 }, { t: 'Swap it for a výberový predmet' }], hint: 'Povinné predmety can’t be skipped.', why: 'He enrols in the povinný predmet again. A second failure = expulsion.' }
+        { q: 'The course is compulsory and Filo didn’t pass it. What can he do?', o: [{ t: 'Re-enrol in it, but a second failure risks expulsion', ok: 1 }, { t: 'Swap it for a výberový predmet' }], hint: 'Povinné predmety can’t be skipped.', why: 'He re-enrols in the povinný predmet, usually the next year. A second failure risks expulsion.' }
       ] },
       { type: 'sort', q: 'Am I facing an FX?', say: 'Straight to FX, or can it still be sorted out?', bins: [{ k: 'f', name: 'Straight to FX', cls: 't-p' }, { k: 'r', name: 'Can be sorted out', cls: 't-pv' }], cards: [
         { k: 'f', q: 'I don’t come to the exam and don’t apologise.', hint: 'An unexcused absence is an FX.' },
@@ -3523,8 +3524,8 @@ const LESSONS = {
       ['Attempts', 'riadny + at most 2 opravné by the end of the semester'],
       ['Straight to FX', 'unexcused absence, leaving after the start, serious breach of the rules'],
       ['Deregistering', 'at the latest a day in advance, apology within 3 working days'],
-      ['Povinný predmet', 'second failure = vylúčenie zo štúdia']],
-      src: 'ŠP čl. 9 ods. 5, čl. 12 ods. 6 a 8; SPR s. 29, 34' }
+      ['When it doesn’t work out', 'A again (2nd failure risks expulsion), B again or another from its group, C again or another']],
+      src: 'Propedeutika, topic 6; ŠP art. 9(5), art. 12(6) and (8); SPR pp. 29, 34' }
   }
 };
 
