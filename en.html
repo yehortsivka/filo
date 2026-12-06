@@ -1777,8 +1777,7 @@ function closeUnit(silent) { if (silent !== true) sfx.tap(); $('umod').classList
 const LAUNCH_AT = Date.UTC(2026, 11, 7, 6, 0, 0);
 const launched = () => Date.now() >= LAUNCH_AT;
 const GATE_T = {
-  k: 'LAUNCH',
-  h: 'Filo launches on Monday at 7:00',
+  h: 'Launch in',
   p: 'From Monday, Filo is open to everyone: all 15 lessons, the final test and the winter gifts.',
   d: 'days', hh: 'hrs', m: 'min', s: 'sec',
   dev: 'I’m the developer, sign in'
@@ -1801,7 +1800,7 @@ function gateShow() {
   if (gateMode !== 'launch' || !g.classList.contains('on')) {
     gateMode = 'launch';
     const langs = [['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-gl="${k}" class="${k === LANG ? 'on' : ''}">${n}</button>`).join('');
-    g.innerHTML = `<div class="gart">${pose('hello', 'breathe', '-30 120 1372 1840')}</div><small>${GATE_T.k}</small><h2>${GATE_T.h}</h2>
+    g.innerHTML = `<div class="gart">${pose('hello', 'breathe', '-30 120 1372 1840')}</div><h2>${GATE_T.h}</h2>
       <div class="gcd" id="gCd" role="timer" aria-live="off"></div><p>${GATE_T.p}</p>
       <div class="glang">${langs}</div>${cloud.user ? '' : `<button class="gdev" id="gDev">${GATE_T.dev}</button>`}`;
     g.classList.add('on');
