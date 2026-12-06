@@ -409,10 +409,12 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .pfs span{font-size:12.5px;font-weight:800;color:var(--muted)}
 .pfc{border:2px solid var(--gray);border-radius:18px;padding:14px;margin-bottom:12px}
 .pfc h3{margin:0 0 10px;font-size:17px;font-weight:900}
-.pfc.devs .dvp{padding:12px 0;border-top:2px solid var(--gray)}.pfc.devs .dvp:first-of-type{border-top:0;padding-top:2px}
+.pfabout{display:block;margin:14px auto 4px;font-size:14px}
+.devs>small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--cyan-d);margin-bottom:2px}.devs h2{margin:0 0 6px}.devs .dvh small{display:block;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);margin:0}
+.devs .dvp{padding:14px 0;border-top:2px solid var(--gray)}.devs .dvp:first-of-type{border-top:0}
 .dvh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.dvh b{display:block;font-size:16px;font-weight:900;color:var(--navy)}.dvh small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .dva{flex:none;width:44px;height:44px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:inset 0 -3px 0 rgba(3,16,67,.18)}
-.pfc.devs p{margin:0;font-size:14.5px;line-height:1.45;font-weight:600;color:var(--navy)}
+.devs p{margin:0;font-size:14.5px;line-height:1.45;font-weight:600;color:var(--navy)}
 .dvl{display:inline-block;margin-top:8px;font-weight:900;font-size:14px;color:var(--navy);text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:3px}
 .pfdone{background:var(--navy);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:12px}
 .pfdt small{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--cyan)}.pfdt b{display:block;font-size:22px;font-weight:900}.pfdt span{font-weight:700;opacity:.8}
@@ -2132,10 +2134,14 @@ function renderMat() {
 }
 
 /* --- profile --- */
+function openDevs() {
+  $('umc').innerHTML = `<button class="umx" id="umx" aria-label="Close">✕</button><div class="devs"><small>FILO</small><h2>About the developers</h2>${DEVS().map(d => `<div class="dvp"><div class="dvh"><span class="dva">${d.i}</span><div><b>${d.n}</b><small>${d.r}</small></div></div><p>${d.t}</p>${d.l ? `<a class="dvl" href="https://${d.l}" target="_blank" rel="noopener">${d.l}</a>` : ''}</div>`).join('')}</div>`;
+  $('umod').classList.add('on'); $('umx').onclick = closeUnit;
+}
 const DEVS = () => [
-  { i: LANG === 'ru' ? 'АМ' : 'AM', n: LANG === 'ru' ? 'Анастасия Мелащенко' : 'Anastasiia Melashchenko', r: 'Research and lesson content', t: 'My name is Anastasia and I love cats! I hope this app will be really useful to you and make all the organisational stuff easier.' },
-  { i: LANG === 'ru' ? 'ЯГ' : 'JG', n: LANG === 'ru' ? 'Якуб Гажо' : 'Jakub Gažo', r: 'Lesson content and app review', t: 'I’m Jakub, but my friends call me Kubex. I love good food, nicotine, nature, fashion and, of course, money. I love creating things, I have an eye for detail and I’m a real perfectionist. I enjoy working out and music, I can’t imagine a day without it. I’m always hungry and always up for trying and creating something new.' },
-  { i: LANG === 'ru' ? 'ЕЦ' : 'YT', n: LANG === 'ru' ? 'Егор Цивка' : 'Yehor Tsivka', r: 'App design and development', t: 'Hi! I’m Yehor and I’ve been a graphic designer for 3 years. I love playing the piano and working on original, interesting ideas. If I’m a team player, I’m definitely the visionary who leads the team, and I’m really proud of that :)', l: 'yehortsivka.cargo.site' }
+  { i: 'AM', n: 'Anastasiia Melashchenko', r: 'Research and lesson content', t: 'My name is Anastasia and I love cats! I hope this app will be really useful to you and make all the organisational stuff easier.' },
+  { i: 'JG', n: 'Jakub Gažo', r: 'Lesson content and app review', t: 'I’m Jakub, but my friends call me Kubex. I love good food, ni***ine, nature, fashion and, of course, money. I love creating things, I have an eye for detail and I’m a real perfectionist. I enjoy working out and music, I can’t imagine a day without it. I’m always hungry and always up for trying and creating something new.' },
+  { i: 'YT', n: 'Yehor Tsivka', r: 'App design and development', t: 'Hi! I’m Yehor and I’ve been a graphic designer for 3 years. I love playing the piano and working on original, interesting ideas. If I’m a team player, I’m definitely the visionary who leads the team, and I’m really proud of that :)', l: 'yehortsivka.cargo.site' }
 ];
 let resetArm = false;
 function renderProf() {
@@ -2149,8 +2155,7 @@ function renderProf() {
     <div class="pfc"><h3>Language</h3><div class="langs sm" id="pfLang">${[['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-lang="${k}" lang="${k}" class="${LANG === k ? 'on' : ''}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="pfc"><h3>Daily goal</h3><div id="pfDay"></div><div class="goals sm" id="pfGoals"></div><p class="obest" id="pfEst"></p></div>
     <div class="pfc"><h3>Progress</h3><div class="sbar big"><i style="width:${dn / n * 100}%"></i></div><p class="obest">${left ? `Remaining: ${left} ${RP(left, 'lesson', 'lessons', 'lessons')}.` : 'You’ve finished all lessons.'}</p></div>
-    <div class="pfc devs"><h3>About the developers</h3>${DEVS().map(d => `<div class="dvp"><div class="dvh"><span class="dva">${d.i}</span><div><b>${d.n}</b><small>${d.r}</small></div></div><p>${d.t}</p>${d.l ? `<a class="dvl" href="https://${d.l}" target="_blank" rel="noopener">${d.l}</a>` : ''}</div>`).join('')}</div>
-    <button class="btn ghost" id="pfReset">Start over</button></div>`;
+    <button class="btn ghost" id="pfReset">Start over</button><button class="lnk pfabout" id="pfAbout">About the developers</button></div>`;
   const upd = () => { $('pfDay').innerHTML = goalHtml(); const l = n - doneN(); $('pfEst').innerHTML = l ? `At ${state.goal} ${lekc(state.goal)} a day you’ll finish the rest in <b>${daysFor(state.goal, l)} ${dni(daysFor(state.goal, l))}</b>.` : 'You’ve finished the course. You can keep the goal for revision.'; };
   drawGoals($('pfGoals'), upd); upd();
   $('pfEdit').onclick = () => {
@@ -2164,6 +2169,7 @@ function renderProf() {
   if ($('pfAcc')) $('pfAcc').onclick = () => { sfx.tap(); openAccount(); };
   $('pfLang').onclick = e => { const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === LANG) return; sfx.tap(); setLang(b.dataset.lang); };
   if ($('pfPwa')) $('pfPwa').onclick = () => { sfx.tap(); pwaInstall(); };
+  $('pfAbout').onclick = () => { sfx.tap(); openDevs(); };
   if ($('pfTest')) $('pfTest').onclick = () => { sfx.tap(); startLesson('def', true); };
   resetArm = false;
   $('pfReset').onclick = async () => {
