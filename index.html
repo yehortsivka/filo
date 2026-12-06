@@ -1608,7 +1608,7 @@ const instMobile = () => pwa.ios || pwa.android || (matchMedia('(pointer:coarse)
 function instSteps() {
   const ua = navigator.userAgent, L = t => `<li><span>${t}</span></li>`;
   const inApp = /FBAN|FBAV|Instagram|Line\/|Telegram|TikTok|Snapchat|; wv\)/.test(ua);
-  if (inApp) return `<ol class="gsteps">${L('Filo je otvorené vo vnútri inej aplikácie (napr. Telegram alebo Instagram). Odtiaľ sa nedá nainštalovať.')}${L(pwa.ios ? 'Ťukni na ⋯ alebo na ikonu kompasu a vyber „Otvoriť v Safari“.' : 'Ťukni na ⋮ a vyber „Otvoriť v Chrome“ alebo „Otvoriť v prehliadači“.')}${L('V prehliadači sa ti zobrazí návod na inštaláciu.')}</ol>`;
+  if (inApp) return `<ol class="gsteps">${L('Táto stránka je otvorená vo vnútri inej aplikácie (napr. Telegram alebo Instagram). Odtiaľ sa nedá nainštalovať.')}${L(pwa.ios ? 'Ťukni na ⋯ alebo na ikonu kompasu a vyber „Otvoriť v Safari“.' : 'Ťukni na ⋮ a vyber „Otvoriť v Chrome“ alebo „Otvoriť v prehliadači“.')}${L('V prehliadači sa ti zobrazí návod na inštaláciu.')}</ol>`;
   if (pwa.ios) {
     const share = /CriOS/.test(ua) ? `Ťukni na ikonu Zdieľať ${SHIC} vpravo v adresnom riadku.` : /FxiOS|EdgiOS/.test(ua) ? `Otvor menu (☰ alebo ⋯) a ťukni na Zdieľať ${SHIC}.`
       : `Ťukni na ikonu Zdieľať ${SHIC} ${pwaIpad() ? 'hore vpravo' : 'dolu v lište Safari'}. Ak ju nevidíš, ťukni najprv na ⋯.`;
@@ -1778,7 +1778,7 @@ const LAUNCH_AT = Date.UTC(2026, 11, 7, 6, 0, 0);
 const launched = () => Date.now() >= LAUNCH_AT;
 const GATE_T = {
   h: 'Spustenie o',
-  p: 'Od pondelka bude Filo otvorené pre každého: všetkých 15 lekcií, záverečný test aj zimné darčeky.',
+  p: 'Od pondelka bude aplikácia Filo otvorená pre každého: všetkých 15 lekcií, záverečný test aj zimné darčeky.',
   d: 'dní', hh: 'hod', m: 'min', s: 'sek',
   dev: 'Som vývojár, prihlásiť sa'
 };
