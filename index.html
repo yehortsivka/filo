@@ -2459,7 +2459,7 @@ function devStats(R, L) {                                  /* statistics without
     ['Aktívni za 30 dní', act(now - 30 * 864e5), pct(act(now - 30 * 864e5)) + ' % používateľov'],
     ['Začali učenie', started, pct(started) + ' % prešlo aspoň 1 lekciu'],
     ['Dokončili kurz', fin, pct(fin) + ' % spravilo záverečný test'],
-    ['Priemer lekcií', N ? (R.reduce((p, r) => p + r.n, 0) / N).toFixed(1).replace('.', ',') : '0', 'z ' + L.length + ' na používateľa'],
+    ['Priemer lekcií', N ? (R.reduce((p, r) => p + r.n, 0) / N).toFixed(1).replace('.', LANG === 'en' ? '.' : ',') : '0', 'lekcií na používateľa (max ' + L.length + ')'],
     ['Čas učenia', fmtTime(secs || 0), 'spolu, priemer ' + (N ? fmtTime(secs / N || 0) : '0 min')],
     ['Úspešnosť', avg(accs, r => r.acc) != null ? avg(accs, r => r.acc) + ' %' : '—', 'priemer správnych odpovedí'],
     ['Záverečný test', avg(tests, r => r.test) != null ? avg(tests, r => r.test) + ' %' : '—', 'priemerný najlepší výsledok']
@@ -2482,7 +2482,7 @@ function devTable() {
   $('devU').innerHTML = `<div class="dtw"><table class="dtab"><thead><tr><th>Meno</th><th>E-mail</th><th>Lekcie</th><th>Kredity</th><th>Čas</th><th>Úspešnosť</th><th>Test</th><th>Séria</th><th>Jazyk</th><th>Posledná aktivita</th></tr></thead><tbody>${R.map(r =>
     `<tr><td>${r.t >= day0.getTime() ? '<i class="ddot" title="Aktívny dnes"></i>' : ''}${esc(r.name)}${ADMIN_EMAILS.includes(r.e) ? ' <span class="dtg adm">admin</span>' : ''}</td><td class="em" title="${esc(r.e)}">${esc(r.e || '—')}</td>
      <td>${r.n}/${L}</td><td>${r.cr}</td><td>${r.sec ? fmtTime(r.sec) : '—'}</td><td>${r.acc != null ? r.acc + ' %' : '—'}</td><td>${r.test != null ? r.test + ' %' : '—'}</td><td>${r.st || '—'}</td><td>${r.lang.toUpperCase()}</td><td>${dt(r.t)}</td></tr>`).join('')
-    || '<tr><td colspan="10">Nikto sa nenašiel.</td></tr>'}</tbody></table></div><div class="dmut dcount">${R.length} z ${devRows.length}</div>`;
+    || '<tr><td colspan="10">Nikto sa nenašiel.</td></tr>'}</tbody></table></div><div class="dmut dcount">${R.length} / ${devRows.length}</div>`;
 }
 function devCsv() {
   const H = ['meno', 'email', 'lekcie', 'zaverecny_test', 'kredity', 'cas_min', 'uspesnost', 'test', 'seria', 'jazyk', 'posledna_aktivita'];
