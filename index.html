@@ -2451,6 +2451,7 @@ async function devLoad() {                                 /* admin only: Firest
     const qu = await cloud.F.getDocs(cloud.F.collection(cloud.db, 'users'));
     const L = LIVE().map(n => n.id), rows = [];
     qu.forEach(d => { const x = d.data(); let s = {}; try { s = JSON.parse(x.s || '{}'); } catch (e) {}
+      if ((x.t || 0) < LAUNCH_AT && !ADMIN_EMAILS.includes((x.e || '').toLowerCase())) return;   /* statistics count from the launch: testers' old records are left out */
       const done = (s.donelist || []), acc = Object.values(s.acc || {}).filter(v => typeof v === 'number');
       rows.push({ e: (x.e || '').toLowerCase(), t: x.t || 0, name: s.name || '—', n: done.filter(i => L.includes(i)).length, fin: done.includes('def'),
         cr: s.credits || 0, test: s.test && s.test.best != null ? s.test.best : null, lang: s.lang || 'sk', sec: s.time || 0, st: s.streak || 0,
