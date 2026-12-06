@@ -1621,11 +1621,12 @@ let instSkip = false;
 function instShow() {                                     /* every launch in a mobile browser until Filo runs as an installed app */
   if (instSkip || pwa.standalone() || !instMobile()) return instHide();
   const langs = [['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-il="${k}" class="${k === LANG ? 'on' : ''}">${n}</button>`).join('');
-  $('inst').innerHTML = `<img src="apple-touch-icon.png" alt="" class="ico"><h2>Nainštaluj si Filo ako aplikáciu</h2>
+  const pre = !launched() && !isAdmin();                   /* before the launch: offer to install in advance */
+  $('inst').innerHTML = `<img src="apple-touch-icon.png" alt="" class="ico"><h2>${pre ? 'Predinštalovať aplikáciu' : 'Nainštaluj si Filo ako aplikáciu'}</h2>
     <p>V prehliadači sa Filo nemusí zobrazovať správne a lišta prehliadača môže prekrývať tlačidlá. Ako aplikácia beží cez celú obrazovku a funguje najlepšie.</p>
     ${pwa.ev ? '<div class="gbt"><button class="btn" id="iGo">Nainštalovať Filo</button></div>' : instSteps()}
     <p class="inote">Po inštalácii otvor Filo z plochy a prihlás sa do svojho účtu.</p>
-    <button class="ilnk" id="iSkip">Pokračovať v prehliadači</button><div class="glang">${langs}</div>`;
+    <button class="ilnk" id="iSkip">${pre ? 'Teraz nie' : 'Pokračovať v prehliadači'}</button><div class="glang">${langs}</div>`;
   $('inst').classList.add('on');
   if ($('iGo')) $('iGo').onclick = async () => { sfx.tap(); if (await pwaPrompt()) { toast('Filo je na ploche.'); instHide(); } else instShow(); };
   $('iSkip').onclick = () => { sfx.tap(); instSkip = true; instHide(); };
