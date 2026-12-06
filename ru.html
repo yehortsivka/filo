@@ -409,6 +409,11 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .pfs span{font-size:12.5px;font-weight:800;color:var(--muted)}
 .pfc{border:2px solid var(--gray);border-radius:18px;padding:14px;margin-bottom:12px}
 .pfc h3{margin:0 0 10px;font-size:17px;font-weight:900}
+.pfc.devs .dvp{padding:12px 0;border-top:2px solid var(--gray)}.pfc.devs .dvp:first-of-type{border-top:0;padding-top:2px}
+.dvh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.dvh b{display:block;font-size:16px;font-weight:900;color:var(--navy)}.dvh small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.dva{flex:none;width:44px;height:44px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:inset 0 -3px 0 rgba(3,16,67,.18)}
+.pfc.devs p{margin:0;font-size:14.5px;line-height:1.45;font-weight:600;color:var(--navy)}
+.dvl{display:inline-block;margin-top:8px;font-weight:900;font-size:14px;color:var(--navy);text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:3px}
 .pfdone{background:var(--navy);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:12px}
 .pfdt small{font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--cyan)}.pfdt b{display:block;font-size:22px;font-weight:900}.pfdt span{font-weight:700;opacity:.8}
 .sbar.big{height:16px;border-radius:999px;background:var(--gray);overflow:hidden}.sbar.big i{display:block;height:100%;border-radius:999px;background:var(--cyan)}
@@ -2127,6 +2132,11 @@ function renderMat() {
 }
 
 /* --- profile --- */
+const DEVS = () => [
+  { i: LANG === 'ru' ? 'АМ' : 'AM', n: LANG === 'ru' ? 'Анастасия Мелащенко' : 'Anastasiia Melashchenko', r: 'Исследование и содержание уроков', t: 'Меня зовут Анастасия, и я обожаю котов! Надеюсь, это приложение будет для вас очень полезным и облегчит вам организационные вопросы.' },
+  { i: LANG === 'ru' ? 'ЯГ' : 'JG', n: LANG === 'ru' ? 'Якуб Гажо' : 'Jakub Gažo', r: 'Содержание уроков и проверка приложения', t: 'Я Якуб, но друзья зовут меня Kubex. Обожаю вкусную еду, никотин, природу, моду и, конечно, деньги. Люблю творить, у меня есть чувство детали, и я настоящий перфекционист. Мне нравятся тренировки и музыка, без которой не представляю ни дня. Я вечно голодный и всегда хочу пробовать и создавать что-то новое.' },
+  { i: LANG === 'ru' ? 'ЕЦ' : 'YT', n: LANG === 'ru' ? 'Егор Цивка' : 'Yehor Tsivka', r: 'Дизайн и разработка приложения', t: 'Привет! Меня зовут Егор, и я уже 3 года занимаюсь графическим дизайном. Люблю играть на фортепиано и работать над оригинальными и интересными идеями. Если я и командный игрок, то точно визионер, который ведёт команду за собой, и этим я очень горжусь :)', l: 'yehortsivka.cargo.site' }
+];
 let resetArm = false;
 function renderProf() {
   const n = LIVE().length, dn = doneN(), left = n - dn;
@@ -2139,6 +2149,7 @@ function renderProf() {
     <div class="pfc"><h3>Язык</h3><div class="langs sm" id="pfLang">${[['sk', 'Slovenčina'], ['en', 'English'], ['ru', 'Русский']].map(([k, n]) => `<button data-lang="${k}" lang="${k}" class="${LANG === k ? 'on' : ''}"><b>${n}</b></button>`).join('')}</div></div>
     <div class="pfc"><h3>Цель на день</h3><div id="pfDay"></div><div class="goals sm" id="pfGoals"></div><p class="obest" id="pfEst"></p></div>
     <div class="pfc"><h3>Прогресс</h3><div class="sbar big"><i style="width:${dn / n * 100}%"></i></div><p class="obest">${left ? `Осталось ${left} ${RP(left, 'урок', 'урока', 'уроков')}.` : 'Все уроки пройдены.'}</p></div>
+    <div class="pfc devs"><h3>О разработчиках</h3>${DEVS().map(d => `<div class="dvp"><div class="dvh"><span class="dva">${d.i}</span><div><b>${d.n}</b><small>${d.r}</small></div></div><p>${d.t}</p>${d.l ? `<a class="dvl" href="https://${d.l}" target="_blank" rel="noopener">${d.l}</a>` : ''}</div>`).join('')}</div>
     <button class="btn ghost" id="pfReset">Начать заново</button></div>`;
   const upd = () => { $('pfDay').innerHTML = goalHtml(); const l = n - doneN(); $('pfEst').innerHTML = l ? `Если проходить ${state.goal} ${lekc(state.goal)} в день, закончишь остальное за <b>${daysFor(state.goal, l)} ${dni(daysFor(state.goal, l))}</b>.` : 'Курс пройден. Цель можно оставить для повторения.'; };
   drawGoals($('pfGoals'), upd); upd();
