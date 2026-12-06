@@ -413,7 +413,8 @@ button.pill{font:inherit;color:inherit;cursor:pointer}
 .devs>small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--cyan-d);margin-bottom:2px}.devs h2{margin:0 0 6px}.devs .dvh small{display:block;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);margin:0}
 .devs .dvp{padding:14px 0;border-top:2px solid var(--gray)}.devs .dvp:first-of-type{border-top:0}
 .dvh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.dvh b{display:block;font-size:16px;font-weight:900;color:var(--navy)}.dvh small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
-.dva{flex:none;width:44px;height:44px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:inset 0 -3px 0 rgba(3,16,67,.18)}
+.dva img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.dva{flex:none;overflow:hidden;width:44px;height:44px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:inset 0 -3px 0 rgba(3,16,67,.18)}
 .devs p{margin:0;font-size:14.5px;line-height:1.45;font-weight:600;color:var(--navy)}
 .dvl{display:inline-block;margin-top:8px;font-weight:900;font-size:14px;color:var(--navy);text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:3px;text-underline-offset:3px}
 .pfdone{background:var(--navy);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:12px}
@@ -2134,13 +2135,13 @@ function renderMat() {
 
 /* --- profile --- */
 function openDevs() {
-  $('umc').innerHTML = `<button class="umx" id="umx" aria-label="Zavrieť">✕</button><div class="devs"><small>FILO</small><h2>O vývojároch</h2>${DEVS().map(d => `<div class="dvp"><div class="dvh"><span class="dva">${d.i}</span><div><b>${d.n}</b><small>${d.r}</small></div></div><p>${d.t}</p>${d.l ? `<a class="dvl" href="https://${d.l}" target="_blank" rel="noopener">${d.l}</a>` : ''}</div>`).join('')}</div>`;
+  $('umc').innerHTML = `<button class="umx" id="umx" aria-label="Zavrieť">✕</button><div class="devs"><small>FILO</small><h2>O vývojároch</h2>${DEVS().map(d => `<div class="dvp"><div class="dvh"><span class="dva">${d.p ? `<img src="${d.p}" alt="" loading="lazy">` : d.i}</span><div><b>${d.n}</b><small>${d.r}</small></div></div><p>${d.t}</p>${d.l ? `<a class="dvl" href="https://${d.l}" target="_blank" rel="noopener">${d.l}</a>` : ''}</div>`).join('')}</div>`;
   $('umod').classList.add('on'); $('umx').onclick = closeUnit;
 }
 const DEVS = () => [
-  { i: 'AM', n: 'Anastasiia Melashchenko', r: 'Výskum a obsah lekcií', t: 'Volám sa Anastasia a milujem mačky! Dúfam, že táto aplikácia bude pre vás veľmi užitočná a uľahčí vám organizačné záležitosti.' },
-  { i: 'JG', n: 'Jakub Gažo', r: 'Obsah lekcií a kontrola aplikácie', t: 'Som Jakub, ale kamoši ma volajú Kubex. Milujem dobré jedlo, ni***ín, prírodu, fashion a, samozrejme, peniaze. Rád tvorím, mám zmysel pre detail a som poriadny perfekcionista. Baví ma cvičenie a hudba, bez ktorej si neviem predstaviť deň. Som večne hladný a stále mám chuť niečo nové skúšať a tvoriť.' },
-  { i: 'YT', n: 'Yehor Tsivka', r: 'Dizajn a vývoj aplikácie', t: 'Ahoj! Volám sa Yehor a grafickému dizajnu sa venujem už 3 roky. Rád hrám na klavíri a pracujem na originálnych a zaujímavých nápadoch. Ak som tímový hráč, tak určite vizionár, ktorý ťahá tím za sebou, a na to som veľmi hrdý :) Dúfam, že táto aplikácia vám bude užitočná a naozaj vám uľahčí cestu na univerzite. Pri navrhovaní dizajnu som chcel, aby nevyvolávala strach, ale dôveru a príjemný pocit, čo v klasických univerzitných materiáloch často chýba.', l: 'yehortsivka.cargo.site' }
+  { i: 'AM', p: 'dev/anastasiia.jpg', n: 'Anastasiia Melashchenko', r: 'Výskum a obsah lekcií', t: 'Volám sa Anastasia a milujem mačky! Dúfam, že táto aplikácia bude pre vás veľmi užitočná a uľahčí vám organizačné záležitosti.' },
+  { i: 'JG', p: 'dev/jakub.jpg', n: 'Jakub Gažo', r: 'Obsah lekcií a kontrola aplikácie', t: 'Som Jakub, ale kamoši ma volajú Kubex. Milujem dobré jedlo, ni***ín, prírodu, fashion a, samozrejme, peniaze. Rád tvorím, mám zmysel pre detail a som poriadny perfekcionista. Baví ma cvičenie a hudba, bez ktorej si neviem predstaviť deň. Som večne hladný a stále mám chuť niečo nové skúšať a tvoriť.' },
+  { i: 'YT', p: 'dev/yehor.jpg', n: 'Yehor Tsivka', r: 'Dizajn a vývoj aplikácie', t: 'Ahoj! Volám sa Yehor a grafickému dizajnu sa venujem už 3 roky. Rád hrám na klavíri a pracujem na originálnych a zaujímavých nápadoch. Ak som tímový hráč, tak určite vizionár, ktorý ťahá tím za sebou, a na to som veľmi hrdý :) Dúfam, že táto aplikácia vám bude užitočná a naozaj vám uľahčí cestu na univerzite. Pri navrhovaní dizajnu som chcel, aby nevyvolávala strach, ale dôveru a príjemný pocit, čo v klasických univerzitných materiáloch často chýba.', l: 'yehortsivka.cargo.site' }
 ];
 let resetArm = false;
 function renderProf() {
